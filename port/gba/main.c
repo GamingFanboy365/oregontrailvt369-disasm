@@ -7,9 +7,6 @@
  */
 #include "port.h"
 
-static const char saveTag[] ALIGN4 __attribute__((used)) = "SRAM_V113";
-#define SAVE ((volatile u8 *)0x0E000000)
-
 static u16 mapBuf[0x800] EWRAM ALIGN4;      /* two 32x32 maps side by side */
 static u16 objBuf[128 * 4] EWRAM ALIGN4;
 static u16 bgOffset[2][161] EWRAM ALIGN4;
@@ -35,10 +32,10 @@ ARMCODE static void startOffsets(void) {
     REG32(0xB8) = 0xA2400001;
 }
 
-/* the BIOS calls this in ARM state */
-ARMCODE void irq(void) {
-    startOffsets();
+/* the BIOS calls this in ARM state; only the vertical blank is ever enabled */
+IWRAM ARMCODE void irq(void) {
     REG(0x202) = 1;
+    startOffsets();
     vblankFlag = 1;
     statusVblank = 0x80;
     *(volatile u16 *)0x03007FF8 |= 1;
@@ -52,6 +49,11 @@ static void waitVblank(void) {
 static void copy32(volatile void *to, const void *from, u32 words) {
     REG32(0xD4) = (u32)from; REG32(0xD8) = (u32)to;
     REG32(0xDC) = words | 0x84000000;
+}
+
+static void fill32(volatile void *to, const u32 *value, u32 words) {
+    REG32(0xD4) = (u32)value; REG32(0xD8) = (u32)to;
+    REG32(0xDC) = words | 0x85000000;
 }
 
 /* --- layout ------------------------------------------------------------- */
@@ -309,11 +311,25 @@ static void powerOn(void) {
     cpuReset();
 }
 
+/* Whatever a flash cartridge's menu left in the video and sound chips goes; crt0.s
+ * has already stopped the rest and blanked the picture. */
+static void hardwareReset(void) {
+    static const u32 zero = 0;
+    for (int r = 0x08; r < 0x56; r += 2) if (r != 0x4E) REG(r) = 0;     /* backgrounds, windows, mosaic, blending */
+    REG(0x84) = 0;                                      /* resets the four tone channels */
+    REG(0x82) = 0x8800; REG(0x82) = 0;                  /* empties both sample queues */
+    REG(0x88) = 0x200;
+    fill32((void *)0x05000000, &zero, 0x100);
+    fill32((void *)0x06000000, &zero, 0x6000);
+    for (int i = 0; i < 128; i++) ((volatile u32 *)0x07000000)[i * 2] = 0x200;     /* sprites off */
+}
+
 int main(void) {
-    REG(0x204) = 0x4317;                /* fast cartridge access, prefetch */
+    cartTiming();
+    hardwareReset();
     REG(0x08) = 0x5C00;                 /* BG0: 64x32 map at 0600E000, 16 colours */
     REG(0x04) = 8; REG(0x200) = 1; REG(0x208) = 1;      /* vertical blank interrupt */
-    for (int i = 0; i < 512; i++) eeprom[i] = SAVE[i];
+    saveLoad();
     soundInit();
     int behind = 0;
     powerOn();
@@ -333,14 +349,14 @@ int main(void) {
          * picture, but not for more than three frames in a row. */
         behind = vblankFlag && behind < 3 ? behind + 1 : 0;
         lateFrames += vblankFlag;
-        if (eepromDirty) {
-            eepromDirty = 0;
-            for (int i = 0; i < 512; i++) if (SAVE[i] != eeprom[i]) SAVE[i] = eeprom[i];
-        }
+        saveTick();
         if (soundPending) {
             soundPending = 0;
             if (soundCommand == 0x80) {         /* "switch me off": wait for a button */
                 soundPlay(0);
+                saveFlush();
+                waitVblank();
+                lineOffsets = 0; startOffsets();
                 REG(0) = 0; *(volatile u16 *)0x05000000 = 0;
                 while (~REG(0x130) & 0x3FF) waitVblank();
                 while (!(~REG(0x130) & 0x3FF)) waitVblank();

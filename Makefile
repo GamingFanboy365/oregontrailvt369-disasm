@@ -5,6 +5,7 @@
 #   make dump     metasprites, animations and whole screens as PNG in dump/
 #   make gba      build/otrail.gba for the Game Boy Advance, from build/otrail.nes
 #   make engine   compile the GBA engine again (needs gcc-arm-none-eabi)
+#   make slowcart the same for testing, always with the safe cartridge timing
 #   make status   rebuild and update the progress numbers
 #   make clean    remove build/ and dump/ (assets/ holds your edits and stays)
 #
@@ -16,7 +17,7 @@ ROM    := build/otrail.nes
 SHA1   := 257ebc03f333bebebd4bc6ac54f9a057eaa186cf
 ASSETS  = $(shell find assets -type f 2>/dev/null)
 
-.PHONY: all check extract dump gba engine status clean
+.PHONY: all check extract dump gba engine slowcart status clean
 all: check
 
 assets/.extracted: | baserom.nes
@@ -41,12 +42,11 @@ check: $(ROM)
 dump: | baserom.nes
 	$(PYTHON) tools/assets.py dump baserom.nes dump
 
-# LOGO=some.gba copies the boot logo a real GBA asks for (docs/gba.md)
 gba: $(ROM)
-	$(PYTHON) tools/gba.py $(ROM) build/otrail.gba $(if $(LOGO),--logo $(LOGO))
+	$(PYTHON) tools/gba.py $(ROM) build/otrail.gba
 
 ARM     := arm-none-eabi-
-ENGINE  := $(addprefix port/gba/,crt0.s cpu.c main.c sound.c)
+ENGINE  := $(addprefix port/gba/,crt0.s cart.c cpu.c main.c save.c sound.c)
 ARMFLAGS := -mcpu=arm7tdmi -mthumb -mthumb-interwork -O2 -ffreestanding \
            -fno-strict-aliasing -Wall -Wextra -nostdlib
 
@@ -55,6 +55,14 @@ engine:
 	$(ARM)gcc $(ARMFLAGS) -T port/gba/gba.ld -Wl,-Map,build/gba/engine.map \
 	  -o build/gba/engine.elf $(ENGINE) -lgcc
 	$(ARM)objcopy -O binary build/gba/engine.elf port/gba/engine.bin
+
+# a build that always acts as a slow flash cartridge
+slowcart: $(ROM)
+	mkdir -p build/gba
+	$(ARM)gcc $(ARMFLAGS) -DCART_TIMING_TEST_FAIL -T port/gba/gba.ld \
+	  -o build/gba/slowcart.elf $(ENGINE) -lgcc
+	$(ARM)objcopy -O binary build/gba/slowcart.elf build/gba/slowcart.bin
+	$(PYTHON) tools/gba.py $(ROM) build/slowcart.gba --engine build/gba/slowcart.bin
 
 status: $(ROM)
 	$(PYTHON) tools/status.py

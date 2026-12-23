@@ -6,7 +6,8 @@ python3 tools/gba.py baserom.nes otrail.gba
 
 Python 3.6 or newer is all it takes. The result holds your ROM, so keep it to
 yourself. The repository has no game data in it: only the engine, as source and
-compiled (`port/gba/engine.bin`), and the screen layouts.
+compiled (`port/gba/engine.bin`), and the screen layouts. (`tools/gba.py` holds
+the 156-byte Nintendo logo that every GBA cartridge needs to start.)
 
 ## Buttons
 
@@ -33,7 +34,9 @@ power-off after a minute without a button is disabled.
 | File | |
 |---|---|
 | `port/gba/cpu.c` | runs the original 6502 program from your ROM and stands in for the console's chips: tile maps, sprites, save EEPROM, protection chip, multiplier |
-| `port/gba/main.c` | shows the picture with the GBA's own background and sprites, reads the buttons, saves |
+| `port/gba/main.c` | shows the picture with the GBA's own background and sprites, reads the buttons |
+| `port/gba/save.c` | keeps the save chip's contents in SRAM, two copies in turn |
+| `port/gba/cart.c` | tests how fast the cartridge can be read |
 | `port/gba/sound.c` | sound effects |
 | `port/layout.txt` | which lines of each screen are shown |
 | `tools/gba.py` | puts engine, layouts and ROM together |
@@ -71,13 +74,20 @@ rain, thunder, wagon) are new, simple ones. The landmark tunes are silent.
 
 `port/test/gbarun.c` runs the build in mGBA's library without a window. Its `b`
 command plays with random buttons and checks on every screen that no line of any
-letter is missing. It has not been tried on a real GBA yet.
+letter is missing.
 
-A real GBA refuses cartridges without the boot logo, which is not included. For
-a flash cartridge, copy it from a GBA game you own:
+## On a real GBA
 
-```bash
-python3 tools/gba.py baserom.nes otrail.gba --logo my_game.gba
-```
+The build follows [GBA-HARDWARE-CHECKLIST.md](GBA-HARDWARE-CHECKLIST.md): right
+header with the boot logo, clean start from any flash cartridge menu, one SRAM
+save marker. At power-on it tests whether the cartridge can run at full speed and
+otherwise uses the safe timing. If it still misbehaves, **hold Select while
+switching on** to force the safe timing.
 
-To change the engine, install `gcc-arm-none-eabi` and run `make engine gba`.
+It has not been tried on a console yet. If you do and something is wrong, note
+the GBA model, the flash cartridge and its firmware, whether extras such as
+real-time saves were on, and whether holding Select changes it.
+
+## Changing the engine
+
+Install `gcc-arm-none-eabi` and run `make engine gba`.

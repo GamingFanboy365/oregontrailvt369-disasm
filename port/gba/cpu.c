@@ -51,7 +51,8 @@ IWRAM ARMCODE static void eePins(u32 c, u32 d) {
                 if (eeState == 1) { eeRead = eeShift & 1; eeAddr = (eeAddr & 0xFF) | (eeShift >> 1 & 1) << 8; }
                 else if (eeState == 2) eeAddr = (eeAddr & 0x100) | eeShift;
                 else {
-                    if (eeprom[eeAddr] != eeShift) { eeprom[eeAddr] = eeShift; eepromDirty = 1; }
+                    eepromDirty |= eeprom[eeAddr] != eeShift ? 1 : 2;     /* 2: written, but no change */
+                    eeprom[eeAddr] = eeShift;
                     eeAddr = (eeAddr & 0x1F0) | ((eeAddr + 1) & 15);
                 }
             } else if (eeBit == 9) {

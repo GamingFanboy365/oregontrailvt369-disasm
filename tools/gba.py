@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Build the Game Boy Advance version from your own ROM.
 
-    python3 tools/gba.py YOUR_ROM.nes otrail.gba [--logo some.gba]
+    python3 tools/gba.py YOUR_ROM.nes otrail.gba
+    python3 tools/gba.py --check otrail.gba
 
 Needs only Python 3.6 or newer: no compiler, no extra modules.  The engine
 (port/gba/engine.bin, made from the sources next to it) holds no game data.
 YOUR_ROM.nes can also be build/otrail.nes with your own changes in it.
 
---logo copies the 156-byte boot logo from a GBA game you own.  Emulators do not
-need it, a real console does.
+--check looks at a finished file for what a real GBA and flash cartridges insist
+on.  Every build does this too.
 """
 import argparse
 import hashlib
@@ -23,6 +24,14 @@ from layout import ROM_SHA1                                     # noqa: E402
 
 PORT = os.path.join(HERE, '..', 'port')
 CONFIG, IMAGE = 0x10000, 0x20000
+# The boot logo.  The console compares it with its own copy and does not start a
+# cartridge without it; it is the same in every GBA cartridge.
+LOGO = bytes.fromhex(
+    '24ffae51699aa2213d84820a84e409ad11248b98c0817f21a352be199309ce2010464a4af82731'
+    'ec58c7e83382e3cebf85f4df94ce4b09c194568ac01372a7fc9f844d73a3ca9a615897a327fc03'
+    '9876231dc7610304ae56bf38840040a70efdff52fe036f9530f197fbc08560d68025a963be0301'
+    '4e38e2f9a234ffbb3e0344780090cb88113a9465c07c6387f03cafd625e48b380aac7221d4f807')
+SAVE_MARKS = (b'SRAM_V', b'SRAM_F_V', b'EEPROM_V', b'FLASH_V', b'FLASH512_V', b'FLASH1M_V')
 # RAM addresses, see include/ram.inc
 RAM_NAMES = ('mode', 'submode', 'screenId', 'idleFrames', 'idleBlocks')
 
@@ -75,11 +84,46 @@ def yes_no_tiles(image):
     return [fixed[table[c] - 0xC000] for c in b'Y/N']
 
 
+def problems(d):
+    """What a real console or a flash cartridge would trip over (docs/GBA-HARDWARE-CHECKLIST.md)"""
+    out = []
+    if len(d) < 0xC0:
+        return ['too short']
+    if d[3] != 0xEA:
+        out.append('no ARM branch at the start')
+    if d[4:0xA0] != LOGO:
+        out.append('boot logo wrong or missing')
+    if not re.match(rb'[A-Z0-9 ]+\0*$', d[0xA0:0xAC]):
+        out.append('title is not uppercase ASCII with zeros behind it')
+    if not re.match(rb'[A-Z0-9]{4}$', d[0xAC:0xB0]):
+        out.append('bad game code')
+    if d[0xB2] != 0x96 or d[0xB3] != 0:
+        out.append('fixed header bytes wrong')
+    if d[0xBD] != -(0x19 + sum(d[0xA0:0xBD])) & 0xFF:
+        out.append('header checksum wrong')
+    marks = [(m.start(), m.group()) for k in SAVE_MARKS for m in re.finditer(re.escape(k) + rb'\d', d)]
+    if len(marks) != 1 or not marks[0][1].startswith(b'SRAM_V') or marks[0][0] % 4:
+        out.append('needs exactly one save marker, SRAM_Vnnn, at a multiple of 4; found %s' % marks)
+    return out
+
+
+def check(path):
+    with open(path, 'rb') as f:
+        bad = problems(f.read())
+    for b in bad:
+        print('%s: %s' % (path, b))
+    return not bad
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--check':
+        if not check(sys.argv[2]):
+            sys.exit(1)
+        print('%s: header and save marker are right' % sys.argv[2])
+        return
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('rom')
     ap.add_argument('output')
-    ap.add_argument('--logo', metavar='GAME.gba')
     ap.add_argument('--engine', default=os.path.join(PORT, 'gba', 'engine.bin'), help=argparse.SUPPRESS)
     ap.add_argument('--layout', default=os.path.join(PORT, 'layout.txt'), help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -101,12 +145,13 @@ def main():
     if len(config) > IMAGE - CONFIG:
         sys.exit('too many layouts')
 
-    if args.logo:
-        engine[4:0xA0] = open(args.logo, 'rb').read()[4:0xA0]
+    engine[4:0xA0] = LOGO
     engine[0xBD] = -(0x19 + sum(engine[0xA0:0xBD])) & 0xFF
     out = bytes(engine).ljust(CONFIG, b'\xff') + config.ljust(IMAGE - CONFIG, b'\xff') + image
     with open(args.output, 'wb') as f:
         f.write(out)
+    if not check(args.output):
+        sys.exit('this file would not work on a real GBA')
     print('%s: %d KiB' % (args.output, len(out) // 1024))
 
 

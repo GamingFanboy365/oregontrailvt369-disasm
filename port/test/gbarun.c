@@ -13,6 +13,7 @@
  *                u mode sub N  run until the game is in this mode, N frames at most
  * RAM=hex gives the GBA address of the game's RAM, MAP=hex the address of mapBuf
  * and TOP=hex the address of faultOp (see engine.map).
+ * DIRTY=1 starts from the mess a flash cartridge's menu can leave.
  * WAV=file records the sound (raw 16-bit mono, 32768 Hz).
  * The save goes to OUTPREFIX.sav.
  * Build: cc -O2 -o gbarun port/test/gbarun.c -lmgba    (Debian/Ubuntu: libmgba-dev)
@@ -25,8 +26,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-static void quiet(struct mLogger *l, int c, enum mLogLevel v, const char *f, va_list a) { (void)l; (void)c; (void)v; (void)f; (void)a; }
 static struct mCore *core;
+static long complaints;
+
+/* mGBA reports what real hardware would not put up with as "game errors" */
+static void quiet(struct mLogger *l, int cat, enum mLogLevel level, const char *fmt, va_list args) {
+    (void)l;
+    if (level != mLOG_GAME_ERROR && level != mLOG_FATAL) return;
+    if (complaints++ < 5) { printf("%s: ", mLogCategoryName(cat)); vprintf(fmt, args); puts(""); }
+}
+
+/* A flash cartridge's menu can leave anything behind: noise in all memory, and the
+ * picture, sound, timers, DMA and interrupts running. */
+static void dirtyStart(void) {
+    unsigned r = 12345;
+#define NOISE (r = r * 1103515245 + 12345, r >> 8)
+    for (unsigned a = 0x02000000; a < 0x02040000; a += 4) core->busWrite32(core, a, NOISE);
+    for (unsigned a = 0x03000000; a < 0x03007F00; a += 4) core->busWrite32(core, a, NOISE);
+    for (unsigned a = 0x06000000; a < 0x06018000; a += 4) core->busWrite32(core, a, NOISE);
+    for (unsigned a = 0; a < 0x400; a += 4) {
+        core->busWrite32(core, 0x05000000 + a, NOISE); core->busWrite32(core, 0x07000000 + a, NOISE);
+    }
+    core->busWrite16(core, 0x04000084, 0x80);
+    for (unsigned a = 0x04000008; a < 0x04000056; a += 2) if (a != 0x0400004E) core->busWrite16(core, a, NOISE);
+    for (unsigned a = 0x04000060; a < 0x04000082; a += 2) core->busWrite16(core, a, NOISE);
+    core->busWrite16(core, 0x04000000, 0x7F42);
+    core->busWrite16(core, 0x04000004, 0x38);
+    core->busWrite32(core, 0x040000B0, 0x02000000); core->busWrite32(core, 0x040000B4, 0x03001000);
+    core->busWrite32(core, 0x040000B8, 0xA6000010);             /* every line, into the fast memory */
+    core->busWrite32(core, 0x040000BC, 0x02000000); core->busWrite32(core, 0x040000C0, 0x040000A0);
+    core->busWrite32(core, 0x040000C4, 0xB6000004);             /* sound samples */
+    for (unsigned a = 0x04000100; a < 0x04000110; a += 4) core->busWrite32(core, a, 0x00C0FF00);
+    core->busWrite16(core, 0x04000132, 0x43FF);
+    core->busWrite16(core, 0x04000204, 0x4317);
+    core->busWrite16(core, 0x04000200, 0x3FFF);
+    core->busWrite16(core, 0x04000208, 1);
+}
+
 static unsigned long font[160];
 
 static FILE *wav;
@@ -81,6 +117,8 @@ int main(int argc, char **argv) {
     snprintf(path, sizeof path, "%s.sav", argv[3]);
     core->loadSave(core, VFileOpen(path, O_RDWR | O_CREAT));
     core->reset(core);
+    if (getenv("DIRTY")) dirtyStart();
+    for (unsigned a = 0x03007500; a < 0x03007E80; a += 4) core->busWrite32(core, a, 0x57ACC57A);
     core->setAudioBufferSize(core, 2048);
     for (int i = 0; i < 2; i++) blip_set_rates(core->getAudioChannel(core, i), core->frequency(core), 32768);
     if (getenv("WAV")) wav = fopen(getenv("WAV"), "wb");
@@ -137,6 +175,9 @@ int main(int argc, char **argv) {
             if (um >= 0 && m == (unsigned)(um << 8 | us)) break;
         }
     }
+    unsigned low = 0x03007500;
+    while (low < 0x03007E80 && core->busRead32(core, low) == 0x57ACC57A) low += 4;
+    printf("stack: %u bytes used, %u free; %ld complaints\n", 0x03007F00 - low, low - 0x03007500, complaints);
     core->deinit(core);
     return 0;
 }

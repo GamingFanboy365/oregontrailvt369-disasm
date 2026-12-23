@@ -5,7 +5,7 @@ A disassembly of The Oregon Trail handheld by Basic Fun, a VT369
 
 <!-- status:begin -->
 **Disassembly: 100.0%** `████████████████████`  
-**GBA port: 86%** `█████████████████░░░`
+**GBA port: 88%** `█████████████████░░░`
 <!-- status:end -->
 
 Details and the to-do list: [STATUS.md](STATUS.md)
