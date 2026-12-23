@@ -1,0 +1,6 @@
+baserom.nes
+*.nes
+assets/
+build/
+dump/
+__pycache__/

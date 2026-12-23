@@ -1,0 +1,60 @@
+# The Oregon Trail (VT369) disassembly
+
+A disassembly of The Oregon Trail handheld by Basic Fun, a VT369
+"NES on a chip" game. It rebuilds the original ROM byte for byte.
+
+<!-- status:begin -->
+**Disassembly: 91.3%** `██████████████████░░`  
+**GBA port: 0%** `░░░░░░░░░░░░░░░░░░░░`
+<!-- status:end -->
+
+Details and the to-do list: [STATUS.md](STATUS.md)
+
+**Bring your own ROM.** Graphics, maps and most text are not in this
+repository; they are extracted from your copy. (Short event messages and table
+strings that sit between the code are part of the source.)
+
+## Building
+
+You need cc65 (`ca65`, `ld65`), Python 3 and make. Put the ROM here as
+`baserom.nes`; its SHA-1 with the NES 2.0 header (mapper 427) is
+`257ebc03f333bebebd4bc6ac54f9a057eaa186cf`.
+
+```bash
+make
+```
+
+This extracts `assets/`, builds `build/otrail.nes` and checks its SHA-1.
+
+## Assets
+
+```bash
+make dump
+```
+
+writes pictures of everything as it looks in the game:
+
+| Folder | Contents |
+|---|---|
+| `dump/metasprites/` | all 294 metasprites put together from their 16x16 tiles, right palette, transparent background; `metasprites.json` has the hotspot, palette and every OAM offset |
+| `dump/animations/` | each animation as an animated PNG and as a strip, frames lined up on the hotspot |
+| `dump/screens/` | all 54 backgrounds |
+| `dump/scenes/` | 25 complete game screens: background, text, tile blocks and objects |
+
+The editable originals are in `assets/`: tile sheets (indexed PNG), tile maps
+and `text.txt`. `make` puts your edits back into the ROM.
+
+## Contents
+
+| Path | |
+|---|---|
+| `src/bank30.s` - `bank37.s` | game code, one file per 8 KiB bank |
+| `src/bank38.s` | metasprite tables |
+| `src/bank39.s` | tile blocks and event text |
+| `src/bank3b.s` | shared library |
+| `src/fixed.s` | fixed banks: kernel, interrupts, drivers, tables |
+| `include/` | RAM map, VT369 registers, constants, macros |
+| `docs/` | [hardware](docs/hardware.md), [ROM map](docs/rom_map.md), [data formats](docs/data_formats.md), [game mechanics](docs/game_mechanics.md), [unused content](docs/unused.md) |
+
+A Game Boy Advance port, with the text laid out again for 240x160 and your ROM
+as the data source, is planned next.
