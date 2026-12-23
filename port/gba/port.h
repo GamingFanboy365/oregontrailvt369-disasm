@@ -28,6 +28,7 @@ struct Config {
     u32 magic;
     u16 aMode, aSubmode, aScreen, aIdleFrames, aIdleBlocks, layouts;
     u16 yesNo[4];                   /* tile numbers of "Y/N", 0 */
+    u16 tune[10];                   /* where each tune starts, in words from here; 0 = none */
     struct Layout layout[];
 };
 #define config ((const struct Config *)CONFIG_ADDR)

@@ -61,6 +61,6 @@ already in the source or in an asset file, and the ROM matches.
 - [x] Game logic (the original program, run by the engine)
 - [x] Graphics and input
 - [x] Saving
-- [x] Sound effects (new ones, see [docs/gba.md](docs/gba.md))
+- [x] Sound effects and landmark tunes (stand-ins, see [docs/gba.md](docs/gba.md))
 - [x] Hardware checklist ([docs/GBA-HARDWARE-CHECKLIST.md](docs/GBA-HARDWARE-CHECKLIST.md))
 - [ ] Tried on a real GBA

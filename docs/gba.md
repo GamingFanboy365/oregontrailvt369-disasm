@@ -38,6 +38,7 @@ power-off after a minute without a button is disabled.
 | `port/gba/save.c` | keeps the save chip's contents in SRAM, two copies in turn |
 | `port/gba/cart.c` | tests how fast the cartridge can be read |
 | `port/gba/sound.c` | sound effects |
+| `port/tunes.txt` | the landmark tunes |
 | `port/layout.txt` | which lines of each screen are shown |
 | `tools/gba.py` | puts engine, layouts and ROM together |
 
@@ -59,7 +60,33 @@ and so are delays meant for slow chips.
 
 The original's sounds are in a separate chip and not in the ROM
 ([sound.md](sound.md)). The effects here (cursor, choice, rifle, breakage, river,
-rain, thunder, wagon) are new, simple ones. The landmark tunes are silent.
+rain, thunder, wagon) are new, simple ones.
+
+The landmark tunes are **not the handheld's own music** either. They are the old
+songs that the 1985 computer game plays at these places, going by
+[a list on the Video Game Music Nerd blog](http://videogamemusicnerd.blogspot.com/2013/05/my-gaming-audio-history-oregon-trail.html);
+its manual says they "were popular by 1848". The melodies follow transcriptions
+of these traditional songs on abcnotation.com. The handheld has only nine tune
+commands, one for all rivers and one for all forts, so those got one song each:
+
+| Place | Song |
+|---|---|
+| Independence | Yankee Doodle |
+| Rivers | Shenandoah (Snake River in 1985) |
+| Forts | The Campbells Are Coming (Fort Kearney in 1985) |
+| Chimney Rock | Auld Lang Syne |
+| Independence Rock | Wayfaring Stranger |
+| South Pass | Believe Me, If All Those Endearing Young Charms |
+| Soda Springs | Charlie Is My Darling |
+| Blue Mountains | Long, Long Ago |
+| Willamette Valley | Vive l'Amour (Vive la Compagnie) |
+
+They are in `port/tunes.txt` as plain ABC notation: change them, or delete one to
+make that place silent, and build again. To hear them without a GBA:
+
+```bash
+python3 tools/tunes.py tunes
+```
 
 ## Known differences
 

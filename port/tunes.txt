@@ -1,0 +1,89 @@
+% The landmark tunes of the GBA version, in ABC notation.
+%
+% They are NOT the handheld's own recordings: those are in its sound chip, not in
+% the ROM.  They are the old songs that the 1985 computer game plays at these
+% places, as a single melody like there.  All of them are traditional or long out
+% of copyright.
+%
+% X: is the number of the sound command (docs/sound.md, 1-9).  Change anything you
+% like and run tools/gba.py again; no compiler is needed.  Understood: L: Q: K:
+% (with octave=1), notes with ^ _ = , ' and lengths, z, > <, ties, bars.
+
+X:1
+T:Auld Lang Syne (Chimney Rock)
+L:1/8
+Q:1/4=100
+K:D octave=1
+A,2|D3 D D2 F2|E3 D E2 F2|D3 D F2 A2|B6 B2|
+A3 F F2 D2|E3 D E2 F2|D3 B, B,2 A,2|D6 B2|
+A3 F F2 D2|E3 D E2 B2|A3 F F2 A2|B6 d2|
+A3 F F2 D2|E3 D E2 FE|D3 B, B,2 A,2|D6 z2|
+
+X:2
+T:Believe Me, If All Those Endearing Young Charms (South Pass)
+L:1/8
+Q:1/4=104
+K:D
+FE|D3E D2|D2F2A2|G2B2d2|d4 cB|A3G F2|E3D E2|F3G F2|E4 FE|
+D3E D2|D2F2A2|G2B2d2|d4 cB|Ad3 F2|E3D E2|D6|D2 z2 AG|
+F2A2 d2|d4 A2|B2G2d2|d4 cB|A3G F2|E3D E2|F3G F2|E4 FE|
+D3E D2|D2F2A2|G2B2d2|d4 cB|Ad3 F2|E3D E2|D6|D2 z4|
+
+X:3
+T:Shenandoah (rivers; the 1985 game has it at the Snake River)
+L:1/8
+Q:1/4=80
+K:D octave=1
+D|DD D3 E FG|B A3 z d-|dc B3 A BA|F A3 z A|
+BB B3 F AF|E D3 z E|F3 D F>B|A3 z|D>E F3 E|E2 D3 z2|
+
+X:4
+T:Long, Long Ago (Blue Mountains)
+L:1/8
+Q:1/4=108
+K:D octave=1
+D2 DE F2 FG|A2 BA F4|A2 GF E4|G2 FE D4|
+D2 DE F2 FG|A2 BA F4|A2 GF E2 FE|D6 z2|
+A2 GF E4|G2 FE D4|A2 GF E4|G2 FE D4|
+D2 DE F2 FG|A2 BA F4|A2 GF E2 FE|D6 z2|
+
+X:5
+T:Charlie Is My Darling (Soda Springs)
+L:1/8
+Q:1/4=120
+K:Dm
+D>E F>G A2 d>A|B2 d>B A2 d>A|D>E F>G A2 d>e|f<d e>^c d2 z d|
+^c>A =B>c d>e f>d|^c>A =B>c d2- d>e|f>e f>d c>A FG/A/|B>G A>F E2 A2|
+D>E F>G A2 d>A|B2 d>B A2 d>A|D>E F>G A2 d>e|f<d e>^c d2 z2|
+
+X:6
+T:The Campbells Are Coming (forts; the 1985 game has it at Fort Kearney)
+L:1/8
+Q:3/8=104
+K:G
+BA|G2e dBG|BcB B2A|G2e dBG|ABA A2G|Bde dBG|dBd gab|geg dBG|BcB B2 d|
+g2g gab|ded dBd|g2g gab|e2e e2d|def gfe|def gab|geg dBG|B2B B2 z|
+
+X:7
+T:Vive l'Amour, or Vive la Compagnie (Willamette Valley)
+L:1/8
+Q:3/8=112
+K:G octave=1
+D|GGG GFE|DED B,2D|GGG A2F|G3- G2D|GGG GFE|DED B,2D|GGG A2F|G3- G2 z|
+BBB BBB|ccc c3|AAA AAA|BBB B3|GGG G3|AAA A3|FFF E2F|G3- G2 z|
+
+X:8
+T:Wayfaring Stranger (Independence Rock)
+L:1/4
+Q:1/4=120
+K:Dm
+DDA|A4-|AGAG|FD3-|D DDA|G4-|GDFG|A4-|A DDA|A4-|AGAG|FD3-|D DDA|G4-|GFDC|D4-|D AAc|
+d4-|dAcd|AG3-|G AAc|d4-|dcdc|A4-|A ABc|A4-|AFGA|FD3-|D DDA|G4-|GFDC|D4-|D z|
+
+X:9
+T:Yankee Doodle (Independence)
+L:1/8
+Q:1/4=132
+K:G octave=1
+D|GG AB|GB AD|GG AB|G2 FD|GG AB|cB AG|FD EF|G2 G2|
+E>F ED|EF G2|D>E DC|B,C D2|E>F ED|EF GE|DG FA|G2 G z|

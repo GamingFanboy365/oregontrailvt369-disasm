@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from layout import ROM_SHA1                                     # noqa: E402
+from tunes import pack, read_tunes                             # noqa: E402
 
 PORT = os.path.join(HERE, '..', 'port')
 CONFIG, IMAGE = 0x10000, 0x20000
@@ -140,10 +141,15 @@ def main():
         sys.exit('engine too big')
     layouts = read_layouts(args.layout)
     config = struct.pack('<4s6H3Hxx', b'OTGB', *(ram_addresses() + [len(layouts)] + yes_no_tiles(image)))
-    for head, lines, _ in layouts:
-        config += bytes(head + lines)
+    body = b''.join(bytes(head + lines) for head, lines, _ in layouts)
+    body += bytes(-len(body) % 4)
+    tunes, where = read_tunes(), []
+    for i in range(10):                 # offsets in words, 0 = silent
+        where.append((len(config) + 20 + len(body)) // 4 if i in tunes else 0)
+        body += pack(tunes[i]) if i in tunes else b''
+    config += struct.pack('<10H', *where) + body
     if len(config) > IMAGE - CONFIG:
-        sys.exit('too many layouts')
+        sys.exit('too many layouts and tunes')
 
     engine[4:0xA0] = LOGO
     engine[0xBD] = -(0x19 + sum(engine[0xA0:0xBD])) & 0xFF

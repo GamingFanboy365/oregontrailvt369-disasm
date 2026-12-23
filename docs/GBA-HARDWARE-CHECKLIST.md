@@ -186,7 +186,7 @@ power-on changes it.
 
 | Test | Result |
 |---|---|
-| Fresh clone, arm-none-eabi-gcc 9.2.1 and 13.2 | builds with both; IWRAM ends at 0x03006D5C and 0x03006B70 |
+| Fresh clone, arm-none-eabi-gcc 9.2.1 and 13.2 | builds with both; IWRAM ends at 0x03006D70 and 0x03006B84 |
 | Final file's header and save marker | checked by every `make gba` |
 | mGBA, fresh start | boots, plays; no hardware-misuse warnings from mGBA |
 | mGBA, started from noise in all memory with DMA, timers, sound and interrupts running (`DIRTY=1`, `port/test/gbarun.c`) | the same (the two bad reads mGBA then reports come from the simulated DMA, before the first instruction) |

@@ -31,3 +31,5 @@ what it sounds like.
 Tunes and background noise are sent with $20 added (`SND_LOOP`), presumably to
 repeat them. The game never sends 0E or 10, so the chip may hold sounds nobody
 hears.
+
+The GBA version has stand-ins for these, see [gba.md](gba.md#sound).
