@@ -35,10 +35,10 @@
         .word   text
 .endmacro
 
-; Text record: ROM bank, address at $8000, character set (0 normal, 1 light)
-.macro message bank, addr, font
-        .word   addr
-        .byte   bank, font
+; Text record: label from assets.inc (bank and address), font (0 normal, 1 light)
+.macro message text, font
+        .word   .loword(text)
+        .byte   ^text, font
 .endmacro
 
 ; Dispatch entry: routine in a bank mapped at $A000

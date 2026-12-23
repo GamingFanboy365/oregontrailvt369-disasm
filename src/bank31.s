@@ -219,7 +219,7 @@ Scr_Landmark:
         jsr     ShowScreen
         ldx     landmark
         lda     LandmarkTunes,x
-        ora     #$20
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @loop1:
         jsr     LandmarkInput
@@ -376,19 +376,19 @@ Scr_AfterRest:
 ; -----------------------------------------------------------------------------
 ; MenuCursorObjects
 MenuCursorObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MenuCursorObjects_list
+        lda     #<MenuCursorObjectsList
         sta     ptr0
-        lda     #>MenuCursorObjects_list
+        lda     #>MenuCursorObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MenuCursorObjects_list:
+MenuCursorObjectsList:
         .byte   3
         object  SPR_DIGIT, 0, 1, 178, 199
         object  OBJ_OFF, 0, 0, 146, 80
@@ -489,7 +489,7 @@ NoBulletsInput:
 @exit:
         rts
 
-LandmarkMenuInput_tbl:
+LandmarkMenuCursorY:
         .byte   $6E, $76, $7E, $86, $8E, $96, $9E, $A6, $AE, $B6
 
 ; -----------------------------------------------------------------------------
@@ -516,9 +516,9 @@ LandmarkMenuInput:
         jsr     j_PlaySound
         lda     atLandmark
         bne     @skip4
-        lda     #$D0
+        lda     #<MenuTargets
         sta     ptr0
-        lda     #$A5
+        lda     #>MenuTargets
         bne     @skip5
 @skip4:
         lda     #<LandmarkMenuTargets
@@ -547,7 +547,7 @@ LandmarkMenuInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     LandmarkMenuInput_tbl,x
+        lda     LandmarkMenuCursorY,x
         sta     obj2Y
         inx
         stx     obj0Frame
@@ -555,8 +555,18 @@ LandmarkMenuInput:
         jsr     j_PlaySound
 @exit:
         rts
-        ; no reference found
-        .byte   $02, $00, $03, $00, $03, $0F, $03, $01, $03, $03, $03, $04, $01, $04, $03, $05
+
+; mode, submode for every menu entry
+; Not at a landmark: the trail menu
+MenuTargets:
+        .byte   $02, $00
+        .byte   $03, $00
+        .byte   $03, $0F
+        .byte   $03, $01
+        .byte   $03, $03
+        .byte   $03, $04
+        .byte   $01, $04
+        .byte   $03, $05
         .byte   $02, $14
 
 ; mode, submode for every menu entry
@@ -650,7 +660,7 @@ TrailMenuInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     LandmarkMenuInput_tbl,x
+        lda     LandmarkMenuCursorY,x
         sta     obj2Y
         inx
         stx     obj0Frame
@@ -1241,10 +1251,10 @@ TypeLetter:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr0
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr0Hi
         lda     cursor
         asl     a
@@ -1256,9 +1266,9 @@ TypeLetter:
         inx
         txa
         clc
-        adc     #$40
+        adc     #<FontMapLetters
         sta     ptr1
-        lda     #$D0
+        lda     #>FontMapLetters
         adc     #$00
         sta     ptr1Hi
         ldy     #$00
@@ -1289,16 +1299,16 @@ EraseLetter:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr0
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr0Hi
         lda     #$20
         sta     (ptr0),y
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     ptr2
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     ptr2Hi
         dec     msgLen
         bpl     @skip1
@@ -1499,10 +1509,10 @@ DefaultNames4:
         asl     a
         asl     a
         clc
-        adc     #$E5
+        adc     #<DefaultNameText
         sta     ptr0
         lda     #$00
-        adc     #$B0
+        adc     #>DefaultNameText
         sta     ptr0Hi
         lda     victim
         asl     a
@@ -1510,10 +1520,10 @@ DefaultNames4:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr1
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr1Hi
         ldy     #$00
 @loop2:
@@ -1589,10 +1599,10 @@ DefaultNames3:
         asl     a
         asl     a
         clc
-        adc     #$E5
+        adc     #<DefaultNameText
         sta     ptr0
         lda     #$00
-        adc     #$B0
+        adc     #>DefaultNameText
         sta     ptr0Hi
         lda     victim
         asl     a
@@ -1600,10 +1610,10 @@ DefaultNames3:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr1
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr1Hi
         ldy     #$00
 @loop2:
@@ -1670,10 +1680,10 @@ DefaultNames2:
         asl     a
         asl     a
         clc
-        adc     #$E5
+        adc     #<DefaultNameText
         sta     ptr0
         lda     #$00
-        adc     #$B0
+        adc     #>DefaultNameText
         sta     ptr0Hi
         lda     victim
         asl     a
@@ -1681,10 +1691,10 @@ DefaultNames2:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr1
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr1Hi
         ldy     #$00
 @loop2:
@@ -1741,10 +1751,10 @@ DefaultNames1:
         asl     a
         asl     a
         clc
-        adc     #$E5
+        adc     #<DefaultNameText
         sta     ptr0
         lda     #$00
-        adc     #$B0
+        adc     #>DefaultNameText
         sta     ptr0Hi
         lda     victim
         asl     a
@@ -1752,10 +1762,10 @@ DefaultNames1:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     ptr1
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     ptr1Hi
         ldy     #$00
 @loop1:
@@ -1797,10 +1807,10 @@ GetNamePtr:
         asl     a
         asl     a
         clc
-        adc     #$C3
+        adc     #<partyNames
         sta     textPtr
         lda     #$00
-        adc     #$0E
+        adc     #>partyNames
         sta     textPtrHi
         ldx     victim
         lda     nameLen,x
@@ -1858,7 +1868,7 @@ ShuffleNames:
         sta     nameOrder,y
         rts
 
-DemoNameText:
+DefaultNameText:
         .byte   "Zeke    "
         .byte   "Emily   "
         .byte   "Anna    "
@@ -1889,9 +1899,9 @@ ClearAttrArea:
 ; -----------------------------------------------------------------------------
 ; DemoNames
 DemoNames:
-        lda     #<DemoNameText
+        lda     #<DefaultNameText
         sta     ptr0
-        lda     #>DemoNameText
+        lda     #>DefaultNameText
         sta     ptr0Hi
         ldx     #$00
 @loop1:
@@ -1926,7 +1936,7 @@ DemoNames:
         stx     nameLen1
         rts
 
-PickLandmarkMenu_tbl:
+LandmarkMenuBreaks:
         .byte   $00, $03, $05, $09, $0B, $0D, $0F
 
 ; -----------------------------------------------------------------------------
@@ -1938,7 +1948,7 @@ PickLandmarkMenu:
         bne     @skip2
 @loop1:
         lda     landmark
-        cmp     PickLandmarkMenu_tbl,x
+        cmp     LandmarkMenuBreaks,x
         bne     @skip1
         lda     #$09
         sta     atLandmark
@@ -1983,9 +1993,28 @@ DrawNoBulletsBox:
         jsr     j_DrawTileBlock
         rts
 
-; Tune number for PlaySound, by landmark
+; Tune by landmark
 LandmarkTunes:
-        .byte   $09, $03, $03, $06, $01, $06, $08, $02, $03, $06, $05, $06, $03, $06, $04, $06, $03, $03, $03, $07
+        .byte   SND_TUNE_INDEPENDENCE
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_CHIMNEY_ROCK
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_IND_ROCK
+        .byte   SND_TUNE_SOUTH_PASS
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_SODA_SPRINGS
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_BLUE_MOUNTAINS
+        .byte   SND_TUNE_FORT
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_RIVER
+        .byte   SND_TUNE_RIVER
+        .byte   SND_ARRIVAL
 
 ; -----------------------------------------------------------------------------
 ; NameDemoKeys - Try-Me mode types a name.

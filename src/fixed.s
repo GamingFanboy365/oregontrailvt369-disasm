@@ -61,28 +61,28 @@ InitMemory:
         sta     tileMap3,x
         sta     objects,x
         sta     objByte0,x
-        sta     $0E00,x
-        sta     $0F00,x
-        sta     $1000,x
-        sta     $1100,x
-        sta     $1200,x
-        sta     $1300,x
-        sta     $1400,x
-        sta     $1500,x
-        sta     $1600,x
-        sta     $1700,x
-        sta     $1800,x
-        sta     $1900,x
-        sta     $1A00,x
-        sta     $1B00,x
-        sta     $1C00,x
-        sta     $1D00,x
-        sta     $1E00,x
-        sta     $1F00,x
+        sta     RAM+$0E00,x
+        sta     RAM+$0F00,x
+        sta     RAM+$1000,x
+        sta     RAM+$1100,x
+        sta     RAM+$1200,x
+        sta     RAM+$1300,x
+        sta     RAM+$1400,x
+        sta     RAM+$1500,x
+        sta     RAM+$1600,x
+        sta     RAM+$1700,x
+        sta     RAM+$1800,x
+        sta     RAM+$1900,x
+        sta     RAM+$1A00,x
+        sta     RAM+$1B00,x
+        sta     RAM+$1C00,x
+        sta     RAM+$1D00,x
+        sta     RAM+$1E00,x
+        sta     RAM+$1F00,x
         inx
         bne     @loop1
 @loop2:
-        sta     $0100,x
+        sta     RAM+$0100,x
         inx
         cpx     #$F0
         bcc     @loop2
@@ -358,7 +358,7 @@ CopyMapToBuffer:
         sta     vramAddr
         lda     #$20
         sta     vramAddrHi
-CopyMapToBuffer_C2BF:
+CopyMapToBuffer_Go:
         lda     #<tileMap
         sta     copyDst
         lda     #>tileMap
@@ -384,13 +384,13 @@ CopyMapToBuffer2:
         sta     vramAddr
         lda     #$24
         sta     vramAddrHi
-        jmp     CopyMapToBuffer_C2BF
+        jmp     CopyMapToBuffer_Go
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_C2E7
-unused_rts_C2E7:
+; unused_rts6
+unused_rts6:
         rts
 
 ; <<<< end of unused code
@@ -807,7 +807,7 @@ DrawMetasprite:
         adc     #$00
         sta     ptr2Hi
         jsr     DrawMetaspriteCells
-        jmp     unused_DrawMetaspriteFlipXY_C597
+        jmp     unused_DrawMetaspriteFlipXY_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -815,13 +815,13 @@ DrawMetasprite:
 ; unused_DrawMetaspriteFlipX
 unused_DrawMetaspriteFlipX:
         jsr     unused_CellsFlipX
-        jmp     unused_DrawMetaspriteFlipXY_C597
+        jmp     unused_DrawMetaspriteFlipXY_Exit
 
 ; -----------------------------------------------------------------------------
 ; unused_DrawMetaspriteFlipY
 unused_DrawMetaspriteFlipY:
         jsr     unused_CellsFlipY
-        jmp     unused_DrawMetaspriteFlipXY_C597
+        jmp     unused_DrawMetaspriteFlipXY_Exit
 
 ; -----------------------------------------------------------------------------
 ; unused_DrawMetaspriteFlipXY
@@ -829,7 +829,7 @@ unused_DrawMetaspriteFlipXY:
         jsr     unused_CellsFlipXY
 
 ; <<<< end of unused code
-unused_DrawMetaspriteFlipXY_C597:
+unused_DrawMetaspriteFlipXY_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -1464,9 +1464,9 @@ unused_SetBlockAttributes:
         asl     a
         asl     a
         clc
-        adc     #$C0
+        adc     #<$0BC0
         sta     mapPtr
-        lda     #$0B
+        lda     #>$0BC0
         adc     #$00
         sta     mapPtrHi
         ldx     #$00
@@ -2172,7 +2172,7 @@ DigitGlyphs:
 
 ; Character, address of its tile number
 FontMap:
-        .word   $20, EraseLetter_tbl
+        .word   $20, GlyphTilesSpace
         .word   '0', GlyphTiles
         .word   '1', GlyphTiles+1
         .word   '2', GlyphTiles+2
@@ -2239,108 +2239,108 @@ FontMapLetters:
         .word   'z', GlyphTiles+35
         .word   ',', GlyphTiles+62
         .word   '_', GlyphTiles+63
-        .word   '$', DrawMoneyRight_tbl
-        .word   ':', DrawMoneyRight_tbl+1
-        .word   '.', DrawMoneyInline_tbl
-        .word   '?', DrawMoneyInline_tbl+1
-        .word   '-', DrawMoneyInline_tbl+2
-        .word   $22, DrawMoneyInline_tbl+3
-        .word   $27, DrawMoneyInline_tbl+4
-        .word   '<', EraseLetter_tbl+1
-        .word   '>', EraseLetter_tbl+2
-        .word   '/', EraseLetter_tbl+3
-        .word   '(', EraseLetter_tbl+4
-        .word   ')', EraseLetter_tbl+5
-        .word   '!', EraseLetter_tbl+6
-        .word   ';', DrawMessage_tbl+7
-        .word   '~', DrawMoneyInline_tbl+3
+        .word   '$', GlyphTilesDollar
+        .word   ':', GlyphTilesDollar+1
+        .word   '.', GlyphTilesDot
+        .word   '?', GlyphTilesDot+1
+        .word   '-', GlyphTilesDot+2
+        .word   $22, GlyphTilesDot+3
+        .word   $27, GlyphTilesDot+4
+        .word   '<', GlyphTilesSpace+1
+        .word   '>', GlyphTilesSpace+2
+        .word   '/', GlyphTilesSpace+3
+        .word   '(', GlyphTilesSpace+4
+        .word   ')', GlyphTilesSpace+5
+        .word   '!', GlyphTilesSpace+6
+        .word   ';', GlyphTilesAltSpace+7
+        .word   '~', GlyphTilesDot+3
         .word   $80, $0080
 
 DigitGlyphsAlt:
-        .word   EraseLetter_tbl+7, EraseLetter_tbl+8, EraseLetter_tbl+9, EraseLetter_tbl+10, EraseLetter_tbl+11
-        .word   EraseLetter_tbl+12, EraseLetter_tbl+13, EraseLetter_tbl+14, EraseLetter_tbl+15, EraseLetter_tbl+16
+        .word   GlyphTilesSpace+7, GlyphTilesSpace+8, GlyphTilesSpace+9, GlyphTilesSpace+10, GlyphTilesSpace+11
+        .word   GlyphTilesSpace+12, GlyphTilesSpace+13, GlyphTilesSpace+14, GlyphTilesSpace+15, GlyphTilesSpace+16
 
-; Second character set (white on the dark panels)
+; Second character set (black on the white panels)
 FontMapAlt:
-        .word   $20, DrawMessage_tbl
-        .word   '0', EraseLetter_tbl+7
-        .word   '1', EraseLetter_tbl+8
-        .word   '2', EraseLetter_tbl+9
-        .word   '3', EraseLetter_tbl+10
-        .word   '4', EraseLetter_tbl+11
-        .word   '5', EraseLetter_tbl+12
-        .word   '6', EraseLetter_tbl+13
-        .word   '7', EraseLetter_tbl+14
-        .word   '8', EraseLetter_tbl+15
-        .word   '9', EraseLetter_tbl+16
-        .word   'a', EraseLetter_tbl+17
-        .word   'b', EraseLetter_tbl+18
-        .word   'c', EraseLetter_tbl+19
-        .word   'd', EraseLetter_tbl+20
-        .word   'e', EraseLetter_tbl+21
-        .word   'f', EraseLetter_tbl+22
-        .word   'g', EraseLetter_tbl+23
-        .word   'h', EraseLetter_tbl+24
-        .word   'i', EraseLetter_tbl+25
-        .word   'j', EraseLetter_tbl+26
-        .word   'k', EraseLetter_tbl+27
-        .word   'l', EraseLetter_tbl+28
-        .word   'm', EraseLetter_tbl+29
-        .word   'n', EraseLetter_tbl+30
-        .word   'o', EraseLetter_tbl+31
-        .word   'p', EraseLetter_tbl+32
-        .word   'q', EraseLetter_tbl+33
-        .word   'r', EraseLetter_tbl+34
-        .word   's', EraseLetter_tbl+35
-        .word   't', EraseLetter_tbl+36
-        .word   'u', EraseLetter_tbl+37
-        .word   'v', EraseLetter_tbl+38
-        .word   'w', EraseLetter_tbl+39
-        .word   'x', EraseLetter_tbl+40
-        .word   'y', EraseLetter_tbl+41
-        .word   'z', EraseLetter_tbl+42
-        .word   'A', EraseLetter_tbl+43
-        .word   'B', EraseLetter_tbl+44
-        .word   'C', EraseLetter_tbl+45
-        .word   'D', EraseLetter_tbl+46
-        .word   'E', EraseLetter_tbl+47
-        .word   'F', EraseLetter_tbl+48
-        .word   'G', EraseLetter_tbl+49
-        .word   'H', EraseLetter_tbl+50
-        .word   'I', EraseLetter_tbl+51
-        .word   'J', EraseLetter_tbl+52
-        .word   'K', EraseLetter_tbl+53
-        .word   'L', EraseLetter_tbl+54
-        .word   'M', EraseLetter_tbl+55
-        .word   'N', EraseLetter_tbl+56
-        .word   'O', EraseLetter_tbl+57
-        .word   'P', EraseLetter_tbl+58
-        .word   'Q', EraseLetter_tbl+59
-        .word   'R', EraseLetter_tbl+60
-        .word   'S', EraseLetter_tbl+61
-        .word   'T', EraseLetter_tbl+62
-        .word   'U', EraseLetter_tbl+63
-        .word   'V', EraseLetter_tbl+64
-        .word   'W', EraseLetter_tbl+65
-        .word   'X', EraseLetter_tbl+66
-        .word   'Y', EraseLetter_tbl+67
-        .word   'Z', EraseLetter_tbl+68
-        .word   ',', EraseLetter_tbl+69
-        .word   '_', EraseLetter_tbl+70
-        .word   '$', EraseLetter_tbl+71
-        .word   ':', EraseLetter_tbl+72
-        .word   '.', EraseLetter_tbl+73
-        .word   '?', EraseLetter_tbl+74
-        .word   '-', EraseLetter_tbl+75
-        .word   $22, EraseLetter_tbl+76
-        .word   $27, EraseLetter_tbl+77
-        .word   '<', DrawMessage_tbl+1
-        .word   '>', DrawMessage_tbl+2
-        .word   '/', DrawMessage_tbl+3
-        .word   '(', DrawMessage_tbl+4
-        .word   ')', DrawMessage_tbl+5
-        .word   '!', DrawMessage_tbl+6
-        .word   ';', DrawMessage_tbl+8
+        .word   $20, GlyphTilesAltSpace
+        .word   '0', GlyphTilesSpace+7
+        .word   '1', GlyphTilesSpace+8
+        .word   '2', GlyphTilesSpace+9
+        .word   '3', GlyphTilesSpace+10
+        .word   '4', GlyphTilesSpace+11
+        .word   '5', GlyphTilesSpace+12
+        .word   '6', GlyphTilesSpace+13
+        .word   '7', GlyphTilesSpace+14
+        .word   '8', GlyphTilesSpace+15
+        .word   '9', GlyphTilesSpace+16
+        .word   'a', GlyphTilesSpace+17
+        .word   'b', GlyphTilesSpace+18
+        .word   'c', GlyphTilesSpace+19
+        .word   'd', GlyphTilesSpace+20
+        .word   'e', GlyphTilesSpace+21
+        .word   'f', GlyphTilesSpace+22
+        .word   'g', GlyphTilesSpace+23
+        .word   'h', GlyphTilesSpace+24
+        .word   'i', GlyphTilesSpace+25
+        .word   'j', GlyphTilesSpace+26
+        .word   'k', GlyphTilesSpace+27
+        .word   'l', GlyphTilesSpace+28
+        .word   'm', GlyphTilesSpace+29
+        .word   'n', GlyphTilesSpace+30
+        .word   'o', GlyphTilesSpace+31
+        .word   'p', GlyphTilesSpace+32
+        .word   'q', GlyphTilesSpace+33
+        .word   'r', GlyphTilesSpace+34
+        .word   's', GlyphTilesSpace+35
+        .word   't', GlyphTilesSpace+36
+        .word   'u', GlyphTilesSpace+37
+        .word   'v', GlyphTilesSpace+38
+        .word   'w', GlyphTilesSpace+39
+        .word   'x', GlyphTilesSpace+40
+        .word   'y', GlyphTilesSpace+41
+        .word   'z', GlyphTilesSpace+42
+        .word   'A', GlyphTilesSpace+43
+        .word   'B', GlyphTilesSpace+44
+        .word   'C', GlyphTilesSpace+45
+        .word   'D', GlyphTilesSpace+46
+        .word   'E', GlyphTilesSpace+47
+        .word   'F', GlyphTilesSpace+48
+        .word   'G', GlyphTilesSpace+49
+        .word   'H', GlyphTilesSpace+50
+        .word   'I', GlyphTilesSpace+51
+        .word   'J', GlyphTilesSpace+52
+        .word   'K', GlyphTilesSpace+53
+        .word   'L', GlyphTilesSpace+54
+        .word   'M', GlyphTilesSpace+55
+        .word   'N', GlyphTilesSpace+56
+        .word   'O', GlyphTilesSpace+57
+        .word   'P', GlyphTilesSpace+58
+        .word   'Q', GlyphTilesSpace+59
+        .word   'R', GlyphTilesSpace+60
+        .word   'S', GlyphTilesSpace+61
+        .word   'T', GlyphTilesSpace+62
+        .word   'U', GlyphTilesSpace+63
+        .word   'V', GlyphTilesSpace+64
+        .word   'W', GlyphTilesSpace+65
+        .word   'X', GlyphTilesSpace+66
+        .word   'Y', GlyphTilesSpace+67
+        .word   'Z', GlyphTilesSpace+68
+        .word   ',', GlyphTilesSpace+69
+        .word   '_', GlyphTilesSpace+70
+        .word   '$', GlyphTilesSpace+71
+        .word   ':', GlyphTilesSpace+72
+        .word   '.', GlyphTilesSpace+73
+        .word   '?', GlyphTilesSpace+74
+        .word   '-', GlyphTilesSpace+75
+        .word   $22, GlyphTilesSpace+76
+        .word   $27, GlyphTilesSpace+77
+        .word   '<', GlyphTilesAltSpace+1
+        .word   '>', GlyphTilesAltSpace+2
+        .word   '/', GlyphTilesAltSpace+3
+        .word   '(', GlyphTilesAltSpace+4
+        .word   ')', GlyphTilesAltSpace+5
+        .word   '!', GlyphTilesAltSpace+6
+        .word   ';', GlyphTilesAltSpace+8
         .word   $80, $0080
         .byte   $00
 
@@ -2351,64 +2351,64 @@ GlyphTiles:
         .byte   $37, $3A, $3B, $3E, $0D, $10, $11, $14, $15, $18, $19, $1C, $1D, $20, $21, $24
         .byte   $25, $28, $29, $2C, $2D, $30, $31, $34, $35, $38, $39, $3C, $3D, $3F, $40, $41
 
-DrawMoneyRight_tbl:
+GlyphTilesDollar:
         .byte   $42, $43
 
-DrawMoneyInline_tbl:
+GlyphTilesDot:
         .byte   $44, $45, $46, $47, $48
 
-EraseLetter_tbl:
+GlyphTilesSpace:
         .byte   $01, $49, $4A, $4B, $4C, $4D, $4E, $4F, $51, $52, $55, $56, $59, $5A, $5D, $5E
         .byte   $61, $50, $53, $54, $57, $58, $5B, $5C, $5F, $60, $63, $64, $65, $66, $67, $68
         .byte   $69, $6A, $6B, $6C, $6D, $6E, $6F, $70, $71, $72, $73, $74, $76, $77, $7A, $7B
         .byte   $7E, $7F, $82, $83, $86, $87, $8A, $8B, $8E, $8F, $92, $93, $94, $95, $96, $97
         .byte   $98, $99, $9A, $9B, $9C, $75, $78, $79, $7C, $7D, $80, $81, $84, $85
 
-DrawMessage_tbl:
+GlyphTilesAltSpace:
         .byte   $62, $88, $89, $8C, $8D, $90, $91, $9D, $9E
 
 ; The trail as a graph: from, to, miles, 0, text while travelling, text on arrival (bank $2E)
 TrailLegs:
         .byte   0, 1, 102, 0
-        .word   $86F0, $8C14
+        .word   .loword(Txt_FromIndependenceToKansasRiver), .loword(Txt_AtKansasRiver)
         .byte   1, 2, 83, 1
-        .word   $8744, $8C68
+        .word   .loword(Txt_FromKansasRiverToBigBlueRiver), .loword(Txt_AtBigBlueRiver)
         .byte   2, 3, 119, 2
-        .word   $8798, $8CBC
+        .word   .loword(Txt_FromBigBlueRiverToFortKearney), .loword(Txt_AtFortKearney)
         .byte   3, 4, 250, 3
-        .word   $87EC, $8D10
+        .word   .loword(Txt_FromFortKearneyToChimneyRock), .loword(Txt_AtChimneyRock)
         .byte   4, 5, 86, 4
-        .word   $8824, $8D64
+        .word   .loword(Txt_FromChimneyRockToFortLaramie), .loword(Txt_AtFortLaramie)
         .byte   5, 6, 190, 5
-        .word   $885C, $8DB8
+        .word   .loword(Txt_FromFortLaramieToIndependenceRock), .loword(Txt_AtIndependenceRock)
         .byte   6, 7, 102, 6
-        .word   $8894, $8E0C
+        .word   .loword(Txt_FromIndependenceRockToSouthPass), .loword(Txt_AtSouthPass)
         .byte   7, 8, 57, 7
-        .word   $88CC, $8E60
+        .word   .loword(Txt_FromSouthPassToGreenRiver), .loword(Txt_AtGreenRiver)
         .byte   7, 9, 125, 9
-        .word   $8974, $8F5C
+        .word   .loword(Txt_FromSouthPassToFortBridger), .loword(Txt_AtFortBridger)
         .byte   8, 10, 144, 8
-        .word   $8920, $8F08
+        .word   .loword(Txt_FromGreenRiverToSodaSprings), .loword(Txt_AtSodaSprings)
         .byte   9, 10, 162, 10
-        .word   $89AC, $8F08
+        .word   .loword(Txt_FromFortBridgerToSodaSprings), .loword(Txt_AtSodaSprings)
         .byte   10, 11, 57, 11
-        .word   $89E4, $8FB0
+        .word   .loword(Txt_FromSodaSpringsToFortHall), .loword(Txt_AtFortHall)
         .byte   11, 12, 182, 12
-        .word   $8A1C, $9004
+        .word   .loword(Txt_FromFortHallToSnakeRiver), .loword(Txt_AtSnakeRiver)
         .byte   12, 13, 114, 13
-        .word   $8A70, $9058
+        .word   .loword(Txt_FromSnakeRiverToFortBoise), .loword(Txt_AtFortBoise)
         .byte   13, 14, 160, 14
-        .word   $8AC4, $90AC
+        .word   .loword(Txt_FromFortBoiseToBlueMountains), .loword(Txt_AtBlueMountains)
         .byte   14, 15, 55, 15
-        .word   $8AFC, $9154
+        .word   .loword(Txt_FromBlueMountainsToFortWallaWalla), .loword(Txt_AtFortWallaWalla)
         .byte   14, 16, 125, 17
-        .word   $8B88, $91A8
+        .word   .loword(Txt_FromBlueMountainsToTheDalles), .loword(Txt_AtTheDalles)
         .byte   15, 16, 120, 16
-        .word   $8B50, $91A8
+        .word   .loword(Txt_FromFortWallaWallaToTheDalles), .loword(Txt_AtTheDalles)
         .byte   16, 19, 100, 18
-        .word   $8BC0, $91A8
+        .word   .loword(Txt_FromTheDallesToWillamette), .loword(Txt_AtTheDalles)
         .byte   16, 18, 0, 18
-        .word   $8BC0, $91A8
+        .word   .loword(Txt_FromTheDallesToWillamette), .loword(Txt_AtTheDalles)
         .byte   $E2, $1D, $3E, $16, $2A, $10, $81, $0B, $04, $08, $79, $05, $A9, $03, $67, $02
         .byte   $8C, $01, $FA, $00, $00, $01, $02
 
@@ -2755,14 +2755,20 @@ WeatherNames:
         .byte   "Very Rainy      "
         .byte   "Snowy           "
         .byte   "Very Snowy      "
+
+HealthNames:
         .byte   "Good            "
         .byte   "Fair            "
         .byte   "Poor            "
         .byte   "Very Poor       "
-        .byte   $08, $10, $19, "!)1:BJR[cks|", $84
+
+; Chance of an event out of 256, by the number of quiet days so far.  Rises evenly
+; to certain; the number is how many entries there are.
+Chance31:
+        .byte   $08, $10, $19, $21, $29, $31, $3A, $42, $4A, $52, $5B, $63, $6B, $73, $7C, $84
         .byte   $8C, $94, $9D, $A5, $AD, $B5, $BE, $C6, $CE, $D6, $DF, $E7, $EF, $F7, $FF
 
-Ev_Fog_tbl:
+Chance183:
         .byte   $01, $03, $04, $06, $07, $08, $0A, $0B, $0D, $0E, $0F, $11, $12, $13, $15, $16
         .byte   $18, $19, $1A, $1C, $1D, $1F, $20, $21, $23, $24, $26, $27, $28, $2A, $2B, $2D
         .byte   $2E, $2F, $31, $32, $34, $35, $36, $38, $39, $3A, $3C, $3D, $3F, $40, $41, $43
@@ -2776,17 +2782,22 @@ Ev_Fog_tbl:
         .byte   $E0, $E2, $E3, $E4, $E6, $E7, $E9, $EA, $EB, $ED, $EE, $F0, $F1, $F2, $F4, $F5
         .byte   $F6, $F8, $F9, $FB, $FC, $FD, $FF
 
-Ev_Thunderstorm_tbl:
+Chance68:
         .byte   $04, $08, $0B, $0F, $13, $17, $1A, $1E, $22, $26, $2A, $2D, $31, $35, $39, $3C
         .byte   $40, $44, $48, $4B, $4F, $53, $57, $5B, $5E, $62, $66, $6A, $6D, $71, $75, $79
         .byte   $7D, $80, $84, $88, $8C, $8F, $93, $97, $9B, $9F, $A2, $A6, $AA, $AE, $B1, $B5
         .byte   $B9, $BD, $C1, $C4, $C8, $CC, $D0, $D3, $D7, $DB, $DF, $E2, $E6, $EA, $EE, $F2
         .byte   $F5, $F9, $FD, $FF
 
-Ev_BadWater_tbl:
+Chance18:
         .byte   $0E, $1D, $2B, $39, $47, $56, $64, $72, $80, $8F, $9D, $AB, $B9, $C8, $D6, $E4
-        .byte   $F2, $FF, $16, $2B, $41, $57, $6C, $82, $99, $AE, $C3, $D9, $EF, $FF, $34, $67
-        .byte   $9B, $CE, $FF
+        .byte   $F2, $FF
+
+Chance12:
+        .byte   $16, $2B, $41, $57, $6C, $82, $99, $AE, $C3, $D9, $EF, $FF
+
+Chance5:
+        .byte   $34, $67, $9B, $CE, $FF
 Far_DrawMessage:         farcall Bank3B::DrawMessage
 Far_DrawDate:            farcall Bank3B::DrawDate
 Far_ClearTileMap:        farcall Bank3B::ClearTileMap
@@ -2973,9 +2984,9 @@ MsgEnter13:
         .word   MsgEnter13_0
 
 MsgEnter13_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $8C0C, 1        ; Weather: Health: Pace: Rations:
-        message $2D, $9E07, 0        ; You may: 1. Continue on trail 2....
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Enter12_0_1, 1        ; Weather: Health: Pace: Rations:
+        message Txt_Enter13_0_2, 0        ; You may: 1. Continue on trail 2....
 
 MsgTalkIndependence:
         .word   MsgTalkIndependence_0
@@ -2993,259 +3004,259 @@ MsgTalkBigBlueRiver:
         .word   MsgTalkBigBlueRiver_2
 
 MsgTitle_0:
-        message $28, $8000, 0        ; 1.Travel the trail 2.Learn about...
-        message $28, $80E4, 0        ; 1.Continue game 2.Learn about th...
-        message $28, $81C8, 0        ; You may:
-        message $28, $81EC, 0        ; What is your choice?
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Title_0_0, 0        ; 1.Travel the trail 2.Learn about...
+        message Txt_Title_0_1, 0        ; 1.Continue game 2.Learn about th...
+        message Txt_Title_0_2, 0        ; You may:
+        message Txt_Title_0_3, 0        ; What is your choice?
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLearn_0:
-        message $28, $8210, 0        ; Try taking a journey by covered ...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Learn_0_0, 0        ; Try taking a journey by covered ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLearn_1:
-        message $28, $8334, 0        ; How will you cross the rivers? I...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Learn_1_0, 0        ; How will you cross the rivers? I...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLearn_2:
-        message $28, $8458, 0        ; What about supplies? Well, if yo...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Learn_2_0, 0        ; What about supplies? Well, if yo...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLearn_3:
-        message $28, $857C, 0        ; At the Dalles, you can try navig...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Learn_3_0, 0        ; At the Dalles, you can try navig...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLearn_4:
-        message $28, $86A0, 0        ; If for some reason you don't sur...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Learn_4_0, 0        ; If for some reason you don't sur...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTopTenList_0:
-        message $28, $880C, 0        ; The Oregon Top Ten
-        message $28, $8830, 0        ; Name Points Rating
+        message Txt_TopTenList_0_0, 0        ; The Oregon Top Ten
+        message Txt_TopTenList_0_1, 0        ; Name Points Rating
 
 MsgPoints_0:
-        message $28, $8854, 0        ; On Arriving in Oregon
-        message $28, $8878, 0        ; Your most important resource is ...
-        message $28, $895C, 0        ; good 500 fair 400 poor 300 very ...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Points_0_0, 0        ; On Arriving in Oregon
+        message Txt_Points_0_1, 0        ; Your most important resource is ...
+        message Txt_Points_0_2, 0        ; good 500 fair 400 poor 300 very ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgPoints_1:
-        message $28, $89E0, 0        ; On Arriving in Oregon
-        message $28, $8A04, 0        ; The resources you arrive with wi...
-        message $28, $8AE8, 0        ; wagon 50 ox 4 spare wagon part 2...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Points_1_0, 0        ; On Arriving in Oregon
+        message Txt_Points_1_1, 0        ; The resources you arrive with wi...
+        message Txt_Points_1_2, 0        ; wagon 50 ox 4 spare wagon part 2...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgPoints_2:
-        message $28, $8BCC, 0        ; On Arriving in Oregon
-        message $28, $8C70, 0        ; You receive points for your occu...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Points_2_0, 0        ; On Arriving in Oregon
+        message Txt_Points_2_1, 0        ; You receive points for your occu...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgContinue_0:
-        message $28, $8DD4, 0        ; Would you like to continue a sav...
+        message Txt_Continue_0_0, 0        ; Would you like to continue a sav...
 
 MsgOccupation_0:
-        message $28, $8F38, 0        ; Many kinds of people made the tr...
+        message Txt_Occupation_0_0, 0        ; Many kinds of people made the tr...
 
 MsgOccupationHelp_0:
-        message $28, $911C, 0        ; Traveling to Oregon isn't easy! ...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_OccupationHelp_0_0, 0        ; Traveling to Oregon isn't easy! ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgStartMonth_0:
-        message $28, $9300, 0        ; It is 1848. Your jumping off pla...
+        message Txt_StartMonth_0_0, 0        ; It is 1848. Your jumping off pla...
 
 MsgStartMonthHelp_0:
-        message $28, $94C4, 0        ; You attend a public meeting held...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_StartMonthHelp_0_0, 0        ; You attend a public meeting held...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgBeforeLeaving_0:
-        message $28, $9688, 0        ; Before leaving Independence you ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $28, $984C, 0        ; supplies. You have $1600.00 in
-        message $28, $9870, 0        ; supplies. You have $800.00 in
-        message $28, $9894, 0        ; supplies. You have $400.00 in
+        message Txt_BeforeLeaving_0_0, 0        ; Before leaving Independence you ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_BeforeLeaving_0_2, 0        ; supplies. You have $1600.00 in
+        message Txt_BeforeLeaving_0_3, 0        ; supplies. You have $800.00 in
+        message Txt_BeforeLeaving_0_4, 0        ; supplies. You have $400.00 in
 
 MsgBeforeLeaving_1:
-        message $28, $98B8, 0        ; You can buy whatever you need at...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_BeforeLeaving_1_0, 0        ; You can buy whatever you need at...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgMatt_0:
-        message $28, $9A9C, 0        ; Hello, I'm Matt. So you're going...
-        message $28, $9B00, 0        ; - a team of oxen to pull your wa...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $28, $9B81, 0        ; - plenty of food for the trip - ...
+        message Txt_Matt_0_0, 0        ; Hello, I'm Matt. So you're going...
+        message Txt_Matt_0_1, 0        ; - a team of oxen to pull your wa...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Matt_0_3, 0        ; - plenty of food for the trip - ...
 
 MsgMattStore_0:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $28, $9CB1, 0        ; 1. Oxen 2. Food 3. Clothing 4. A...
-        message $28, $9D3F, 0        ; Total bill:
-        message $28, $9D5A, 0        ; 
-        message $28, $9D77, 0        ; Which item would you like to buy...
-        message $28, $9DC0, 0        ; Don't forget, you'll need oxen t...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $28, $9E60, 0        ; Well then, you're ready to start...
-        message $28, $9EEE, 0        ; Okay, that comes to a total of $...
-        message $28, $9F8E, 0        ; Amount you have: $1600.00
-        message $28, $9FAC, 0        ; Amount you have: $800.00
-        message $28, $9FCA, 0        ; Amount you have: $400.00
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_0_1, 0        ; 1. Oxen 2. Food 3. Clothing 4. A...
+        message Txt_MattStore_0_2, 0        ; Total bill:
+        message Txt_MattStore_0_3, 0        ; 
+        message Txt_MattStore_0_4, 0        ; Which item would you like to buy...
+        message Txt_MattStore_0_5, 0        ; Don't forget, you'll need oxen t...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_MattStore_0_7, 0        ; Well then, you're ready to start...
+        message Txt_MattStore_0_8, 0        ; Okay, that comes to a total of $...
+        message Txt_MattStore_0_9, 0        ; Amount you have: $1600.00
+        message Txt_MattStore_0_10, 0        ; Amount you have: $800.00
+        message Txt_MattStore_0_11, 0        ; Amount you have: $400.00
 
 MsgMattStore_1:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $29, $8000, 0        ; There are 2 oxen in a yoke. I re...
-        message $29, $80A5, 0        ; Bill so far:
-        message $29, $80C0, 0        ; You'll never be able to leave In...
-        message $29, $8120, 0        ; 
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_1_1, 0        ; There are 2 oxen in a yoke. I re...
+        message Txt_MattStore_1_2, 0        ; Bill so far:
+        message Txt_MattStore_1_3, 0        ; You'll never be able to leave In...
+        message Txt_MattStore_1_4, 0        ; 
 
 MsgMattStore_2:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $29, $8180, 0        ; I recommend you take at least 20...
-        message $29, $80A5, 0        ; Bill so far:
-        message $29, $8298, 0        ; Your wagon may only carry 2000 p...
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_2_1, 0        ; I recommend you take at least 20...
+        message Txt_MattStore_1_2, 0        ; Bill so far:
+        message Txt_MattStore_2_3, 0        ; Your wagon may only carry 2000 p...
 
 MsgMattStore_3:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $29, $83C7, 0        ; You'll need warm clothing in the...
-        message $29, $80A5, 0        ; Bill so far:
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_3_1, 0        ; You'll need warm clothing in the...
+        message Txt_MattStore_1_2, 0        ; Bill so far:
 
 MsgMattStore_4:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $29, $84B1, 0        ; I sell ammunition in boxes of 20...
-        message $29, $80A5, 0        ; Bill so far:
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_4_1, 0        ; I sell ammunition in boxes of 20...
+        message Txt_MattStore_1_2, 0        ; Bill so far:
 
 MsgMattStore_5:
-        message $28, $9C4D, 0        ; Matt's General Store Independenc...
-        message $29, $859B, 0        ; It's a good idea to have a few s...
-        message $29, $80A5, 0        ; Bill so far:
-        message $29, $866E, 0        ; How many wagon wheels?
-        message $29, $86A0, 0        ; How many wagon axles?
-        message $29, $86D2, 0        ; How many wagon tongues?
+        message Txt_MattStore_0_0, 0        ; Matt's General Store Independenc...
+        message Txt_MattStore_5_1, 0        ; It's a good idea to have a few s...
+        message Txt_MattStore_1_2, 0        ; Bill so far:
+        message Txt_MattStore_5_3, 0        ; How many wagon wheels?
+        message Txt_MattStore_5_4, 0        ; How many wagon axles?
+        message Txt_MattStore_5_5, 0        ; How many wagon tongues?
 
 MsgEnter12_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $8C0C, 1        ; Weather: Health: Pace: Rations:
-        message $29, $88EC, 0        ; You may: 1. Continue on trail 2....
-        message $29, $8728, 0        ; You may: 1. Continue on trail 2....
-        message $29, $8704, 0        ; Independence
-        message $2C, $92F4, 0        ; Kansas River crossing
-        message $2C, $9318, 0        ; Big Blue River crossing
-        message $2C, $933C, 0        ; Fort Kearney
-        message $2C, $9360, 0        ; Chimney Rock
-        message $2C, $9384, 0        ; Fort Laramie
-        message $2C, $93A8, 0        ; Independence Rock
-        message $2C, $93CC, 0        ; South Pass
-        message $2C, $93F0, 0        ; Green River crossing
-        message $2C, $9414, 0        ; Fort Bridger
-        message $2C, $9438, 0        ; Soda Springs
-        message $2C, $945C, 0        ; Fort Hall
-        message $2C, $9480, 0        ; Snake River crossing
-        message $2C, $94A4, 0        ; Fort Boise
-        message $2C, $94C8, 0        ; Blue Mountains
-        message $2C, $94EC, 0        ; Fort Walla Walla
-        message $2C, $9510, 0        ; The Dalles
-        message $2C, $9534, 0        ; Barlow Toll Road
-        message $2C, $9558, 0        ; Columbia River
-        message $2C, $957C, 0        ; Willamette Valley
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Enter12_0_1, 1        ; Weather: Health: Pace: Rations:
+        message Txt_Enter12_0_2, 0        ; You may: 1. Continue on trail 2....
+        message Txt_Enter12_0_3, 0        ; You may: 1. Continue on trail 2....
+        message Txt_Enter12_0_4, 0        ; Independence
+        message Txt_Enter12_0_5, 0        ; Kansas River crossing
+        message Txt_Enter12_0_6, 0        ; Big Blue River crossing
+        message Txt_Enter12_0_7, 0        ; Fort Kearney
+        message Txt_Enter12_0_8, 0        ; Chimney Rock
+        message Txt_Enter12_0_9, 0        ; Fort Laramie
+        message Txt_Enter12_0_10, 0        ; Independence Rock
+        message Txt_Enter12_0_11, 0        ; South Pass
+        message Txt_Enter12_0_12, 0        ; Green River crossing
+        message Txt_Enter12_0_13, 0        ; Fort Bridger
+        message Txt_Enter12_0_14, 0        ; Soda Springs
+        message Txt_Enter12_0_15, 0        ; Fort Hall
+        message Txt_Enter12_0_16, 0        ; Snake River crossing
+        message Txt_Enter12_0_17, 0        ; Fort Boise
+        message Txt_Enter12_0_18, 0        ; Blue Mountains
+        message Txt_Enter12_0_19, 0        ; Fort Walla Walla
+        message Txt_Enter12_0_20, 0        ; The Dalles
+        message Txt_Enter12_0_21, 0        ; Barlow Toll Road
+        message Txt_Enter12_0_22, 0        ; Columbia River
+        message Txt_Enter12_0_23, 0        ; Willamette Valley
 
 MsgSupplies_0:
-        message $29, $8AB0, 0        ; Your Supplies oxen sets of cloth...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Supplies_0_0, 0        ; Your Supplies oxen sets of cloth...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgPace_0:
-        message $29, $8BF6, 0        ; Change pace The pace at which yo...
-        message $29, $909E, 0        ; (currently ~steady~)
-        message $29, $90C2, 0        ; (currently ~strenuous~)
-        message $29, $90E6, 0        ; (currently ~grueling~)
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Pace_0_0, 0        ; Change pace The pace at which yo...
+        message Txt_Pace_0_1, 0        ; (currently ~steady~)
+        message Txt_Pace_0_2, 0        ; (currently ~strenuous~)
+        message Txt_Pace_0_3, 0        ; (currently ~grueling~)
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgPace_1:
-        message $29, $8DDA, 0        ; steady - You travel about 8 hour...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Pace_1_0, 0        ; steady - You travel about 8 hour...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgRations_0:
-        message $29, $910A, 0        ; Change food rations The amount o...
-        message $29, $934E, 0        ; (currently ~filling~)
-        message $29, $9372, 0        ; (currently ~meager~)
-        message $29, $9396, 0        ; (currently ~bare bones~)
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Rations_0_0, 0        ; Change food rations The amount o...
+        message Txt_Rations_0_1, 0        ; (currently ~filling~)
+        message Txt_Rations_0_2, 0        ; (currently ~meager~)
+        message Txt_Rations_0_3, 0        ; (currently ~bare bones~)
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgFortStore_0:
-        message $2C, $8834, 0        ; You may buy: 1. Oxen 2. Clothing...
-        message $2C, $89F8, 1        ; Independence
-        message $2C, $8A44, 1        ; Fort Kearney
-        message $2C, $8A90, 1        ; Fort Laramie
-        message $2C, $8ADC, 1        ; Fort Bridger
-        message $2C, $8B28, 1        ; Fort Hall
-        message $2C, $8B74, 1        ; Fort Boise
-        message $2C, $8BC0, 1        ; Fort Walla Walla
+        message Txt_FortStore_0_0, 0        ; You may buy: 1. Oxen 2. Clothing...
+        message Txt_FortStore_0_1, 1        ; Independence
+        message Txt_FortStore_0_2, 1        ; Fort Kearney
+        message Txt_FortStore_0_3, 1        ; Fort Laramie
+        message Txt_FortStore_0_4, 1        ; Fort Bridger
+        message Txt_FortStore_0_5, 1        ; Fort Hall
+        message Txt_FortStore_0_6, 1        ; Fort Boise
+        message Txt_FortStore_0_7, 1        ; Fort Walla Walla
 
 MsgFortStore_1:
-        message $2C, $8CD0, 0        ; You cannot afford that.
-        message $2C, $8D14, 0        ; You cannot afford that many.
-        message $2C, $8D58, 0        ; You may only take 20 oxen.
-        message $2C, $8D9C, 0        ; You may only take 99 sets of clo...
-        message $2C, $8DE0, 0        ; You may only take 99 boxes of bu...
-        message $2C, $8E24, 0        ; Your wagon may only carry 3 wago...
-        message $2C, $8E68, 0        ; Your wagon may only carry 3 wago...
-        message $2C, $8EAC, 0        ; Your wagon may only carry 3 wago...
-        message $2C, $8EF0, 0        ; Your wagon may only carry 2000 p...
-        message $2C, $8F34, 0        ; How many oxen?
-        message $2C, $8F78, 0        ; How many sets?
-        message $2C, $8FBC, 0        ; How many boxes?
-        message $2C, $9000, 0        ; How many wheels?
-        message $2C, $9044, 0        ; How many axles?
-        message $2C, $9088, 0        ; How many tongues?
-        message $2C, $90CC, 0        ; How many pounds?  
-        message $2C, $910B, 0        ; 
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $28, $87E8, 0        ; 
+        message Txt_FortStore_1_0, 0        ; You cannot afford that.
+        message Txt_FortStore_1_1, 0        ; You cannot afford that many.
+        message Txt_FortStore_1_2, 0        ; You may only take 20 oxen.
+        message Txt_FortStore_1_3, 0        ; You may only take 99 sets of clo...
+        message Txt_FortStore_1_4, 0        ; You may only take 99 boxes of bu...
+        message Txt_FortStore_1_5, 0        ; Your wagon may only carry 3 wago...
+        message Txt_FortStore_1_6, 0        ; Your wagon may only carry 3 wago...
+        message Txt_FortStore_1_7, 0        ; Your wagon may only carry 3 wago...
+        message Txt_FortStore_1_8, 0        ; Your wagon may only carry 2000 p...
+        message Txt_FortStore_1_9, 0        ; How many oxen?
+        message Txt_FortStore_1_10, 0        ; How many sets?
+        message Txt_FortStore_1_11, 0        ; How many boxes?
+        message Txt_FortStore_1_12, 0        ; How many wheels?
+        message Txt_FortStore_1_13, 0        ; How many axles?
+        message Txt_FortStore_1_14, 0        ; How many tongues?
+        message Txt_FortStore_1_15, 0        ; How many pounds?  
+        message Txt_FortStore_1_16, 0        ; 
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_FortStore_1_18, 0        ; 
 
 MsgTrade_0:
-        message $2C, $914F, 0        ; Your Supplies oxen sets of cloth...
-        message $2C, $9250, 0        ; No one wants to trade with you t...
+        message Txt_Trade_0_0, 0        ; Your Supplies oxen sets of cloth...
+        message Txt_Trade_0_1, 0        ; No one wants to trade with you t...
 
 MsgNames_0:
-        message $2C, $9765, 0        ; What is the first name of the wa...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2E, $9250, 0        ; Spell the name then select Done
+        message Txt_Names_0_0, 0        ; What is the first name of the wa...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Names_0_2, 0        ; Spell the name then select Done
 
 MsgNames_1:
-        message $2C, $97A9, 0        ; What are the first names of the ...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Names_1_0, 0        ; What are the first names of the ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkIndependence_0:
-        message $29, $93BA, 0        ; A trader named Jim tells you: ~B...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_0_0, 0        ; A trader named Jim tells you: ~B...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkIndependence_1:
-        message $29, $953E, 0        ; A traveler, Miles Hendricks, tel...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_1_0, 0        ; A traveler, Miles Hendricks, tel...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkIndependence_2:
-        message $29, $96E2, 0        ; A town resident tells you: ~Some...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_2_0, 0        ; A town resident tells you: ~Some...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkKansasRiver_0:
-        message $29, $9866, 0        ; Aunt Rebecca Sims tells you: ~Wi...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_3_0, 0        ; Aunt Rebecca Sims tells you: ~Wi...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkKansasRiver_1:
-        message $29, $99EA, 0        ; A stranger tells you: ~Can't aff...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_4_0, 0        ; A stranger tells you: ~Can't aff...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkKansasRiver_2:
-        message $29, $9BAE, 0        ; A ferry operator tells you: ~Don...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_5_0, 0        ; A ferry operator tells you: ~Don...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkBigBlueRiver_0:
-        message $29, $9D32, 0        ; A lady, Marnie Stewart, tells yo...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_6_0, 0        ; A lady, Marnie Stewart, tells yo...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkBigBlueRiver_1:
-        message $2E, $8000, 0        ; Big Louie, a trail driver, tells...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_7_0, 0        ; Big Louie, a trail driver, tells...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkBigBlueRiver_2:
-        message $2A, $8000, 0        ; A party leader heading east tell...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependence_8_0, 0        ; A party leader heading east tell...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortKearney:
         .word   MsgTalkFortKearney_0
@@ -3253,12 +3264,12 @@ MsgTalkFortKearney:
         .word   MsgTalkFortKearney_0+16
 
 MsgTalkFortKearney_0:
-        message $2A, $81A4, 0        ; A Fort Kearney scout tells you: ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $8348, 0        ; A fort soldier tells you: ~The t...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $850C, 0        ; Big Louie tells you: ~The Platte...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortKearney_0_0, 0        ; A Fort Kearney scout tells you: ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortKearney_1_0, 0        ; A fort soldier tells you: ~The t...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortKearney_2_0, 0        ; Big Louie tells you: ~The Platte...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkChimneyRock:
         .word   MsgTalkChimneyRock_0
@@ -3266,12 +3277,12 @@ MsgTalkChimneyRock:
         .word   MsgTalkChimneyRock_0+16
 
 MsgTalkChimneyRock_0:
-        message $2A, $86B0, 0        ; Alonzo Delano tells you: ~About ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $8854, 0        ; Aunt Rebecca Sims tells you: ~I ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $89F8, 0        ; Celinda Hines tells you: ~Chimne...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkChimneyRock_0_0, 0        ; Alonzo Delano tells you: ~About ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkChimneyRock_1_0, 0        ; Aunt Rebecca Sims tells you: ~I ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkChimneyRock_2_0, 0        ; Celinda Hines tells you: ~Chimne...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortLaramie:
         .word   MsgTalkFortLaramie_0
@@ -3279,12 +3290,12 @@ MsgTalkFortLaramie:
         .word   MsgTalkFortLaramie_0+16
 
 MsgTalkFortLaramie_0:
-        message $2A, $8B9C, 0        ; A mountain man tells you: ~These...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $8D40, 0        ; A Sioux brave tells you: ~The Pa...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $8EE4, 0        ; A woman traveler tells you: ~Be ...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortLaramie_0_0, 0        ; A mountain man tells you: ~These...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortLaramie_1_0, 0        ; A Sioux brave tells you: ~The Pa...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortLaramie_2_0, 0        ; A woman traveler tells you: ~Be ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkIndependenceRock:
         .word   MsgTalkIndependenceRock_0
@@ -3292,12 +3303,12 @@ MsgTalkIndependenceRock:
         .word   MsgTalkIndependenceRock_0+16
 
 MsgTalkIndependenceRock_0:
-        message $2A, $9088, 0        ; Big Louie tells you: ~Goodbye Pl...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $922C, 0        ; A young boy tells you: ~I carved...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $93D0, 0        ; Aunt Rebecca Sims tells you: ~No...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependenceRock_0_0, 0        ; Big Louie tells you: ~Goodbye Pl...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependenceRock_1_0, 0        ; A young boy tells you: ~I carved...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkIndependenceRock_2_0, 0        ; Aunt Rebecca Sims tells you: ~No...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkSouthPass:
         .word   MsgTalkSouthPass_0
@@ -3305,12 +3316,12 @@ MsgTalkSouthPass:
         .word   MsgTalkSouthPass_0+16
 
 MsgTalkSouthPass_0:
-        message $2A, $9574, 0        ; An Arapaho tells you: ~When the ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $9718, 0        ; A young girl tells you: ~My fath...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $98BC, 0        ; A Mormon traveler tells you: ~My...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkSouthPass_0_0, 0        ; An Arapaho tells you: ~When the ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSouthPass_1_0, 0        ; A young girl tells you: ~My fath...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSouthPass_2_0, 0        ; A Mormon traveler tells you: ~My...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkGreenRiver:
         .word   MsgTalkGreenRiver_0
@@ -3318,12 +3329,12 @@ MsgTalkGreenRiver:
         .word   MsgTalkGreenRiver_0+16
 
 MsgTalkGreenRiver_0:
-        message $2A, $9A60, 0        ; A young boy tells you: ~My famil...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $9C04, 0        ; A Shoshoni tells you: ~When wago...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2A, $9DA8, 0        ; Big Louie tells you: ~Five dolla...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkGreenRiver_0_0, 0        ; A young boy tells you: ~My famil...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkGreenRiver_1_0, 0        ; A Shoshoni tells you: ~When wago...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkGreenRiver_2_0, 0        ; Big Louie tells you: ~Five dolla...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortBridger:
         .word   MsgTalkFortBridger_0
@@ -3331,12 +3342,12 @@ MsgTalkFortBridger:
         .word   MsgTalkFortBridger_0+16
 
 MsgTalkFortBridger_0:
-        message $2B, $8000, 0        ; A trader tells you: ~This fort w...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $81A1, 0        ; Aunt Rebecca tells you: ~We shou...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $8345, 0        ; A tired-looking woman tells you:...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBridger_0_0, 0        ; A trader tells you: ~This fort w...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBridger_1_0, 0        ; Aunt Rebecca tells you: ~We shou...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBridger_2_0, 0        ; A tired-looking woman tells you:...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkSodaSprings:
         .word   MsgTalkSodaSprings_0
@@ -3344,12 +3355,12 @@ MsgTalkSodaSprings:
         .word   MsgTalkSodaSprings_0+16
 
 MsgTalkSodaSprings_0:
-        message $2B, $84E9, 0        ; Miles Hendrick tells you: ~I've ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $868D, 0        ; Celinda Hines tells you: ~My, th...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $8831, 0        ; A young boy tells you: ~My job e...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkSodaSprings_0_0, 0        ; Miles Hendrick tells you: ~I've ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSodaSprings_1_0, 0        ; Celinda Hines tells you: ~My, th...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSodaSprings_2_0, 0        ; A young boy tells you: ~My job e...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortHall:
         .word   MsgTalkFortHall_0
@@ -3357,12 +3368,12 @@ MsgTalkFortHall:
         .word   MsgTalkFortHall_0+16
 
 MsgTalkFortHall_0:
-        message $2B, $89D5, 0        ; A fellow traveler tells you: ~Fo...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $8B79, 0        ; Miles Hendrick tells you: ~Well,...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $8D1D, 0        ; Aunt Rebecca tells you: ~Hear th...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortHall_0_0, 0        ; A fellow traveler tells you: ~Fo...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortHall_1_0, 0        ; Miles Hendrick tells you: ~Well,...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortHall_2_0, 0        ; Aunt Rebecca tells you: ~Hear th...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkSnakeRiver:
         .word   MsgTalkSnakeRiver_0
@@ -3370,12 +3381,12 @@ MsgTalkSnakeRiver:
         .word   MsgTalkSnakeRiver_0+16
 
 MsgTalkSnakeRiver_0:
-        message $2B, $8EC1, 0        ; An overlander tells you: ~Down t...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $9065, 0        ; Big Louie tells you: ~See that w...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $9209, 0        ; A frantic wife tells you: ~It sa...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkSnakeRiver_0_0, 0        ; An overlander tells you: ~Down t...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSnakeRiver_1_0, 0        ; Big Louie tells you: ~See that w...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkSnakeRiver_2_0, 0        ; A frantic wife tells you: ~It sa...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortBoise:
         .word   MsgTalkFortBoise_0
@@ -3383,12 +3394,12 @@ MsgTalkFortBoise:
         .word   MsgTalkFortBoise_0+16
 
 MsgTalkFortBoise_0:
-        message $2B, $93AD, 0        ; A trader with 6 mules tells you:...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $9551, 0        ; Aunt Rebecca tells you: ~At ever...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $96F5, 0        ; Jacob Hofsteader tells you: ~Eve...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBoise_0_0, 0        ; A trader with 6 mules tells you:...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBoise_1_0, 0        ; Aunt Rebecca tells you: ~At ever...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortBoise_2_0, 0        ; Jacob Hofsteader tells you: ~Eve...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkBlueMountains:
         .word   MsgTalkBlueMountains_0
@@ -3396,12 +3407,12 @@ MsgTalkBlueMountains:
         .word   MsgTalkBlueMountains_0+16
 
 MsgTalkBlueMountains_0:
-        message $2B, $9899, 0        ; Jacob Hofsteader tells you: ~Thi...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $9A3D, 0        ; A tired overlander tells you: ~S...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2B, $9BE1, 0        ; Marnie Stewart tells you: ~We fo...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkBlueMountains_0_0, 0        ; Jacob Hofsteader tells you: ~Thi...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkBlueMountains_1_0, 0        ; A tired overlander tells you: ~S...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkBlueMountains_2_0, 0        ; Marnie Stewart tells you: ~We fo...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkFortWallaWalla:
         .word   MsgTalkFortWallaWalla_0
@@ -3409,12 +3420,12 @@ MsgTalkFortWallaWalla:
         .word   MsgTalkFortWallaWalla_0+16
 
 MsgTalkFortWallaWalla_0:
-        message $2B, $9D85, 0        ; A young mother tells you: ~I've ...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $8000, 0        ; Amy Witherspoon tells you: ~My c...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $81A4, 0        ; A Cayuse tells you: ~You ask abo...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkFortWallaWalla_0_0, 0        ; A young mother tells you: ~I've ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortWallaWalla_1_0, 0        ; Amy Witherspoon tells you: ~My c...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkFortWallaWalla_2_0, 0        ; A Cayuse tells you: ~You ask abo...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgTalkTheDalles:
         .word   MsgTalkTheDalles_0
@@ -3422,29 +3433,29 @@ MsgTalkTheDalles:
         .word   MsgTalkTheDalles_0+16
 
 MsgTalkTheDalles_0:
-        message $2C, $8348, 0        ; Amy Witherspoon tells you: ~My c...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $84EC, 0        ; A toll collector tells you: ~I c...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $8690, 0        ; A mountain man tells you: ~These...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_TalkTheDalles_0_0, 0        ; Amy Witherspoon tells you: ~My c...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkTheDalles_1_0, 0        ; A toll collector tells you: ~I c...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_TalkTheDalles_2_0, 0        ; A mountain man tells you: ~These...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgLandmark:
         .word   MsgLandmark_0
         .word   MsgLandmark_0+4
 
 MsgLandmark_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $9A46, 0        ; Press the WAGON to size up the s...
-        message $28, $87E8, 0        ; 
-        message $2C, $990D, 1        ; Date: Weather: Health: Food: pou...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Landmark_1_1, 0        ; Press the WAGON to size up the s...
+        message Txt_FortStore_1_18, 0        ; 
+        message Txt_Landmark_1_3, 1        ; Date: Weather: Health: Food: pou...
 
 MsgTest:
         .word   MsgTest_0
 
 MsgTest_0:
-        message $2E, $9338, 0        ; Addr: 0x 0 Write: 0x Read:
+        message Txt_Test_0_0, 0        ; Addr: 0x 0 Write: 0x Read:
 
 MsgRiver:
         .word   MsgRiver_0
@@ -3456,54 +3467,54 @@ MsgRiver:
         .word   MsgRiver_0+72
 
 MsgRiver_0:
-        message $2C, $9A8A, 0        ; Kansas River Crossing
-        message $2C, $9B0E, 0        ; Big Blue River Crossing
-        message $2C, $9B92, 0        ; Green River Crossing
-        message $2C, $9C16, 0        ; Snake River Crossing
-        message $2C, $9C9A, 0        ; You must cross the river in orde...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2C, $9D5E, 0        ; Weather: River width: feet River...
-        message $2D, $8000, 0        ; Weather: River width: feet River...
-        message $2D, $81E4, 0        ; Weather: River width: feet River...
-        message $28, $87E8, 0        ; 
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $8858, 0        ; The ferry operator says that he ...
-        message $2D, $8A3C, 0        ; You do not have enough money to ...
-        message $2D, $8C20, 0        ; A Shoshoni guide says that he wi...
-        message $2D, $8E04, 0        ; You don't have 2 sets of clothin...
-        message $2D, $8E48, 0        ; The Shoshoni guide will help you...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $902C, 0        ; You camp near the river for a da...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $83C8, 0        ; To ford a river means to pull yo...
-        message $2D, $85AC, 0        ; To caulk the wagon means to seal...
-        message $2D, $8690, 0        ; To use a ferry means to put your...
-        message $2D, $8774, 0        ; To hire an Indian means that you...
+        message Txt_River_0_0, 0        ; Kansas River Crossing
+        message Txt_River_0_1, 0        ; Big Blue River Crossing
+        message Txt_River_0_2, 0        ; Green River Crossing
+        message Txt_River_0_3, 0        ; Snake River Crossing
+        message Txt_River_0_4, 0        ; You must cross the river in orde...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_River_1_0, 0        ; Weather: River width: feet River...
+        message Txt_River_1_1, 0        ; Weather: River width: feet River...
+        message Txt_River_1_2, 0        ; Weather: River width: feet River...
+        message Txt_FortStore_1_18, 0        ; 
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_River_2_1, 0        ; The ferry operator says that he ...
+        message Txt_River_2_2, 0        ; You do not have enough money to ...
+        message Txt_River_2_3, 0        ; A Shoshoni guide says that he wi...
+        message Txt_River_2_4, 0        ; You don't have 2 sets of clothin...
+        message Txt_River_2_5, 0        ; The Shoshoni guide will help you...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_River_5_1, 0        ; You camp near the river for a da...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_River_6_1, 0        ; To ford a river means to pull yo...
+        message Txt_River_6_2, 0        ; To caulk the wagon means to seal...
+        message Txt_River_6_3, 0        ; To use a ferry means to put your...
+        message Txt_River_6_4, 0        ; To hire an Indian means that you...
 
 MsgTombstone:
         .word   MsgTombstone_0
 
 MsgTombstone_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $9210, 0        ; All of the people in your party ...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Tombstone_0_1, 0        ; All of the people in your party ...
 
 MsgArrival:
         .word   MsgArrival_0
         .word   MsgArrival_0+28
 
 MsgArrival_0:
-        message $2D, $9254, 0        ; people in good health
-        message $2D, $9278, 0        ; people in fair health
-        message $2D, $929C, 0        ; people in poor health
-        message $2D, $92C0, 0        ; ppl in very poor health
-        message $2D, $92E4, 1        ; Points for arriving in Oregon
-        message $2D, $9307, 0        ; 1 wagon oxen spare wagon parts s...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $952B, 0        ; You have accumulated points. Thi...
-        message $2D, $95AF, 0        ; Congratulations!
-        message $28, $880C, 0        ; The Oregon Top Ten
-        message $28, $8830, 0        ; Name Points Rating
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Arrival_0_0, 0        ; people in good health
+        message Txt_Arrival_0_1, 0        ; people in fair health
+        message Txt_Arrival_0_2, 0        ; people in poor health
+        message Txt_Arrival_0_3, 0        ; ppl in very poor health
+        message Txt_Arrival_0_4, 1        ; Points for arriving in Oregon
+        message Txt_Arrival_0_5, 0        ; 1 wagon oxen spare wagon parts s...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Arrival_1_0, 0        ; You have accumulated points. Thi...
+        message Txt_Arrival_1_1, 0        ; Congratulations!
+        message Txt_TopTenList_0_0, 0        ; The Oregon Top Ten
+        message Txt_TopTenList_0_1, 0        ; Name Points Rating
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgFork:
         .word   MsgFork_0
@@ -3511,45 +3522,45 @@ MsgFork:
         .word   MsgFork_0+16
 
 MsgFork_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $9633, 0        ; The trail divides here. You may:...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $9817, 0        ; The trail divides here. You may:...
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2D, $99FB, 0        ; The trail divides here. You may:...
-        message $2D, $9BDF, 0        ; You must pay $8.50 to travel the...
-        message $2D, $9DC3, 0        ; You do not have enough cash.
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Fork_0_1, 0        ; The trail divides here. You may:...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Fork_1_1, 0        ; The trail divides here. You may:...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Fork_2_1, 0        ; The trail divides here. You may:...
+        message Txt_Fork_2_2, 0        ; You must pay $8.50 to travel the...
+        message Txt_Fork_2_3, 0        ; You do not have enough cash.
 
 MsgQuit:
         .word   MsgQuit_0
 
 MsgQuit_0:
-        message $28, $87C4, 0        ; Press ENTER to continue
-        message $2E, $81A4, 0        ; Leaving the Oregon Trail
-        message $2E, $81C8, 0        ; Do you want to save your game?<Y...
-        message $2E, $822C, 0        ; Saving ... Please do not turn of...
-        message $2E, $82D0, 0        ; Your game has been saved.
-        message $2E, $9294, 0        ; Loading ... Please do not turn o...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
+        message Txt_Quit_0_1, 0        ; Leaving the Oregon Trail
+        message Txt_Quit_0_2, 0        ; Do you want to save your game?<Y...
+        message Txt_Quit_0_3, 0        ; Saving ... Please do not turn of...
+        message Txt_Quit_0_4, 0        ; Your game has been saved.
+        message Txt_Quit_0_5, 0        ; Loading ... Please do not turn o...
 
 MsgMustTrade:
         .word   MsgMustTrade_0
 
 MsgMustTrade_0:
-        message $2E, $8374, 0        ; You must trade for an ox to be a...
-        message $2E, $83D8, 0        ; You must trade for a wheel to be...
-        message $2E, $843C, 0        ; You must trade for a axle to be ...
-        message $2E, $84A0, 0        ; You must trade for a tongue to b...
-        message $2C, $8C0C, 1        ; Weather: Health: Pace: Rations:
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_MustTrade_0_0, 0        ; You must trade for an ox to be a...
+        message Txt_MustTrade_0_1, 0        ; You must trade for a wheel to be...
+        message Txt_MustTrade_0_2, 0        ; You must trade for a axle to be ...
+        message Txt_MustTrade_0_3, 0        ; You must trade for a tongue to b...
+        message Txt_Enter12_0_1, 1        ; Weather: Health: Pace: Rations:
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 MsgHunt:
         .word   MsgHunt_0
 
 MsgHunt_0:
-        message $2E, $8504, 0        ; You were unable to shoot any foo...
-        message $2E, $8568, 0        ; From the animal(s) you shot, you...
-        message $2E, $85CC, 0        ; From the animals you shot, you g...
-        message $28, $87C4, 0        ; Press ENTER to continue
+        message Txt_Hunt_0_0, 0        ; You were unable to shoot any foo...
+        message Txt_Hunt_0_1, 0        ; From the animal(s) you shot, you...
+        message Txt_Hunt_0_2, 0        ; From the animals you shot, you g...
+        message Txt_Title_0_4, 0        ; Press ENTER to continue
 
 ; -----------------------------------------------------------------------------
 ; Nmi_None
@@ -4249,8 +4260,8 @@ NmiScreen:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_EA79
-unused_rts_EA79:
+; unused_rts7
+unused_rts7:
         rts
 
 ; <<<< end of unused code
@@ -4313,13 +4324,13 @@ IRQ:
         rti
 
 ; -----------------------------------------------------------------------------
-; unused_rti_EADA
-unused_rti_EADA:
+; unused_rti8
+unused_rti8:
         rti
 
 ; -----------------------------------------------------------------------------
-; unused_rti_EADB
-unused_rti_EADB:
+; unused_rti9
+unused_rti9:
         pha
         txa
         pha
@@ -4333,13 +4344,13 @@ unused_rti_EADB:
         rti
 
 ; -----------------------------------------------------------------------------
-; unused_rti_EAE6
-unused_rti_EAE6:
+; unused_rti10
+unused_rti10:
         rti
 
 ; -----------------------------------------------------------------------------
-; unused_rti_EAE7
-unused_rti_EAE7:
+; unused_rti11
+unused_rti11:
         rti
 
 ; -----------------------------------------------------------------------------
@@ -4428,280 +4439,280 @@ ScreenTable:
         .word   Screen_StoreFortWallaWalla     ; 53
 
 Screen_Title:
-        .word   $8000, $00, BgPal_EEFC, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_title), Tiles_title, BgPal_Title, SprPal_Title
+        .byte   ^Map_title, $04
         .word   RasterNone
 
 Screen_TopTen:
-        .word   $8800, $01, BgPal_EF08, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_top_ten), Tiles_title+1, BgPal_TopTen, SprPal_Title
+        .byte   ^Map_top_ten, $04
         .word   RasterNone
 
 Screen_PointsPeople:
-        .word   $8C00, $01, BgPal_EF08, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_points_people), Tiles_title+1, BgPal_TopTen, SprPal_Title
+        .byte   ^Map_points_people, $04
         .word   RasterNone
 
 Screen_PointsItems:
-        .word   $9000, $01, BgPal_EF08, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_points_items), Tiles_title+1, BgPal_TopTen, SprPal_Title
+        .byte   ^Map_points_items, $04
         .word   RasterNone
 
 Screen_Menu:
-        .word   $8400, $00, BgPal_EEFC, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_menu), Tiles_title, BgPal_Title, SprPal_Title
+        .byte   ^Map_menu, $04
         .word   RasterNone
 
 Screen_MattStore:
-        .word   $9800, $02, BgPal_EF16, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_matt_store), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_store, $04
         .word   RasterNone
 
 Screen_MattOxen:
-        .word   $9C00, $02, BgPal_EF16, SprPal_EE12
-        .byte   $20, $04
+        .word   .loword(Map_matt_oxen), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_oxen, $04
         .word   RasterNone
 
 Screen_MattFood:
-        .word   $8000, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_matt_food), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_food, $04
         .word   RasterNone
 
 Screen_MattClothing:
-        .word   $8400, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_matt_clothing), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_clothing, $04
         .word   RasterNone
 
 Screen_MattAmmo:
-        .word   $8800, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_matt_ammo), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_ammo, $04
         .word   RasterNone
 
 Screen_MattParts:
-        .word   $8C00, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_matt_parts), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_matt_parts, $04
         .word   RasterNone
 
 Screen_Trade:
-        .word   $9000, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_trade), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_trade, $04
         .word   RasterNone
 
 Screen_Supplies:
-        .word   $9400, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_supplies), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_supplies, $04
         .word   RasterNone
 
 Screen_MapLeft:
-        .word   $8000, $05, BgPal_EF36, SprPal_EEEA
-        .byte   $22, $04
+        .word   .loword(Map_map_left), Tiles_map, BgPal_MapLeft, SprPal_MapLeft
+        .byte   ^Map_map_left, $04
         .word   RasterNone
 
 Screen_MapRight:
-        .word   $8400, $05, BgPal_EF36, SprPal_EEEA
-        .byte   $22, $04
+        .word   .loword(Map_map_right), Tiles_map, BgPal_MapLeft, SprPal_MapLeft
+        .byte   ^Map_map_right, $04
         .word   RasterNone
 
 Screen_Grassland:
-        .word   $8800, $09, BgPal_EF3A, SprPal_EE2E
-        .byte   $22, $04
+        .word   .loword(Map_grassland), Tiles_grassland, BgPal_Grassland, SprPal_Grassland
+        .byte   ^Map_grassland, $04
         .word   RasterNone
 
 Screen_Mountains:
-        .word   $8C00, $0A, BgPal_EF4A, SprPal_EE2E
-        .byte   $22, $04
+        .word   .loword(Map_mountains), Tiles_mountains, BgPal_Mountains, SprPal_Grassland
+        .byte   ^Map_mountains, $04
         .word   RasterNone
 
 Screen_WagonParty:
-        .word   $9000, $0C, BgPal_EF5E, SprPal_EE12
-        .byte   $22, $04
+        .word   .loword(Map_wagon_party), Tiles_wagon_party, BgPal_WagonParty, SprPal_Title
+        .byte   ^Map_wagon_party, $04
         .word   RasterNone
 
 Screen_RiverCrossing:
-        .word   $9C00, $78, BgPal_F1E4, SprPal_EEAE
-        .byte   $25, $04
+        .word   .loword(Map_river_crossing), Tiles_raft, BgPal_RiverCrossing, SprPal_RiverCrossing
+        .byte   ^Map_river_crossing, $04
         .word   RasterNone
 
 Screen_Tombstone:
-        .word   $9400, $0E, BgPal_EF7E, SprPal_EEAE
-        .byte   $22, $04
+        .word   .loword(Map_tombstone), Tiles_tombstone, BgPal_Tombstone, SprPal_RiverCrossing
+        .byte   ^Map_tombstone, $04
         .word   RasterNone
 
 Screen_Arrival:
-        .word   $8C00, $75, BgPal_F1A4, SprPal_EEAE
-        .byte   $25, $04
+        .word   .loword(Map_arrival), Tiles_arrival, BgPal_Arrival, SprPal_RiverCrossing
+        .byte   ^Map_arrival, $04
         .word   RasterNone
 
 Screen_Arrival2:
-        .word   $9000, $75, BgPal_F1A4, SprPal_EEAE
-        .byte   $25, $04
+        .word   .loword(Map_arrival2), Tiles_arrival, BgPal_Arrival, SprPal_RiverCrossing
+        .byte   ^Map_arrival2, $04
         .word   RasterNone
 
 Screen_HuntHelp:
-        .word   $9400, $01, BgPal_EF08, SprPal_EEAE
-        .byte   $20, $04
+        .word   .loword(Map_hunt_help), Tiles_title+1, BgPal_TopTen, SprPal_RiverCrossing
+        .byte   ^Map_hunt_help, $04
         .word   RasterNone
 
 Screen_Hunt:
-        .word   $8000, $79, BgPal_F1C4, SprPal_EECA
-        .byte   $21, $04
+        .word   .loword(Map_matt_food), Tiles_hunt, BgPal_Hunt, SprPal_Hunt
+        .byte   ^Map_matt_food, $04
         .word   RasterNone
 
 Screen_HuntResult:
-        .word   $9800, $02, BgPal_EF16, SprPal_EE12
-        .byte   $21, $04
+        .word   .loword(Map_hunt_result), Tiles_menu, BgPal_MattStore, SprPal_Title
+        .byte   ^Map_hunt_result, $04
         .word   RasterNone
 
 Screen_Columbia:
-        .word   $8400, $71, BgPal_F184, SprPal_EE12
-        .byte   $25, $04
+        .word   .loword(Map_columbia), Tiles_the_dalles, BgPal_Columbia, SprPal_Title
+        .byte   ^Map_columbia, $04
         .word   RasterNone
 
 Screen_Columbia2:
-        .word   $8800, $71, BgPal_F184, SprPal_EE12
-        .byte   $25, $04
+        .word   .loword(Map_columbia2), Tiles_the_dalles, BgPal_Columbia, SprPal_Title
+        .byte   ^Map_columbia2, $04
         .word   RasterNone
 
 Screen_Raft:
-        .word   $9800, $78, BgPal_F1E4, SprPal_EEAE
-        .byte   $25, $04
+        .word   .loword(Map_raft), Tiles_raft, BgPal_RiverCrossing, SprPal_RiverCrossing
+        .byte   ^Map_raft, $04
         .word   RasterNone
 
 Screen_Boot:
-        .word   $9400, $08, BgPal_F1EE, SprPal_EEF0
-        .byte   $25, $04
+        .word   .loword(Map_boot), Tiles_boot, BgPal_Boot, SprPal_Boot
+        .byte   ^Map_boot, $04
         .word   RasterNone
 
 Screen_Test:
-        .word   $8000, $00, BgPal_EEFC, SprPal_EEF0
-        .byte   $20, $04
+        .word   .loword(Map_title), Tiles_title, BgPal_Title, SprPal_Boot
+        .byte   ^Map_title, $04
         .word   RasterNone
 
 Screen_Independence:
-        .word   $8000, $40, BgPal_EF88, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_independence), Tiles_independence, BgPal_Independence, SprPal_Title
+        .byte   ^Map_independence, $04
         .word   RasterNone
 
 Screen_KansasRiver:
-        .word   $8400, $43, BgPal_EFA8, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_kansas_river), Tiles_kansas_river, BgPal_KansasRiver, SprPal_Title
+        .byte   ^Map_kansas_river, $04
         .word   RasterNone
 
 Screen_BigBlueRiver:
-        .word   $8800, $46, BgPal_EFC8, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_big_blue_river), Tiles_big_blue_river, BgPal_BigBlueRiver, SprPal_Title
+        .byte   ^Map_big_blue_river, $04
         .word   RasterNone
 
 Screen_FortKearney:
-        .word   $8C00, $49, BgPal_EFE8, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_fort_kearney), Tiles_fort_kearney, BgPal_FortKearney, SprPal_Title
+        .byte   ^Map_fort_kearney, $04
         .word   RasterNone
 
 Screen_ChimneyRock:
-        .word   $9000, $4C, BgPal_F008, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_chimney_rock), Tiles_chimney_rock, BgPal_ChimneyRock, SprPal_Title
+        .byte   ^Map_chimney_rock, $04
         .word   RasterNone
 
 Screen_FortLaramie:
-        .word   $9400, $4F, BgPal_F028, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_fort_laramie), Tiles_fort_laramie, BgPal_FortLaramie, SprPal_Title
+        .byte   ^Map_fort_laramie, $04
         .word   RasterNone
 
 Screen_IndependenceRock:
-        .word   $9800, $52, BgPal_F048, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_independence_rock), Tiles_independence_rock, BgPal_IndependenceRock, SprPal_Title
+        .byte   ^Map_independence_rock, $04
         .word   RasterNone
 
 Screen_SouthPass:
-        .word   $9C00, $55, BgPal_F068, SprPal_EE12
-        .byte   $23, $04
+        .word   .loword(Map_south_pass), Tiles_south_pass, BgPal_SouthPass, SprPal_Title
+        .byte   ^Map_south_pass, $04
         .word   RasterNone
 
 Screen_GreenRiver:
-        .word   $8000, $58, BgPal_F088, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_green_river), Tiles_green_river, BgPal_GreenRiver, SprPal_Title
+        .byte   ^Map_green_river, $04
         .word   RasterNone
 
 Screen_FortBridger:
-        .word   $8400, $5C, BgPal_F0A8, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_fort_bridger), Tiles_fort_bridger, BgPal_FortBridger, SprPal_Title
+        .byte   ^Map_fort_bridger, $04
         .word   RasterNone
 
 Screen_SodaSprings:
-        .word   $8800, $5F, BgPal_F0C8, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_soda_springs), Tiles_soda_springs, BgPal_SodaSprings, SprPal_Title
+        .byte   ^Map_soda_springs, $04
         .word   RasterNone
 
 Screen_FortHall:
-        .word   $8C00, $62, BgPal_F0E8, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_fort_hall), Tiles_fort_hall, BgPal_FortHall, SprPal_Title
+        .byte   ^Map_fort_hall, $04
         .word   RasterNone
 
 Screen_SnakeRiver:
-        .word   $9000, $65, BgPal_F108, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_snake_river), Tiles_snake_river, BgPal_SnakeRiver, SprPal_Title
+        .byte   ^Map_snake_river, $04
         .word   RasterNone
 
 Screen_FortBoise:
-        .word   $9400, $68, BgPal_F128, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_fort_boise), Tiles_fort_boise, BgPal_FortBoise, SprPal_Title
+        .byte   ^Map_fort_boise, $04
         .word   RasterNone
 
 Screen_BlueMountains:
-        .word   $9800, $6B, BgPal_F148, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_blue_mountains), Tiles_blue_mountains, BgPal_BlueMountains, SprPal_Title
+        .byte   ^Map_blue_mountains, $04
         .word   RasterNone
 
 Screen_FortWallaWalla:
-        .word   $9C00, $6E, BgPal_F164, SprPal_EE12
-        .byte   $24, $04
+        .word   .loword(Map_fort_walla_walla), Tiles_fort_walla_walla, BgPal_FortWallaWalla, SprPal_Title
+        .byte   ^Map_fort_walla_walla, $04
         .word   RasterNone
 
 Screen_TheDalles:
-        .word   $8000, $71, BgPal_F184, SprPal_EE12
-        .byte   $25, $04
+        .word   .loword(Map_the_dalles), Tiles_the_dalles, BgPal_Columbia, SprPal_Title
+        .byte   ^Map_the_dalles, $04
         .word   RasterNone
 
 Screen_StoreIndependence:
-        .word   $8000, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_independence), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_independence, $04
         .word   RasterNone
 
 Screen_StoreFortKearney:
-        .word   $8400, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_kearney), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_kearney, $04
         .word   RasterNone
 
 Screen_StoreFortLaramie:
-        .word   $8800, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_laramie), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_laramie, $04
         .word   RasterNone
 
 Screen_StoreFortBridger:
-        .word   $8C00, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_bridger), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_bridger, $04
         .word   RasterNone
 
 Screen_StoreFortHall:
-        .word   $9000, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_hall), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_hall, $04
         .word   RasterNone
 
 Screen_StoreFortBoise:
-        .word   $9400, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_boise), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_boise, $04
         .word   RasterNone
 
 Screen_StoreFortWallaWalla:
-        .word   $9800, $1D, BgPal_F1F2, SprPal_EE12
-        .byte   $26, $04
+        .word   .loword(Map_store_fort_walla_walla), Tiles_fort_store, BgPal_StoreIndependence, SprPal_Title
+        .byte   ^Map_store_fort_walla_walla, $04
         .word   RasterNone
 
-SprPal_EE12:
+SprPal_Title:
         .word   $0000, $7FFF, $0000, $7FBC, $7F58, $6400, $1442, $318C
         .word   $6739, $4E73, $4966, $28A1, $2318, $7FC0
 
-SprPal_EE2E:
+SprPal_Grassland:
         .word   $0000, $7FFF, $7FC0, $7DE0, $3925, $4566, $55A8, $6A0A
         .word   $7F14, $7FBB, $7C00, $5EF7, $2D6B, $0580, $00EC, $000C
         .word   $0000, $7FFF, $01B6, $22DF, $2EFF, $4F5F, $023C, $2BFF
@@ -4711,133 +4722,133 @@ SprPal_EE2E:
         .word   $0000, $7FFF, $5017, $3417, $027F, $02C0, $0600, $0100
         .word   $3260, $21C0, $3524, $5800, $6739, $5C11, $444F, $0601
 
-SprPal_EEAE:
+SprPal_RiverCrossing:
         .word   $0000, $0800, $7FFF, $4632, $4D87, $0173, $0D4E, $7FFF
         .word   $3524, $5F9F, $3AC0, $41F0, $5EF7, $7EF2
 
-SprPal_EECA:
+SprPal_Hunt:
         .word   $0000, $4D20, $40E0, $7F77, $7FFF, $5940, $7E6C, $318C
         .word   $7C84, $6739, $61EA, $2D04, $7D5F, $24E3, $3925, $4966
 
-SprPal_EEEA:
+SprPal_MapLeft:
         .word   $7C1F, $7FFF, $0000
 
-SprPal_EEF0:
+SprPal_Boot:
         .word   $0000, $7FFF, $7C00, $03E0, $001F
 
 RasterNone:
         .word   $FFFF
 
-BgPal_EEFC:
+BgPal_Title:
         .word   $0000, $7FFF, $0000, $7F14, $5145, $34C2
 
-BgPal_EF08:
+BgPal_TopTen:
         .word   $0000, $4210, $318C, $6F7B, $7FFF, $0000, $2BFF
 
-BgPal_EF16:
+BgPal_MattStore:
         .word   $0000, $7FFF, $4E7F, $4C13, $3013, $7EF3, $4546, $7FBB
         .word   $7F58, $762B, $6318, $4E73, $6F7F, $3104, $0000, $7C00
 
-BgPal_EF36:
+BgPal_MapLeft:
         .word   $0000, $7FFF
 
-BgPal_EF3A:
+BgPal_Grassland:
         .word   $0000, $02C0, $7FFF, $0160, $2A00, $0000, $0300, $7F36
 
-BgPal_EF4A:
+BgPal_Mountains:
         .word   $0000, $7FFF, $0234, $5C0E, $3417, $2417, $5C11, $0000
         .word   $0300, $7F36
 
-BgPal_EF5E:
+BgPal_WagonParty:
         .word   $0000, $7FFF, $4E73, $4145, $4D87, $7E6C, $7F9A, $3104
         .word   $7F7B, $5DE9, $7EDF, $01B6, $010E, $6FBF, $7DEF, $0000
 
-BgPal_EF7E:
+BgPal_Tombstone:
         .word   $0000, $7FFF, $0000, $56B5, $02C0
 
-BgPal_EF88:
+BgPal_Independence:
         .word   $0000, $7FFF, $641A, $51A7, $59C9, $61E9, $7736, $6739
         .word   $4210, $3924, $4200, $6C00, $3F3F, $0320, $3079, $0000
 
-BgPal_EFA8:
+BgPal_KansasRiver:
         .word   $0000, $3F3F, $4340, $21C0, $0260, $3260, $3AC0, $01B6
         .word   $12BF, $5F9F, $3D25, $025D, $5C10, $7FFF, $6F7B, $0000
 
-BgPal_EFC8:
+BgPal_BigBlueRiver:
         .word   $0000, $2D04, $3260, $3F3F, $4145, $22DF, $023C, $5F9F
         .word   $7FFF, $5C0E, $3AC0, $5540, $7BBD, $56B5, $7F57, $0000
 
-BgPal_EFE8:
+BgPal_FortKearney:
         .word   $0000, $7FFF, $6F7B, $5AD6, $5C11, $1017, $3F3F, $2A00
         .word   $5800, $39CE, $3946, $1100, $12BF, $6A0A, $7D5F, $0000
 
-BgPal_F008:
+BgPal_ChimneyRock:
         .word   $0000, $7EAB, $3F3F, $5940, $71A0, $34C0, $3400, $7E23
         .word   $180A, $7FFF, $4320, $3260, $6F7B, $66F6, $0000, $21C0
 
-BgPal_F028:
+BgPal_FortLaramie:
         .word   $0000, $3925, $7F36, $7FFF, $01B5, $5C15, $77BD, $61A5
         .word   $2A00, $3DEF, $24E3, $762B, $7DE0, $3F3F, $7ED0, $0000
 
-BgPal_F048:
+BgPal_IndependenceRock:
         .word   $0000, $3260, $3925, $22DF, $01F9, $010E, $3F3F, $023C
         .word   $01B6, $5DE9, $294A, $5816, $3816, $7FFF, $4E73, $0000
 
-BgPal_F068:
+BgPal_SouthPass:
         .word   $0000, $3260, $5C12, $2417, $318C, $7FFF, $6B39, $3524
         .word   $65E9, $6E7F, $72F7, $4545, $3F3F, $77EA, $4320, $0000
 
-BgPal_F088:
+BgPal_GreenRiver:
         .word   $0000, $7FFF, $4966, $12BF, $3F3F, $01F9, $0173, $22DF
         .word   $65E9, $1960, $6F7B, $5EF7, $59C8, $3AC0, $2A00, $0000
 
-BgPal_F0A8:
+BgPal_FortBridger:
         .word   $0000, $3F3F, $7FFF, $4017, $5C11, $0135, $4566, $3013
         .word   $6318, $28E3, $4D87, $7E8E, $1960, $7F57, $3260, $0000
 
-BgPal_F0C8:
+BgPal_SodaSprings:
         .word   $0000, $6318, $7FFF, $5C11, $3C1E, $3F3F, $7FBB, $59C8
         .word   $3260, $4566, $7F14, $1500, $023C, $12BF, $5017, $0000
 
-BgPal_F0E8:
+BgPal_FortHall:
         .word   $0000, $762B, $7ED0, $28E3, $3924, $1500, $3260, $6739
         .word   $7FFF, $001C, $3F3F, $69A6, $4017, $5260, $7FEB, $0000
 
-BgPal_F108:
+BgPal_SnakeRiver:
         .word   $0000, $3260, $4E60, $3F3F, $16BF, $5B9F, $318C, $6F7B
         .word   $7FFF, $4C00, $65E9, $7F77, $5187, $4017, $0000, $5C15
 
-BgPal_F128:
+BgPal_FortBoise:
         .word   $0000, $7FFF, $5EFF, $01D5, $3924, $2CE3, $7F9B, $61E9
         .word   $7FF7, $2A00, $7ED0, $1100, $0380, $295F, $4017, $0000
 
-BgPal_F148:
+BgPal_BlueMountains:
         .word   $0000, $7FFF, $6F7B, $3F3F, $0234, $01B5, $3AC0, $0100
         .word   $2A00, $21C0, $6739, $39CE, $0000, $1084
 
-BgPal_F164:
+BgPal_FortWallaWalla:
         .word   $0000, $5C15, $5DE9, $7E6C, $7FFF, $21C0, $7D4A, $5A60
         .word   $7EF2, $7E73, $56B5, $294A, $3F3F, $0135, $3925, $0000
 
-BgPal_F184:
+BgPal_Columbia:
         .word   $0000, $01B6, $7FFF, $6739, $01F9, $7E8D, $59A8, $027E
         .word   $3925, $2AFF, $2D6B, $0173, $5EF7, $4E73, $7F36, $0000
 
-BgPal_F1A4:
+BgPal_Arrival:
         .word   $0000, $3F3F, $5F9F, $069F, $1960, $01F9, $21C0, $1500
         .word   $3925, $2A00, $4566, $3260, $4017, $7FFF, $5C15, $0000
 
-BgPal_F1C4:
+BgPal_Hunt:
         .word   $0000, $0600, $0340, $2CA0, $5120, $0160, $1D80, $2E40
         .word   $713F, $56B5, $39CE, $294A, $5BA3, $001C, $5400, $6E7F
 
-BgPal_F1E4:
+BgPal_RiverCrossing:
         .word   $0000, $7FFF, $0000, $22DF, $7EF2
 
-BgPal_F1EE:
+BgPal_Boot:
         .word   $0000, $7FFF
 
-BgPal_F1F2:
+BgPal_StoreIndependence:
         .word   $0000, $7FFF, $0000
 
 ; -----------------------------------------------------------------------------
@@ -4957,8 +4968,8 @@ LcdPortInit:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rti_F2E6
-unused_rti_F2E6:
+; unused_rti12
+unused_rti12:
         rti
 
 ; <<<< end of unused code
@@ -4969,7 +4980,7 @@ LcdTiming:
 ; -----------------------------------------------------------------------------
 ; LcdTimingInit - Copy LcdTimings to $2040-$2049.
 LcdTimingInit:
-        lda     unused_rti_F2E6
+        lda     unused_rti12
         sta     VT_LCD_2040
         lda     LcdTiming
         sta     VT_LCD_2041
@@ -5530,7 +5541,7 @@ CheckProtection:
         lda     secRetry
         cmp     #$0A
         bcc     @skip1
-        jmp     (DrawVersionDigits_txt+248)
+        jmp     ($FFFC)           ; restart
 @skip1:
         lda     #$80
         sta     secCmd
@@ -6192,8 +6203,8 @@ MainDispatch:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_FBC7
-unused_rts_FBC7:
+; unused_rts13
+unused_rts13:
         rts
 
 ; <<<< end of unused code
@@ -6224,7 +6235,7 @@ InitPpu:
         lda     #$88
         sta     VT_PRG_MODE
         lda     #$80
-        sta     $07DA
+        sta     strayVideoMode
         sta     r_2010
         lda     #$00
         sta     VT_201F
@@ -6547,62 +6558,53 @@ NmiModeTest:
         .word   Nmi_None
         .word   Nmi_None
         .word   Nmi_None
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
-        .word   DrawVersionDigits_txt+251
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
+        .word   unused_Vectors+13
         .res    1, $FF
 
 ; Build date and time shown by the factory test (it prints the last eight digits)
 BuildDate:
         .byte   "2017"
 
-DrawVersionDigits_txt:
-        .byte   $31, $32, $30, $31, $31, $30, $33, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-        .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $DA, $EA
-        .byte   $DB, $EA, $E6, $EA, $E7, $EA
+; The part the factory test shows
+BuildDateShown:
+        .byte   "12011039"
+        .res    230, $FF
+
+; Four more vectors in front of the real ones, all to a lone rti
+unused_Vectors:
+        .word   unused_rti8, unused_rti9, unused_rti10, unused_rti11
 
 .segment "VECTORS"
         .word   NMI, RESET, IRQ

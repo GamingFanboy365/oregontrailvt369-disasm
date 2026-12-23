@@ -694,19 +694,19 @@ SupplyCash:
 ; -----------------------------------------------------------------------------
 ; MapObjects
 MapObjects:
-        lda     #$1A
+        lda     #<Sprites_map
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MapObjects_list
+        lda     #<MapObjectsList
         sta     ptr0
-        lda     #>MapObjects_list
+        lda     #>MapObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MapObjects_list:
+MapObjectsList:
         .byte   22
         object  SPR_MAP, 0, 0, 32, 224
         object  OBJ_OFF, 1, 0, 328, 172
@@ -734,19 +734,19 @@ MapObjects_list:
 ; -----------------------------------------------------------------------------
 ; PaceObjects
 PaceObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<PaceObjects_list
+        lda     #<PaceObjectsList
         sta     ptr0
-        lda     #>PaceObjects_list
+        lda     #>PaceObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-PaceObjects_list:
+PaceObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 172, 159
         object  SPR_POINTER, 0, 0, 20, 102
@@ -754,19 +754,19 @@ PaceObjects_list:
 ; -----------------------------------------------------------------------------
 ; PaceHelpObjects
 PaceHelpObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<PaceHelpObjects_list
+        lda     #<PaceHelpObjectsList
         sta     ptr0
-        lda     #>PaceHelpObjects_list
+        lda     #>PaceHelpObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-PaceHelpObjects_list:
+PaceHelpObjectsList:
         .byte   3
         object  SPR_POINTER, 1, 0, 8, 0
         object  SPR_POINTER, 1, 1, 8, 39
@@ -775,19 +775,19 @@ PaceHelpObjects_list:
 ; -----------------------------------------------------------------------------
 ; RationsObjects
 RationsObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<RationsObjects_list
+        lda     #<RationsObjectsList
         sta     ptr0
-        lda     #>RationsObjects_list
+        lda     #>RationsObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-RationsObjects_list:
+RationsObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 172, 191
         object  SPR_POINTER, 0, 0, 12, 110
@@ -795,19 +795,19 @@ RationsObjects_list:
 ; -----------------------------------------------------------------------------
 ; FortStoreObjects
 FortStoreObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<FortStoreObjects_list
+        lda     #<FortStoreObjectsList
         sta     ptr0
-        lda     #>FortStoreObjects_list
+        lda     #>FortStoreObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-FortStoreObjects_list:
+FortStoreObjectsList:
         .byte   7
         object  SPR_DIGIT, 0, 1, 114, 160
         object  OBJ_OFF, 0, 3, 124, 180
@@ -817,7 +817,7 @@ FortStoreObjects_list:
         object  OBJ_OFF, 0, 0, 156, 164
         object  SPR_POINTER, 0, 0, 2, 70
 
-PaceInput_tbl:
+PaceCursorY:
         .byte   $66, $6E, $76, $7E
 
 ; -----------------------------------------------------------------------------
@@ -856,7 +856,7 @@ PaceInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     PaceInput_tbl,x
+        lda     PaceCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -922,7 +922,7 @@ PaceSelect:
         sta     screenDone
         rts
 
-RationsInput_tbl:
+RationsCursorY:
         .byte   $6E, $86, $9E
 
 ; -----------------------------------------------------------------------------
@@ -961,7 +961,7 @@ RationsInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     RationsInput_tbl,x
+        lda     RationsCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -1304,9 +1304,9 @@ ClearCashLine:
         lda     mapPtrHi
         adc     #$08
         sta     mapPtrHi
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphEntry
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -1317,7 +1317,7 @@ ClearCashLine:
         bne     @loop1
         rts
 
-unused_BuyOxenLeftRight_tbl:
+unused_FortOxenDigitX:
         .byte   $7C, $7C
 
 ; -----------------------------------------------------------------------------
@@ -1327,18 +1327,18 @@ BuyOxenInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_BuyOxenLeftRight_AD21
+        jmp     unused_BuyOxenLeftRight_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_BuyOxenLeftRight_AC9C
+        bne     unused_BuyOxenLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     BuyOxenConfirm
 @skip2:
-        jmp     unused_BuyOxenLeftRight_AD21
+        jmp     unused_BuyOxenLeftRight_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1350,24 +1350,24 @@ unused_BuyOxenLeftRight:
         dec     cursor
         bmi     @skip1
 @loop1:
-        jmp     unused_BuyOxenLeftRight_AD13
+        jmp     unused_BuyOxenLeftRight_Move
 @skip1:
         lda     #$00
         sta     cursor
         beq     @loop1
 @skip2:
         cmp     #$01
-        bne     unused_BuyOxenLeftRight_AC9C
+        bne     unused_BuyOxenLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$02
-        bcc     unused_BuyOxenLeftRight_AD13
+        bcc     unused_BuyOxenLeftRight_Move
         lda     #$01
         sta     cursor
-        bne     unused_BuyOxenLeftRight_AD13
+        bne     unused_BuyOxenLeftRight_Move
 
 ; <<<< end of unused code
-unused_BuyOxenLeftRight_AC9C:
+unused_BuyOxenLeftRight_Down:
         cmp     #$04
         bne     @skip1
         lda     digit4
@@ -1391,7 +1391,7 @@ unused_BuyOxenLeftRight_AC9C:
         bne     @join3
 @skip1:
         cmp     #$08
-        bne     unused_BuyOxenLeftRight_AD21
+        bne     unused_BuyOxenLeftRight_Exit
         lda     digit4
         bne     @join2
         lda     digit5
@@ -1419,22 +1419,22 @@ unused_BuyOxenLeftRight_AC9C:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_BuyOxenLeftRight_AD1C
+        jmp     unused_BuyOxenLeftRight_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
-unused_BuyOxenLeftRight_AD13:
+unused_BuyOxenLeftRight_Move:
         ldy     cursor
-        lda     unused_BuyOxenLeftRight_tbl,y
+        lda     unused_FortOxenDigitX,y
         sta     obj1X
 
 ; <<<< end of unused code
-unused_BuyOxenLeftRight_AD1C:
+unused_BuyOxenLeftRight_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_BuyOxenLeftRight_AD21:
+unused_BuyOxenLeftRight_Exit:
         rts
 
-unused_BuyClothingMoveCursor_tbl:
+unused_FortClothingDigitX:
         .byte   $7C, $7C
 
 ; -----------------------------------------------------------------------------
@@ -1444,18 +1444,18 @@ BuyClothingInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_BuyClothingMoveCursor_ADC3
+        jmp     unused_BuyClothingMoveCursor_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_BuyClothingLeftRight_AD6A
+        bne     unused_BuyClothingLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     BuyClothingConfirm
 @skip2:
-        jmp     unused_BuyClothingMoveCursor_ADC3
+        jmp     unused_BuyClothingMoveCursor_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1471,7 +1471,7 @@ unused_BuyClothingLeftRight:
         beq     unused_BuyClothingMoveCursor
 @skip1:
         cmp     #$01
-        bne     unused_BuyClothingLeftRight_AD6A
+        bne     unused_BuyClothingLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$02
@@ -1481,7 +1481,7 @@ unused_BuyClothingLeftRight:
         bne     unused_BuyClothingMoveCursor
 
 ; <<<< end of unused code
-unused_BuyClothingLeftRight_AD6A:
+unused_BuyClothingLeftRight_Down:
         cmp     #$04
         bne     @skip1
         dec     digit4
@@ -1495,7 +1495,7 @@ unused_BuyClothingLeftRight_AD6A:
         bne     @join1
 @skip1:
         cmp     #$08
-        bne     unused_BuyClothingMoveCursor_ADC3
+        bne     unused_BuyClothingMoveCursor_Exit
         inc     digit4
         lda     digit4
         cmp     #$0A
@@ -1513,7 +1513,7 @@ unused_BuyClothingLeftRight_AD6A:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_BuyClothingMoveCursor_ADBE
+        jmp     unused_BuyClothingMoveCursor_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1521,14 +1521,14 @@ unused_BuyClothingLeftRight_AD6A:
 ; unused_BuyClothingMoveCursor
 unused_BuyClothingMoveCursor:
         ldy     cursor
-        lda     unused_BuyClothingMoveCursor_tbl,y
+        lda     unused_FortClothingDigitX,y
         sta     obj1X
 
 ; <<<< end of unused code
-unused_BuyClothingMoveCursor_ADBE:
+unused_BuyClothingMoveCursor_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_BuyClothingMoveCursor_ADC3:
+unused_BuyClothingMoveCursor_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -1554,7 +1554,7 @@ BuyOxenConfirm:
 @exit:
         rts
 
-FortStoreInput_txt:
+FortStoreCursorY:
         .byte   "FNV^fnv~"
 
 ; -----------------------------------------------------------------------------
@@ -1593,7 +1593,7 @@ FortStoreInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     FortStoreInput_txt,x
+        lda     FortStoreCursorY,x
         sta     obj6Y
         inx
         stx     obj0Frame
@@ -2506,7 +2506,7 @@ HideDigitsAmmo:
         sta     obj3Sprite
         rts
 
-unused_BuyAmmoMoveCursor_tbl:
+unused_FortAmmoDigitX:
         .byte   $84, $84
 
 ; -----------------------------------------------------------------------------
@@ -2516,18 +2516,18 @@ BuyAmmoInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_BuyAmmoMoveCursor_B5D9
+        jmp     unused_BuyAmmoMoveCursor_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_BuyAmmoLeftRight_B580
+        bne     unused_BuyAmmoLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     BuyAmmoConfirm
 @skip2:
-        jmp     unused_BuyAmmoMoveCursor_B5D9
+        jmp     unused_BuyAmmoMoveCursor_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -2543,7 +2543,7 @@ unused_BuyAmmoLeftRight:
         beq     unused_BuyAmmoMoveCursor
 @skip1:
         cmp     #$01
-        bne     unused_BuyAmmoLeftRight_B580
+        bne     unused_BuyAmmoLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$02
@@ -2553,7 +2553,7 @@ unused_BuyAmmoLeftRight:
         bne     unused_BuyAmmoMoveCursor
 
 ; <<<< end of unused code
-unused_BuyAmmoLeftRight_B580:
+unused_BuyAmmoLeftRight_Down:
         cmp     #$04
         bne     @skip1
         dec     digit4
@@ -2567,7 +2567,7 @@ unused_BuyAmmoLeftRight_B580:
         bne     @join1
 @skip1:
         cmp     #$08
-        bne     unused_BuyAmmoMoveCursor_B5D9
+        bne     unused_BuyAmmoMoveCursor_Exit
         inc     digit4
         lda     digit4
         cmp     #$0A
@@ -2585,7 +2585,7 @@ unused_BuyAmmoLeftRight_B580:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_BuyAmmoMoveCursor_B5D4
+        jmp     unused_BuyAmmoMoveCursor_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -2593,14 +2593,14 @@ unused_BuyAmmoLeftRight_B580:
 ; unused_BuyAmmoMoveCursor
 unused_BuyAmmoMoveCursor:
         ldy     cursor
-        lda     unused_BuyAmmoMoveCursor_tbl,y
+        lda     unused_FortAmmoDigitX,y
         sta     obj1X
 
 ; <<<< end of unused code
-unused_BuyAmmoMoveCursor_B5D4:
+unused_BuyAmmoMoveCursor_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_BuyAmmoMoveCursor_B5D9:
+unused_BuyAmmoMoveCursor_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -3228,7 +3228,7 @@ FoodCountInit:
         sta     cursor
         rts
 
-unused_BuyFoodLeftRight_tbl:
+unused_FortFoodDigitX:
         .byte   $8C, $8C, $8C, $8C
 
 ; -----------------------------------------------------------------------------
@@ -3238,18 +3238,18 @@ BuyFoodInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_BuyFoodLeftRight_BB93
+        jmp     unused_BuyFoodLeftRight_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_BuyFoodLeftRight_BB0E
+        bne     unused_BuyFoodLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     BuyFoodConfirm
 @skip2:
-        jmp     unused_BuyFoodLeftRight_BB93
+        jmp     unused_BuyFoodLeftRight_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -3261,24 +3261,24 @@ unused_BuyFoodLeftRight:
         dec     cursor
         bmi     @skip1
 @loop1:
-        jmp     unused_BuyFoodLeftRight_BB85
+        jmp     unused_BuyFoodLeftRight_Move
 @skip1:
         lda     #$00
         sta     cursor
         beq     @loop1
 @skip2:
         cmp     #$01
-        bne     unused_BuyFoodLeftRight_BB0E
+        bne     unused_BuyFoodLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$04
-        bcc     unused_BuyFoodLeftRight_BB85
+        bcc     unused_BuyFoodLeftRight_Move
         lda     #$03
         sta     cursor
-        bne     unused_BuyFoodLeftRight_BB85
+        bne     unused_BuyFoodLeftRight_Move
 
 ; <<<< end of unused code
-unused_BuyFoodLeftRight_BB0E:
+unused_BuyFoodLeftRight_Down:
         cmp     #$04
         bne     @skip1
         lda     digit4
@@ -3302,7 +3302,7 @@ unused_BuyFoodLeftRight_BB0E:
         bne     @join3
 @skip1:
         cmp     #$08
-        bne     unused_BuyFoodLeftRight_BB93
+        bne     unused_BuyFoodLeftRight_Exit
         lda     digit4
         bne     @join2
         lda     digit5
@@ -3330,19 +3330,19 @@ unused_BuyFoodLeftRight_BB0E:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_BuyFoodLeftRight_BB8E
+        jmp     unused_BuyFoodLeftRight_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
-unused_BuyFoodLeftRight_BB85:
+unused_BuyFoodLeftRight_Move:
         ldy     cursor
-        lda     unused_BuyFoodLeftRight_tbl,y
+        lda     unused_FortFoodDigitX,y
         sta     obj1X
 
 ; <<<< end of unused code
-unused_BuyFoodLeftRight_BB8E:
+unused_BuyFoodLeftRight_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_BuyFoodLeftRight_BB93:
+unused_BuyFoodLeftRight_Exit:
         rts
 
 ; -----------------------------------------------------------------------------

@@ -8,20 +8,28 @@ a jump table reaches it.
 | ROM | Text |
 |---|---|
 | 595A0 | an older version of trading, with an example offer: "You meet another emigrant who want 1 set of clothing. He will trade you 40 pounds of food." The game now builds this text from parts. |
+| 5CEB4, 5D100 | second copies of "You are now at Green River..." and "You are now at the Blue Mountains..." |
 | 599F1 | "From Independence it is 102miles to the Kansas River crossing." (missing space included) |
 
-Both are in `assets/text.txt`, marked `raw`.
+All are in `assets/text.txt` under names starting with `Txt_Unused`.
 
 ## Graphics
 
 - **Metasprite set 3** ("10" as one sprite): no object list and no code uses it.
   See `dump/metasprites/03_ten_*`.
-- **Tile map 15** (43C00): no screen uses it. It looks like tools output for a
-  tile set that is gone: with every set left in the ROM it draws only jumbled
+- **Tile map 15** (43C00): no screen uses it. It seems to belong to a tile set that
+  is gone: with every set left in the ROM it draws only jumbled
   letters or blocks.
+- Tile maps 22 and 23 are blank (`$FF`).
 - Metasprites flipped left-right, top-bottom and both ways
   (`unused_DrawMetaspriteFlipX/Y/XY`). The game draws left and right facing
   animals separately instead.
+
+## Raster split
+
+`IRQ` and `NmiRaster` can add 256 KiB to the tile base at chosen lines, so that
+one screen could use more than 1,024 different tiles. Every one of the 54 screens
+points to `RasterNone`, so the interrupt is never switched on.
 
 ## Left and Right in the stores
 

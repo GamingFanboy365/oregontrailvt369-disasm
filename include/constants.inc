@@ -115,12 +115,27 @@ SPR_POINTER             = $0C
 SPR_KEYBOARD            = $0D
 OBJ_OFF                 = $FF     ; object not shown
 
-; ---- PlaySound ------------------------------------------------------------
+; ---- PlaySound: commands of the sound chip -------------------------------------
+; Named after where the game uses them (docs/sound.md).
 SND_STOP                = $00
+SND_TUNE_CHIMNEY_ROCK   = $01
+SND_TUNE_SOUTH_PASS     = $02
+SND_TUNE_RIVER          = $03     ; river crossings and other landmarks
+SND_TUNE_BLUE_MOUNTAINS = $04
+SND_TUNE_SODA_SPRINGS   = $05
+SND_TUNE_FORT           = $06
+SND_ARRIVAL             = $07
+SND_TUNE_IND_ROCK       = $08
+SND_TUNE_INDEPENDENCE   = $09     ; also the factory test
 SND_CURSOR              = $0A
 SND_ENTER               = $0B
 SND_SHOT                = $0C
-SND_ACCIDENT            = $12
+SND_WAGON               = $0D     ; travelling in dry weather
+SND_BREAK               = $0F     ; broken wagon part
 SND_RIVER               = $11
-SND_LOOP                = $20     ; added to repeat the sound
+SND_ACCIDENT            = $12
+SND_RAIN                = $13
+SND_THUNDER             = $14
+SND_SNOW                = $15
+SND_LOOP                = $20     ; added for tunes and background noise
 SND_POWEROFF            = $80

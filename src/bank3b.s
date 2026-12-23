@@ -139,15 +139,15 @@ DrawMessage:
         bne     @skip4
         lda     altFont
         beq     @skip3
-        lda     #<DrawMessage_tbl
+        lda     #<GlyphTilesAltSpace
         sta     glyphPtr
-        lda     #>DrawMessage_tbl
+        lda     #>GlyphTilesAltSpace
         sta     glyphPtrHi
         bne     @join1
 @skip3:
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @join1
 @skip4:
@@ -220,9 +220,9 @@ DrawDate:
         sta     digitFont
         lda     #>DigitGlyphsAlt
         sta     digitFontHi
-        lda     #<DrawDate_tbl2
+        lda     #<DateGlyphsAlt
         sta     commaGlyph
-        lda     #>DrawDate_tbl2
+        lda     #>DateGlyphsAlt
         sta     commaGlyphHi
         bne     @skip2
 @skip1:
@@ -234,9 +234,9 @@ DrawDate:
         sta     digitFont
         lda     #>DigitGlyphs
         sta     digitFontHi
-        lda     #<DrawDate_tbl
+        lda     #<DateGlyphs
         sta     commaGlyph
-        lda     #>DrawDate_tbl
+        lda     #>DateGlyphs
         sta     commaGlyphHi
 @skip2:
         jsr     DayToMonth
@@ -262,9 +262,9 @@ DrawMonth:
         asl     a
         asl     a
         clc
-        adc     #$27
+        adc     #<MonthNames
         sta     textPtr
-        lda     #$D6
+        lda     #>MonthNames
         adc     #$00
         sta     textPtrHi
 @loop1:
@@ -300,15 +300,15 @@ DrawMonth:
         bne     @skip3
         lda     altFont
         beq     @skip2
-        lda     #<DrawMessage_tbl
+        lda     #<GlyphTilesAltSpace
         sta     glyphPtr
-        lda     #>DrawMessage_tbl
+        lda     #>GlyphTilesAltSpace
         sta     glyphPtrHi
         bne     @join1
 @skip2:
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @join1
 @skip3:
@@ -409,11 +409,11 @@ DrawDay:
         bcc     @loop1
         rts
 
-DrawDate_tbl:
-        .byte   $EB, $D2, $AE, $D2, $B5, $D2
+DateGlyphs:
+        .word   GlyphTiles+62, GlyphTiles+1, GlyphTiles+8
 
-DrawDate_tbl2:
-        .byte   $39, $D3, $FC, $D2, $03, $D3
+DateGlyphsAlt:
+        .word   GlyphTilesSpace+69, GlyphTilesSpace+8, GlyphTilesSpace+15
 
 ; -----------------------------------------------------------------------------
 ; DrawYear - ", 18" and the two year digits.
@@ -491,14 +491,14 @@ DrawYear:
         bcc     @loop2
         lda     altFont
         beq     @skip1
-        lda     #$42
+        lda     #<GlyphTilesAltSpace
         sta     glyphEntry
-        lda     #$D3
+        lda     #>GlyphTilesAltSpace
         bne     @skip2
 @skip1:
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphEntry
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
 @skip2:
         sta     glyphEntryHi
         ldy     #$00
@@ -653,9 +653,9 @@ DrawMoneyRight:
         lda     mapPtrHi
         sbc     #$00
         sta     mapPtrHi
-        lda     #<DrawMoneyInline_tbl
+        lda     #<GlyphTilesDot
         sta     glyphEntry
-        lda     #>DrawMoneyInline_tbl
+        lda     #>GlyphTilesDot
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -710,9 +710,9 @@ DrawMoneyRight:
         lda     mapPtrHi
         sbc     #$00
         sta     mapPtrHi
-        lda     #<DrawMoneyRight_tbl
+        lda     #<GlyphTilesDollar
         sta     glyphEntry
-        lda     #>DrawMoneyRight_tbl
+        lda     #>GlyphTilesDollar
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -829,18 +829,18 @@ DrawNumberRight:
         sta     digitFont
         lda     #>DigitGlyphsAlt
         sta     digitFontHi
-        lda     #$42
+        lda     #<GlyphTilesAltSpace
         sta     glyphEntry
-        lda     #$D3
+        lda     #>GlyphTilesAltSpace
         bne     @skip2
 @skip1:
         lda     #<DigitGlyphs
         sta     digitFont
         lda     #>DigitGlyphs
         sta     digitFontHi
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphEntry
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
 @skip2:
         sta     glyphEntryHi
         lda     moneyWide
@@ -1191,9 +1191,9 @@ DrawMoneyLeft:
         lda     mapPtrHi
         adc     #$00
         sta     mapPtrHi
-        lda     #<DrawMoneyInline_tbl
+        lda     #<GlyphTilesDot
         sta     glyphEntry
-        lda     #>DrawMoneyInline_tbl
+        lda     #>GlyphTilesDot
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -1344,7 +1344,7 @@ DrawMoneyL5:
         jsr     DrawMoneyL4
         rts
 
-PutTilesInWagonOrder_tbl:
+WagonOrderTiles:
         .byte   $01, $32, $27, $01, $2F, $2A, $13, $26, $12, $44
 
 ; -----------------------------------------------------------------------------
@@ -1352,13 +1352,13 @@ PutTilesInWagonOrder_tbl:
 PutTilesInWagonOrder:
         ldy     #$09
 @loop1:
-        lda     PutTilesInWagonOrder_tbl,y
+        lda     WagonOrderTiles,y
         sta     (mapPtr),y
         dey
         bpl     @loop1
         rts
 
-PutTilesQuestion_tbl:
+QuestionTiles:
         .byte   $01, $0F, $0C, $2F, $1A
 
 ; -----------------------------------------------------------------------------
@@ -1366,7 +1366,7 @@ PutTilesQuestion_tbl:
 PutTilesQuestion:
         ldy     #$04
 @loop1:
-        lda     PutTilesQuestion_tbl,y
+        lda     QuestionTiles,y
         sta     (mapPtr),y
         dey
         bpl     @loop1
@@ -1385,9 +1385,9 @@ DrawString:
         sta     digitFont
         lda     #>DigitGlyphsAlt
         sta     digitFontHi
-        lda     #<DrawDate_tbl2
+        lda     #<DateGlyphsAlt
         sta     commaGlyph
-        lda     #>DrawDate_tbl2
+        lda     #>DateGlyphsAlt
         sta     commaGlyphHi
         bne     @skip2
 @skip1:
@@ -1399,9 +1399,9 @@ DrawString:
         sta     digitFont
         lda     #>DigitGlyphs
         sta     digitFontHi
-        lda     #<DrawDate_tbl
+        lda     #<DateGlyphs
         sta     commaGlyph
-        lda     #>DrawDate_tbl
+        lda     #>DateGlyphs
         sta     commaGlyphHi
 @skip2:
         jsr     DrawStringLoop
@@ -1452,15 +1452,15 @@ DrawStringLoop:
         bne     @skip3
         lda     altFont
         beq     @skip2
-        lda     #<DrawMessage_tbl
+        lda     #<GlyphTilesAltSpace
         sta     glyphPtr
-        lda     #>DrawMessage_tbl
+        lda     #>GlyphTilesAltSpace
         sta     glyphPtrHi
         bne     @join1
 @skip2:
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @join1
 @skip3:
@@ -1576,9 +1576,9 @@ DrawText224:
 @skip1:
         cmp     #$80
         bne     @skip2
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @skip4
 @skip2:
@@ -1630,9 +1630,9 @@ DrawStringAlt:
         sta     textCol
         lda     altFont
         beq     @skip1
-        lda     #$6C
+        lda     #<FontMapAlt
         sta     fontMap
-        lda     #$D1
+        lda     #>FontMapAlt
         bne     @skip2
 @skip1:
         lda     #<FontMap
@@ -1673,15 +1673,15 @@ DrawStringAlt:
         bne     @skip5
         lda     altFont
         beq     @skip4
-        lda     #<DrawMessage_tbl
+        lda     #<GlyphTilesAltSpace
         sta     glyphPtr
-        lda     #>DrawMessage_tbl
+        lda     #>GlyphTilesAltSpace
         sta     glyphPtrHi
         bne     @join1
 @skip4:
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         bne     @join1
 @skip5:
@@ -1746,7 +1746,7 @@ ClothingPerPerson:
         jsr     j_Divide16
         rts
 
-HealthClothingCold_tbl:
+ColdClothingHealth:
         .byte   $02, $01, $00
 
 ; -----------------------------------------------------------------------------
@@ -1763,7 +1763,7 @@ HealthClothingCold:
         sty     coldFactor
 @skip2:
         tax
-        lda     HealthClothingCold_tbl,x
+        lda     ColdClothingHealth,x
         clc
         adc     healthPoints
         cmp     #$FA
@@ -1774,7 +1774,7 @@ HealthClothingCold:
         sta     healthPoints
         rts
 
-HealthClothingVeryCold_tbl:
+VeryColdClothingHealth:
         .byte   $04, $03, $02, $01, $00
 
 ; -----------------------------------------------------------------------------
@@ -1791,7 +1791,7 @@ HealthClothingVeryCold:
         sty     coldFactor
 @skip2:
         tax
-        lda     HealthClothingVeryCold_tbl,x
+        lda     VeryColdClothingHealth,x
         clc
         adc     healthPoints
         cmp     #$FA
@@ -1839,7 +1839,7 @@ HealthTemperature:
 @exit:
         rts
 
-HealthFood_tbl:
+HungerHealth:
         .byte   $06, $0C, $12, $18, $1E, $24, $2A, $30, $40, $40
 
 ; -----------------------------------------------------------------------------
@@ -1870,7 +1870,7 @@ HealthFood:
         cpx     #$03
         bne     @skip2
         ldx     hungryDays
-        lda     HealthFood_tbl,x
+        lda     HungerHealth,x
         bne     @skip3
 @skip2:
         lda     HealthRations,x
@@ -1942,7 +1942,7 @@ HealthAilments:
 @exit:
         rts
 
-HealthColdFactor_tbl:
+ColdFactorTenths:
         .byte   $08, $04, $02, $01, $00
 
 ; -----------------------------------------------------------------------------
@@ -1951,7 +1951,7 @@ HealthColdFactor:
         ldx     coldFactor
         cpx     #$04
         beq     @exit
-        lda     HealthColdFactor_tbl,x
+        lda     ColdFactorTenths,x
         clc
         adc     #$0A
         sta     mulA
@@ -2476,9 +2476,9 @@ DrawTextBox:
 @skip1:
         cmp     #$80
         bne     @skip2
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @skip4
 @skip2:
@@ -3224,9 +3224,9 @@ DrawTopNames:
 @skip1:
         cmp     #$80
         bne     @skip2
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         bne     @skip4
 @skip2:
@@ -3448,9 +3448,9 @@ DrawRating:
 @skip1:
         cmp     #$80
         bne     @skip2
-        lda     #<EraseLetter_tbl
+        lda     #<GlyphTilesSpace
         sta     glyphPtr
-        lda     #>EraseLetter_tbl
+        lda     #>GlyphTilesSpace
         sta     glyphPtrHi
         jmp     @join1
 @skip2:
@@ -3731,9 +3731,9 @@ DrawWeatherWord:
         asl     a
         asl     a
         clc
-        adc     #$2C
+        adc     #<WeatherNames
         sta     textPtr
-        lda     #$D9
+        lda     #>WeatherNames
         adc     #$00
         sta     textPtrHi
         lda     #$AC
@@ -3756,9 +3756,9 @@ DrawHealthWord:
         asl     a
         asl     a
         clc
-        adc     #$CC
+        adc     #<HealthNames
         sta     textPtr
-        lda     #$D9
+        lda     #>HealthNames
         adc     #$00
         sta     textPtrHi
         lda     #$CC
@@ -3781,9 +3781,9 @@ DrawPaceWord:
         asl     a
         asl     a
         clc
-        adc     #$A8
+        adc     #<PaceNames
         sta     textPtr
-        lda     #$D8
+        lda     #>PaceNames
         adc     #$00
         sta     textPtrHi
         lda     #$EC
@@ -3811,9 +3811,9 @@ DrawRationsWord:
         asl     a
         asl     a
         clc
-        adc     #$EC
+        adc     #<RationNames
         sta     textPtr
-        lda     #$D8
+        lda     #>RationNames
         adc     #$00
         sta     textPtrHi
         lda     #$0C
@@ -3854,9 +3854,9 @@ LoseThreeDays:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::LoseThreeDays_txt
+        lda     #<Bank39::TxtSnowBound
         sta     textPtr
-        lda     #>Bank39::LoseThreeDays_txt
+        lda     #>Bank39::TxtSnowBound
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -3969,9 +3969,9 @@ PanelWeather:
         asl     a
         asl     a
         clc
-        adc     #$2C
+        adc     #<WeatherNames
         sta     textPtr
-        lda     #$D9
+        lda     #>WeatherNames
         adc     #$00
         sta     textPtrHi
         lda     #$D0
@@ -3995,9 +3995,9 @@ PanelHealth:
         asl     a
         asl     a
         clc
-        adc     #$CC
+        adc     #<HealthNames
         sta     textPtr
-        lda     #$D9
+        lda     #>HealthNames
         adc     #$00
         sta     textPtrHi
         lda     #$F0
@@ -4080,14 +4080,14 @@ DrawGroundTop:
         beq     @skip1
         cmp     #$01
         beq     @skip2
-        lda     #$66
+        lda     #<Bank39::GroundTopSnow
         sta     blkPtr
-        lda     #$8B
+        lda     #>Bank39::GroundTopSnow
         bne     @join1
 @skip1:
-        lda     #$DE
+        lda     #<Bank39::GroundTopGrass
         sta     blkPtr
-        lda     #$88
+        lda     #>Bank39::GroundTopGrass
         bne     @join1
 @skip2:
         lda     #<Bank39::GroundTopDry
@@ -4112,14 +4112,14 @@ DrawGroundBottom:
         beq     @skip1
         cmp     #$01
         beq     @skip2
-        lda     #$68
+        lda     #<Bank39::GroundBottomSnow
         sta     blkPtr
-        lda     #$8C
+        lda     #>Bank39::GroundBottomSnow
         bne     @join1
 @skip1:
-        lda     #$E0
+        lda     #<Bank39::GroundBottomGrass
         sta     blkPtr
-        lda     #$89
+        lda     #>Bank39::GroundBottomGrass
         bne     @join1
 @skip2:
         lda     #<Bank39::GroundBottomDry
@@ -4143,7 +4143,7 @@ ShowScreen:
         sta     r_2001
         rts
 
-CheckRiverLandmark_tbl:
+RiverLandmarks:
         .byte   $01, $02, $08, $0C
 
 ; -----------------------------------------------------------------------------
@@ -4154,7 +4154,7 @@ CheckRiverLandmark:
         ldx     #$00
         lda     landmark
 @loop1:
-        cmp     CheckRiverLandmark_tbl,x
+        cmp     RiverLandmarks,x
         bne     @skip1
         lda     #MODE_LANDMARK
         sta     mode
@@ -4169,7 +4169,7 @@ CheckRiverLandmark:
 @exit:
         rts
 
-CheckForkLandmark_tbl:
+ForkLandmarks:
         .byte   $07, $0E, $10
 
 ; -----------------------------------------------------------------------------
@@ -4182,7 +4182,7 @@ CheckForkLandmark:
         ldx     #$00
         lda     landmark
 @loop1:
-        cmp     CheckForkLandmark_tbl,x
+        cmp     ForkLandmarks,x
         bne     @skip1
         lda     #MODE_LANDMARK
         sta     mode
@@ -4351,7 +4351,7 @@ PickVictim:
         tax
         lda     tmpA
         sec
-        sbc     PickVictim_tbl2,x
+        sbc     VictimFallback2,x
         bne     @join2
 @skip1:
         lda     rng3
@@ -4369,7 +4369,7 @@ PickVictim:
         tax
         lda     #$03
         sec
-        sbc     PickVictim_tbl,x
+        sbc     VictimFallback,x
         bne     @join2
 @skip3:
         lda     #$01
@@ -4383,10 +4383,10 @@ PickVictim:
         sta     victim
         rts
 
-PickVictim_tbl:
+VictimFallback:
         .byte   $01, $02
 
-PickVictim_tbl2:
+VictimFallback2:
         .byte   $03, $04
 
 ; -----------------------------------------------------------------------------
@@ -4447,13 +4447,14 @@ ReadTopTen:
         bcc     @loop1
         rts
 
-CheckDeath_tbl:
-        .byte   $00, $00, $0C, $DA, $38, $DB, $44, $DB
+; Chance of a death or illness by healthClass (none in good health)
+DeathChanceTables:
+        .word   0, Chance31, Chance12, Chance5
 
-CheckDeath_txt:
+TxtHasDied:
         .byte   " has died.      "
 
-CheckDeath_tbl2:
+DiedIndent:
         .byte   $00, $05, $05, $04, $04, $03, $03, $02, $02, $01, $01
 
 ; -----------------------------------------------------------------------------
@@ -4471,10 +4472,10 @@ CheckDeath:
         beq     @loop1
         asl     a
         tax
-        lda     CheckDeath_tbl,x
+        lda     DeathChanceTables,x
         sta     ptr0
         inx
-        lda     CheckDeath_tbl,x
+        lda     DeathChanceTables,x
         sta     ptr0Hi
         ldy     veryPoorDays
         lda     rng26
@@ -4497,7 +4498,7 @@ CheckDeath:
         lda     nameLen,x
         sta     textLen
         tay
-        lda     CheckDeath_tbl2,y
+        lda     DiedIndent,y
         pha
         clc
         adc     textLen
@@ -4526,9 +4527,9 @@ CheckDeath:
         sta     hurtDays,y
         ora     #$FF
         sta     ailment,y
-        lda     #<CheckDeath_txt
+        lda     #<TxtHasDied
         sta     ptr0
-        lda     #>CheckDeath_txt
+        lda     #>TxtHasDied
         sta     ptr0Hi
         ldy     #$00
         ldx     msgLen
@@ -4607,10 +4608,10 @@ PickAilment:
         asl     a
         asl     a
         clc
-        adc     #$80
+        adc     #<AilmentText
         sta     ptr0
         lda     #$00
-        adc     #$CF
+        adc     #>AilmentText
         sta     ptr0Hi
         ldy     #$00
         ldx     msgLen
@@ -4648,15 +4649,15 @@ PlayTravelSound:
         bcc     @skip2
         cpx     #$08
         bcc     @skip1
-        lda     #$15
+        lda     #SND_SNOW
         bne     @join1
 @skip1:
-        lda     #$13
+        lda     #SND_RAIN
         bne     @join1
 @skip2:
-        lda     #$0D
+        lda     #SND_WAGON
 @join1:
-        ora     #$20
+        ora     #SND_LOOP
         jsr     j_PlaySound
         rts
 

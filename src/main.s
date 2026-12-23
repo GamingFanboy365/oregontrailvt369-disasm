@@ -11,6 +11,7 @@
 .include "vt369.inc"
 .include "ram.inc"
 .include "constants.inc"
+.include "assets.inc"            ; Map_, Txt_, Tiles_, Sprites_: from the build of assets/
 
 .include "header.s"
 .include "prg_data.s"

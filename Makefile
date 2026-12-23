@@ -27,7 +27,7 @@ build/data/data1.bin: assets/.extracted $(ASSETS) tools/assets.py tools/layout.p
 	$(PYTHON) tools/assets.py build assets build/data
 
 build/main.o: $(wildcard src/*.s) $(wildcard include/*.inc) build/data/data1.bin
-	ca65 -g -I include -I src --bin-include-dir build/data -o $@ src/main.s
+	ca65 -g -I include -I src -I build/data --bin-include-dir build/data -o $@ src/main.s
 
 $(ROM): build/main.o otrail.cfg
 	ld65 -C otrail.cfg -o $@ --dbgfile build/otrail.dbg -m build/otrail.map build/main.o

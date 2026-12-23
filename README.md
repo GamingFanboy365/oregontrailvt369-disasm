@@ -4,7 +4,7 @@ A disassembly of The Oregon Trail handheld by Basic Fun, a VT369
 "NES on a chip" game. It rebuilds the original ROM byte for byte.
 
 <!-- status:begin -->
-**Disassembly: 91.3%** `██████████████████░░`  
+**Disassembly: 100.0%** `████████████████████`  
 **GBA port: 0%** `░░░░░░░░░░░░░░░░░░░░`
 <!-- status:end -->
 
@@ -42,7 +42,9 @@ writes pictures of everything as it looks in the game:
 | `dump/scenes/` | 25 complete game screens: background, text, tile blocks and objects |
 
 The editable originals are in `assets/`: tile sheets (indexed PNG), tile maps
-and `text.txt`. `make` puts your edits back into the ROM.
+and `text.txt`. `make` puts your edits back into the ROM. Texts and tile sheets may
+grow: the build finds room and the code follows by label. Code can move as well,
+but banks $33 and $3B are full.
 
 ## Contents
 
@@ -54,7 +56,7 @@ and `text.txt`. `make` puts your edits back into the ROM.
 | `src/bank3b.s` | shared library |
 | `src/fixed.s` | fixed banks: kernel, interrupts, drivers, tables |
 | `include/` | RAM map, VT369 registers, constants, macros |
-| `docs/` | [hardware](docs/hardware.md), [ROM map](docs/rom_map.md), [data formats](docs/data_formats.md), [game mechanics](docs/game_mechanics.md), [unused content](docs/unused.md) |
+| `docs/` | [hardware](docs/hardware.md), [ROM map](docs/rom_map.md), [data formats](docs/data_formats.md), [sound](docs/sound.md), [game mechanics](docs/game_mechanics.md), [unused content](docs/unused.md) |
 
 A Game Boy Advance port, with the text laid out again for 240x160 and your ROM
 as the data source, is planned next.

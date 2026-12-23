@@ -124,8 +124,8 @@ Scr_Arrival:
         jsr     DrawMessage
         jsr     UploadTileMap
         jsr     ShowScreen
-        lda     #$07
-        ora     #$20
+        lda     #SND_ARRIVAL
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @loop1:
         jsr     ArrivalInput
@@ -382,8 +382,8 @@ Scr_ColumbiaIntro:
         jsr     DrawMessage
         jsr     UploadTileMap
         jsr     ShowScreen
-        lda     #$03
-        ora     #$20
+        lda     #SND_TUNE_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @loop1:
         jsr     ColumbiaInput
@@ -435,8 +435,8 @@ Scr_Test:
         jsr     j_UpdateSprites
         jsr     ShowScreen
         jsr     BacklightHoldOff2
-        lda     #$09
-        ora     #$20
+        lda     #SND_TUNE_INDEPENDENCE
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     TestEeprom
         jsr     j_UpdateSprites
@@ -628,7 +628,7 @@ ForkSelect:
 @exit:
         rts
 
-ForkInput_tbl:
+ForkCursorY:
         .byte   $5E, $76, $86
 
 ; -----------------------------------------------------------------------------
@@ -676,7 +676,7 @@ ForkInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     ForkInput_tbl,x
+        lda     ForkCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -688,19 +688,19 @@ ForkInput:
 ; -----------------------------------------------------------------------------
 ; ForkObjects
 ForkObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<ForkObjects_list
+        lda     #<ForkObjectsList
         sta     ptr0
-        lda     #>ForkObjects_list
+        lda     #>ForkObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-ForkObjects_list:
+ForkObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 186, 183
         object  SPR_POINTER, 0, 0, 28, 94
@@ -708,19 +708,19 @@ ForkObjects_list:
 ; -----------------------------------------------------------------------------
 ; TollObjects
 TollObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TollObjects_list
+        lda     #<TollObjectsList
         sta     ptr0
-        lda     #>TollObjects_list
+        lda     #>TollObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TollObjects_list:
+TollObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 104, 124
         object  OBJ_OFF, 0, 0, 104, 120
@@ -728,19 +728,19 @@ TollObjects_list:
 ; -----------------------------------------------------------------------------
 ; QuitObjects
 QuitObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<QuitObjects_list
+        lda     #<QuitObjectsList
         sta     ptr0
-        lda     #>QuitObjects_list
+        lda     #>QuitObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-QuitObjects_list:
+QuitObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 154, 132
         object  OBJ_OFF, 0, 0, 154, 128
@@ -914,8 +914,8 @@ SaveAndPowerOff:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_A881
-unused_rts_A881:
+; unused_rts3
+unused_rts3:
         rts
 
 ; <<<< end of unused code
@@ -1102,9 +1102,9 @@ unused_DemoPartySetup:
 ; -----------------------------------------------------------------------------
 ; unused_DemoNames
 unused_DemoNames:
-        lda     #<unused_DemoNames_txt
+        lda     #<unused_DemoNameText
         sta     ptr0
-        lda     #>unused_DemoNames_txt
+        lda     #>unused_DemoNameText
         sta     ptr0Hi
         ldx     #$00
 @loop1:
@@ -1141,7 +1141,7 @@ unused_DemoNames:
 
 ; <<<< end of unused code
 
-unused_DemoNames_txt:
+unused_DemoNameText:
         .byte   "Zeke    Emily   Anna    Joey"
         .byte   "    Jed     Beth    "
 
@@ -2124,9 +2124,9 @@ TopTenInput:
 ; -----------------------------------------------------------------------------
 ; unused_TestGraveName - Puts the first stock name on the tombstone.
 unused_TestGraveName:
-        lda     #<unused_DemoNames_txt
+        lda     #<unused_DemoNameText
         sta     ptr0
-        lda     #>unused_DemoNames_txt
+        lda     #>unused_DemoNameText
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -2143,7 +2143,7 @@ unused_TestGraveName:
 
 ; <<<< end of unused code
 
-DrawGraveName_tbl:
+GraveNameIndent:
         .byte   $04, $03, $03, $02, $02, $01, $01, $00, $00, $01, $00
 
 ; -----------------------------------------------------------------------------
@@ -2160,7 +2160,7 @@ DrawGraveName:
         stx     graveExists
         ldy     graveNameLen
         sty     textLen
-        lda     DrawGraveName_tbl,y
+        lda     GraveNameIndent,y
         clc
         adc     mapPtr
         sta     mapPtr
@@ -2219,19 +2219,19 @@ BlankScreen7:
 ; -----------------------------------------------------------------------------
 ; TestObjects
 TestObjects:
-        lda     #$1B
+        lda     #<Sprites_test
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TestObjects_list
+        lda     #<TestObjectsList
         sta     ptr0
-        lda     #>TestObjects_list
+        lda     #>TestObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TestObjects_list:
+TestObjectsList:
         .byte   24
         object  SPR_TEST, 2, 0, 48, 168
         object  SPR_TEST, 3, 0, 144, 48
@@ -2261,19 +2261,19 @@ TestObjects_list:
 ; -----------------------------------------------------------------------------
 ; TestEepromObjects
 TestEepromObjects:
-        lda     #$1B
+        lda     #<Sprites_test
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TestEepromObjects_list
+        lda     #<TestEepromObjectsList
         sta     ptr0
-        lda     #>TestEepromObjects_list
+        lda     #>TestEepromObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TestEepromObjects_list:
+TestEepromObjectsList:
         .byte   5
         object  SPR_TEST, 0, 0, 104, 63
         object  SPR_TEST, 0, 0, 112, 63
@@ -2401,8 +2401,8 @@ TestColorLoop:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_B41E
-unused_rts_B41E:
+; unused_rts4
+unused_rts4:
         rts
 
 ; <<<< end of unused code
@@ -2478,8 +2478,8 @@ TestShowColor:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_B472
-unused_rts_B472:
+; unused_rts5
+unused_rts5:
         rts
 
 ; <<<< end of unused code
@@ -2595,7 +2595,7 @@ DrawVersionDigits:
         ldx     #$80
         ldy     #$00
 @loop1:
-        lda     DrawVersionDigits_txt,y
+        lda     BuildDateShown,y
         sec
         sbc     #$30
         sta     obj0Frame,x
@@ -2642,7 +2642,7 @@ TestEeAddrInput:
         bne     @skip5
 @skip4:
         ldx     cursor
-        lda     TestEeWriteInput_tbl,x
+        lda     TestOtherDigit,x
         jmp     @skip9
 @skip5:
         cmp     #KEY_DOWN
@@ -2680,9 +2680,9 @@ TestEeAddrInput:
         lda     cursor
         asl     a
         tax
-        lda     TestEeAddrInput_tbl,x
+        lda     TestAddrCursorPos,x
         sta     obj4X
-        lda     TestEeAddrInput_tbl+1,x
+        lda     TestAddrCursorPos+1,x
         sta     obj4Y
         lda     digit5
         sta     obj0Frame
@@ -2691,13 +2691,13 @@ TestEeAddrInput:
 @exit:
         rts
 
-TestEeAddrInput_tbl:
+TestAddrCursorPos:
         .byte   $68, $44, $70, $44
 
-TestEeWriteInput_tbl:
+TestOtherDigit:
         .byte   $01, $00
 
-TestEeWriteInput_tbl2:
+TestWriteCursorPos:
         .byte   $68, $54, $70, $54
 
 ; -----------------------------------------------------------------------------
@@ -2726,7 +2726,7 @@ TestEeWriteInput:
         cmp     #KEY_RIGHT
         bne     @skip5
 @skip4:
-        lda     TestEeWriteInput_tbl,x
+        lda     TestOtherDigit,x
         jmp     @skip9
 @skip5:
         cmp     #KEY_DOWN
@@ -2759,9 +2759,9 @@ TestEeWriteInput:
         lda     cursor
         asl     a
         tax
-        lda     TestEeWriteInput_tbl2,x
+        lda     TestWriteCursorPos,x
         sta     obj4X
-        lda     TestEeWriteInput_tbl2+1,x
+        lda     TestWriteCursorPos+1,x
         sta     obj4Y
         lda     digit5
         sta     obj2Frame
@@ -2850,7 +2850,7 @@ TestEeReadInput:
         cmp     #KEY_RIGHT
         bne     @skip5
 @skip4:
-        lda     TestEeWriteInput_tbl,x
+        lda     TestOtherDigit,x
         jmp     @skip9
 @skip5:
         cmp     #KEY_DOWN
@@ -2883,9 +2883,9 @@ TestEeReadInput:
         lda     cursor
         asl     a
         tax
-        lda     TestEeWriteInput_tbl2,x
+        lda     TestWriteCursorPos,x
         sta     obj4X
-        lda     TestEeWriteInput_tbl2+1,x
+        lda     TestWriteCursorPos+1,x
         sta     obj4Y
         lda     digit5
         sta     obj2Frame

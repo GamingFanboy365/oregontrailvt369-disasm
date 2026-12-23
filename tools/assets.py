@@ -16,7 +16,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import png                                                      # noqa: E402
-from layout import BG_TILES, MAPS, ROM_SHA1, SPR_TILES, TEXT    # noqa: E402
+from layout import (BG_TILES, FREE_TILES, MAP_NAMES, MAPS, ROM_SHA1, SPR_TILES,  # noqa: E402
+                    TEXT, TEXT_BOXES, TEXT_CUT, TEXT_RAW, TEXT_RECORDS)
 
 
 # ---------------------------------------------------------------- ROM access
@@ -131,6 +132,11 @@ def text_to_map(path):
     return d
 
 
+def far(a):
+    """ROM offset -> bank and address in the $8000 window"""
+    return (a >> 13) << 16 | 0x8000 | a & 0x1FFF
+
+
 def quote(d):
     return ''.join(chr(c) if 32 <= c < 127 and c != 92 else '\\x%02x' % c for c in d)
 
@@ -140,69 +146,116 @@ def unquote(s):
                  for m in re.finditer(r'\\x([0-9a-f]{2})|(.)', s, re.S))
 
 
-def message_records(rom):
-    """Offsets of all text records, from the MsgDirectory tables."""
-    out, a, end = set(), rom.fixed(0xE03D), rom.fixed(0xE5D3)
-    while a < end:
-        addr, bank, font = rom.w(a), rom.b[a + 2], rom.b[a + 3]
-        if 0x28 <= bank <= 0x2E and 0x80 <= addr >> 8 < 0xA0 and font < 2:
-            out.add(bank * 0x2000 + addr - 0x8000)
-            a += 4
-        else:
-            a += 2
-    return sorted(out)
-
-
 def extract_text(rom, path):
     b, out = rom.b, []
-    out.append('# Text records: x, y, width, height, then height lines of width characters.')
-    out.append('# Keep every line between the bars at its width.  ~ draws an opening quote.')
-    recs, done = message_records(rom), bytearray(0x10000)
-    for o in recs:
-        x, y, w, h = b[o:o + 4]
+    out.append('# Text.  @name, home address, then what kind it is:')
+    out.append('#   x= y= w= h=   a text record: h lines of w characters')
+    out.append('#   box w=28 h=   a message in a box (the box size is set in the code)')
+    out.append('#   raw           bytes')
+    out.append('#   cut=          the last line is this much too short in the original')
+    out.append('# Each line between the bars must keep its width.  ~ draws an opening quote.')
+    out.append('# A text that outgrows its place is moved by the build; its label follows.')
+    out.append('# For new text write "new" in place of the address.')
+    for o in sorted(set(TEXT_RECORDS) | set(TEXT_BOXES) | set(TEXT_RAW)):
         out.append('')
-        out.append('@%05X x=%d y=%d w=%d h=%d' % (o, x, y, w, h))
-        for r in range(h):
-            out.append('|%s|' % quote(b[o + 4 + r * w:o + 4 + (r + 1) * w]))
-        done[o - TEXT[0]:o - TEXT[0] + 4 + w * h] = b'\1' * (4 + w * h)
-    a, end = TEXT
-    while a < end:
-        if done[a - TEXT[0]] or b[a] == 0xFF:
-            a += 1
+        if o in TEXT_RECORDS:
+            x, y, w, h = b[o:o + 4]
+            cut = TEXT_CUT.get(o, 0)
+            out.append('@%s %05X x=%d y=%d w=%d h=%d%s'
+                       % (TEXT_RECORDS[o], o, x, y, w, h, ' cut=%d' % cut if cut else ''))
+            o += 4
+        elif o in TEXT_BOXES:
+            name, h = TEXT_BOXES[o]
+            w = 28
+            out.append('@%s %05X box w=28 h=%d' % (name, o, h))
+            cut = 0
+        else:
+            name, n = TEXT_RAW[o]
+            out.append('@%s %05X raw' % (name, o))
+            for i in range(o, o + n, 32):
+                out.append('|%s|' % quote(b[i:min(i + 32, o + n)]))
             continue
-        e = a
-        while e < end and not done[e - TEXT[0]] and b[e:e + 4] != b'\xff' * 4:
-            e += 1
-        out.append('')
-        out.append('@%05X raw           # not in MsgDirectory' % a)
-        for i in range(a, e, 32):
-            out.append('|%s|' % quote(b[i:min(i + 32, e)]))
-        a = e
+        for r in range(h):
+            n = w - (cut if r == h - 1 else 0)
+            out.append('|%s|' % quote(b[o + r * w:o + r * w + n]))
     with open(path, 'w') as f:
         f.write('\n'.join(out) + '\n')
 
 
-def build_text(path):
-    d = bytearray(b'\xff' * (TEXT[1] - TEXT[0]))
-    at = None
+def parse_text(path):
+    """[(name, home or None, kind, bytes, characters missing at the end)]"""
+    out = []
+    head = re.compile(r'@(\w+) (new|[0-9A-F]{5}) (?:(raw)|(box) w=(\d+) h=(\d+)|'
+                      r'x=(\d+) y=(\d+) w=(\d+) h=(\d+)(?: cut=(\d+))?)$')
     with open(path) as f:
-        for n, line in enumerate(f, 1):
-            line = line.rstrip('\n')
-            m = re.match(r'@([0-9A-F]+) (?:raw|x=(\d+) y=(\d+) w=(\d+) h=(\d+))', line)
-            if m:
-                at, width = int(m.group(1), 16) - TEXT[0], None
-                if m.group(2):
-                    head = [int(v) for v in m.group(2, 3, 4, 5)]
-                    width = head[2]
-                    d[at:at + 4] = bytes(head)
-                    at += 4
-            elif line.startswith('|'):
-                s = unquote(line[1:line.rindex('|')])
-                if width and len(s) != width:
-                    sys.exit('%s:%d: %d characters, expected %d' % (path, n, len(s), width))
-                d[at:at + len(s)] = s
-                at += len(s)
-    return d
+        lines = f.read().split('\n')
+    width = want = cut = 0
+
+    def finish(n):
+        if out and want and len(out[-1][3]) != want:
+            sys.exit('%s:%d: %s should have %d characters, has %d'
+                     % (path, n, out[-1][0], want, len(out[-1][3])))
+    for n, line in enumerate(lines, 1):
+        if line.startswith('@'):
+            finish(n - 1)
+            m = head.match(line)
+            if not m:
+                sys.exit('%s:%d: cannot read this heading' % (path, n))
+            home = None if m.group(2) == 'new' else int(m.group(2), 16)
+            data, width, want, cut, kind = bytearray(), 0, 0, 0, 'raw'
+            if m.group(4):
+                width, kind = int(m.group(5)), 'box'
+                want = width * int(m.group(6))
+            elif m.group(7):
+                data += bytes(int(v) for v in m.group(7, 8, 9, 10))
+                width, kind = data[2], 'record'
+                cut = int(m.group(11) or 0)
+                want = 4 + data[2] * data[3] - cut
+            out.append((m.group(1), home, kind, data, cut))
+        elif line.startswith('|'):
+            s = unquote(line[1:line.rindex('|')])
+            if width and len(s) not in (width, width - cut):
+                sys.exit('%s:%d: %d characters, expected %d' % (path, n, len(s), width))
+            out[-1][3].extend(s)
+    finish(len(lines))
+    names = [t[0] for t in out]
+    if len(set(names)) != len(names):
+        sys.exit('%s: a name is used twice' % path)
+    return out
+
+
+def build_text(path):
+    """Place every text; returns the data and {name: offset}.  Texts stay at home
+    while they fit, so an unchanged file gives the original ROM."""
+    size, bank = TEXT[1] - TEXT[0], 0x2000
+    d, used, at = bytearray(b'\xff' * size), bytearray(size), {}
+    texts = parse_text(path)
+
+    def place(name, o, data):
+        d[o:o + len(data)] = data
+        used[o:o + len(data)] = b'\1' * len(data)
+        at[name] = TEXT[0] + o
+    homes = sorted([t[1] - TEXT[0] for t in texts if t[1] is not None] + [size])
+    moving = []
+    for name, home, kind, data, cut in texts:
+        if home is not None:
+            o = home - TEXT[0]
+            limit = min(homes[homes.index(o) + 1], (o // bank + 1) * bank)
+            if o + len(data) <= limit:
+                place(name, o, data)
+                continue
+        moving.append((name, kind, data + b' ' * cut))
+    box = next(at[t[0]] for t in texts if t[2] == 'box' and t[0] in at) - TEXT[0]
+    for name, kind, data in sorted(moving, key=lambda t: -len(t[2])):
+        banks = [box // bank] if kind == 'box' else range(size // bank)
+        for k in banks:
+            o = used.find(bytes(len(data)), k * bank, (k + 1) * bank)
+            if o >= 0:
+                place(name, o, data)
+                break
+        else:
+            sys.exit('%s: no room left for %s' % (path, name))
+    return d, at
 
 
 def extract(rom, out):
@@ -217,9 +270,9 @@ def extract(rom, out):
         e = used_len(b, start, end, 128 * 8)
         pal = rom.screen(SHEET_SCREEN[name])['sprpal']
         write_sheet('%s/sprites/%s.png' % (out, name), b, start, e, 16, 8, pal[:16], True)
-    for i in range(MAPS[1]):
+    for i, name in enumerate(MAP_NAMES):
         a = MAPS[0] + i * 0x400
-        with open('%s/maps/%02d.txt' % (out, i), 'w') as f:
+        with open('%s/maps/%s.txt' % (out, name), 'w') as f:
             f.write(map_to_text(b[a:a + 0x400]))
     extract_text(rom, out + '/text.txt')
     with open(out + '/.extracted', 'w') as f:
@@ -228,21 +281,33 @@ def extract(rom, out):
 
 
 def build(src, out, check=None):
-    """Assemble the data areas (banks $00-$2F and $40-$7F)."""
-    d = bytearray(b'\xff' * 0x100000)
+    """Assemble the data areas (banks $00-$2F and $40-$7F) and their labels."""
+    d, labels = bytearray(b'\xff' * 0x100000), []
+    free = FREE_TILES[0]
 
-    def put(a, data, limit, name):
-        if a + len(data) > limit:
-            sys.exit('%s: too big, room for %d bytes' % (name, limit - a))
-        d[a:a + len(data)] = data
-    for start, end, name, _ in BG_TILES:
-        put(start, read_sheet('%s/tiles/%s.png' % (src, name), 8), end, name)
+    def put(kind, name, start, end, path, size):
+        nonlocal free
+        data = read_sheet(path, size)
+        if len(data) > 0x8000 and size == 8:
+            sys.exit('%s: a map can only show 1024 tiles' % path)
+        if len(data) > end - start:                 # outgrown: use the empty banks
+            start, free = free, free + (len(data) + 0x1FFF & ~0x1FFF)
+            if free > FREE_TILES[1]:
+                sys.exit('%s: no room left' % path)
+        d[start:start + len(data)] = data
+        labels.append(('%s_%s' % (kind, name), '$%02X' % (start >> 13)))
+    labels.append('Tile sets: number of the 8 KiB unit')
+    for start, end, name, scr in BG_TILES:
+        put('Tiles', name, start, end, '%s/tiles/%s.png' % (src, name), 8)
     for start, end, name in SPR_TILES:
-        put(start, read_sheet('%s/sprites/%s.png' % (src, name), 16), end, name)
-    for i in range(MAPS[1]):
+        put('Sprites', name, start, end, '%s/sprites/%s.png' % (src, name), 16)
+    labels.append('Tile maps and text: bank, address at $8000')
+    for i, name in enumerate(MAP_NAMES):
         a = MAPS[0] + i * 0x400
-        d[a:a + 0x400] = text_to_map('%s/maps/%02d.txt' % (src, i))
-    d[TEXT[0]:TEXT[1]] = build_text(src + '/text.txt')
+        d[a:a + 0x400] = text_to_map('%s/maps/%s.txt' % (src, name))
+        labels.append(('Map_' + name, '$%06X' % far(a)))
+    d[TEXT[0]:TEXT[1]], at = build_text(src + '/text.txt')
+    labels += [(name, '$%06X' % far(a)) for name, a in at.items()]
     if check:
         for s, e in ((0, 0x60000), (0x80000, 0x100000)):
             bad = [i for i in range(s, e) if d[i] != check.b[i]]
@@ -250,6 +315,10 @@ def build(src, out, check=None):
                 sys.exit('round trip failed at %05X (%d bytes)' % (bad[0], len(bad)))
         return
     os.makedirs(out, exist_ok=True)
+    with open(out + '/assets.inc', 'w') as f:
+        f.write('; Made by tools/assets.py from assets/; do not edit.\n')
+        for x in labels:
+            f.write('\n; %s\n' % x if isinstance(x, str) else '%-40s= %s\n' % x)
     for name, s, e in (('data0.bin', 0, 0x60000), ('data1.bin', 0x80000, 0x100000)):
         with open(os.path.join(out, name), 'wb') as f:
             f.write(d[s:e])

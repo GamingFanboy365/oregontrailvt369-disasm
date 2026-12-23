@@ -10,7 +10,9 @@ tiles 16x16 (128 bytes). Sprite colour 0 is transparent.
 
 $400 bytes: 32x30 tile numbers, then 64 attribute bytes. The two attribute
 bits of each 2x2 group are bits 8-9 of its four tile numbers. `assets/maps/`
-has the complete 10-bit numbers as text.
+has the complete 10-bit numbers as text. Maps, tile sets and sprite sets have
+labels too (`Map_`, `Tiles_`, `Sprites_`); a tile sheet that outgrows its banks
+moves to the empty ones at the end of the ROM.
 
 ## Screens
 
@@ -42,6 +44,10 @@ A record is x, y, width, height, then the characters in fixed-width lines.
 `MsgDirectory[msgGroup][msgSub][msgItem]` gives address, bank and font.
 Characters go through `FontMap` (white on black) or `FontMapAlt` (black on
 white) to a glyph tile. `~` is an opening quote; $80 is a blank.
+
+The records have names (`Txt_<group>_<msgSub>_<msgItem>`). The build writes their
+addresses to `build/data/assets.inc`. A text that outgrows its place moves to a
+free one and its label follows. The trail messages (`box`) must stay in one bank.
 
 Line breaks are baked into the records as padding, which matters for the GBA
 port: lines have to be joined and wrapped again.

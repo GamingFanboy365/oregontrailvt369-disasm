@@ -120,19 +120,19 @@ Scr_None4:
 ; -----------------------------------------------------------------------------
 ; TravelObjects
 TravelObjects:
-        lda     #$12
+        lda     #<Sprites_travel
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TravelObjects_list
+        lda     #<TravelObjectsList
         sta     ptr0
-        lda     #>TravelObjects_list
+        lda     #>TravelObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TravelObjects_list:
+TravelObjectsList:
         .byte   5
         object  SPR_WAGON, 0, 0, 130, 31
         object  OBJ_OFF, 0, 0, 98, 4
@@ -208,9 +208,9 @@ Ev_FreeFood:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_FreeFood_txt
+        lda     #<Bank39::TxtFreeFood
         sta     textPtr
-        lda     #>Bank39::Ev_FreeFood_txt
+        lda     #>Bank39::TxtFreeFood
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -248,7 +248,7 @@ Ev_Thunderstorm:
         bcs     @loop1
         ldx     evStorm
         lda     rng6
-        cmp     Ev_Thunderstorm_tbl,x
+        cmp     Chance68,x
         bcc     @skip1
         inc     evStorm
         jmp     @exit
@@ -256,7 +256,7 @@ Ev_Thunderstorm:
         lda     #$00
         sta     evStorm
         sta     travelSoundOn
-        lda     #$14
+        lda     #SND_THUNDER
         jsr     j_PlaySound
         jsr     ClearMsgBuf
         lda     dayOfYear
@@ -273,9 +273,9 @@ Ev_Thunderstorm:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_Thunderstorm_txt
+        lda     #<Bank39::TxtThunderstorm
         sta     textPtr
-        lda     #>Bank39::Ev_Thunderstorm_txt
+        lda     #>Bank39::TxtThunderstorm
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -302,8 +302,8 @@ Ev_Thunderstorm:
         jsr     j_UpdateSprites
         ldy     #$1E
         jsr     j_WaitFrames
-        lda     #$13
-        ora     #$20
+        lda     #SND_RAIN
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     WaitEnterOrSelect
         lda     #$FF
@@ -325,7 +325,7 @@ Ev_Blizzard:
 @skip2:
         ldx     evBlizzard
         lda     rng7
-        cmp     Ev_Thunderstorm_tbl,x
+        cmp     Chance68,x
         bcc     @skip3
         inc     evBlizzard
         jmp     @exit
@@ -360,9 +360,9 @@ Ev_Blizzard:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_Blizzard_txt
+        lda     #<Bank39::TxtBlizzard
         sta     textPtr
-        lda     #>Bank39::Ev_Blizzard_txt
+        lda     #>Bank39::TxtBlizzard
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -410,7 +410,7 @@ Ev_Fog:
         beq     @loop1
         ldx     evFog
         lda     rng8
-        cmp     Ev_Fog_tbl,x
+        cmp     Chance183,x
         bcc     @skip2
         inc     evFog
         jmp     @exit
@@ -432,10 +432,10 @@ Ev_Fog:
         lda     rng0
         cmp     #$81
         bcs     @skip3
-        lda     #$8C
+        lda     #<Bank39::TxtHeavyFog
         sta     textPtr
         sta     textPtr2
-        lda     #$8F
+        lda     #>Bank39::TxtHeavyFog
         bne     @skip4
 @skip3:
         lda     dayOfYear
@@ -447,9 +447,9 @@ Ev_Fog:
         sta     dayOfYearHi
         jsr     WrapYear
         jsr     EatFood
-        lda     #<Bank39::Ev_Fog_txt
+        lda     #<Bank39::TxtHeavyFogDay
         sta     textPtr
-        lda     #>Bank39::Ev_Fog_txt
+        lda     #>Bank39::TxtHeavyFogDay
 @skip4:
         sta     textPtrHi
         lda     #$82
@@ -480,7 +480,7 @@ Ev_HailStorm:
         bne     @exit
         ldx     evHail
         lda     rng9
-        cmp     Ev_Fog_tbl,x
+        cmp     Chance183,x
         bcc     @skip2
         inc     evHail
         jmp     @exit
@@ -499,9 +499,9 @@ Ev_HailStorm:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_HailStorm_txt
+        lda     #<Bank39::TxtHailStorm
         sta     textPtr
-        lda     #>Bank39::Ev_HailStorm_txt
+        lda     #>Bank39::TxtHailStorm
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -579,16 +579,16 @@ Ev_OxInjured:
         ldx     baseSpeed
         beq     @skip4
         dec     oxen
-        lda     #<Bank39::Ev_OxInjured_txt
+        lda     #<Bank39::TxtOxDied
         sta     textPtr
-        lda     #>Bank39::Ev_OxInjured_txt
+        lda     #>Bank39::TxtOxDied
         sta     textPtrHi
         lda     #$00
         beq     @skip5
 @skip4:
-        lda     #<Bank39::Ev_OxInjured_txt2
+        lda     #<Bank39::TxtOxInjured
         sta     textPtr
-        lda     #>Bank39::Ev_OxInjured_txt2
+        lda     #>Bank39::TxtOxInjured
         sta     textPtrHi
         lda     #$FF
 @skip5:
@@ -612,9 +612,9 @@ Ev_OxInjured:
         lda     oxen
         bne     @skip6
         jsr     WaitEnterTrail
-        lda     #<Bank39::Ev_OxInjured_txt3
+        lda     #<Bank39::TxtNoOxen
         sta     textPtr
-        lda     #>Bank39::Ev_OxInjured_txt3
+        lda     #>Bank39::TxtNoOxen
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox3
@@ -649,9 +649,11 @@ Ev_OxInjured:
 @exit:
         rts
 
-Ev_BrokenLimb_txt:
-        .byte   " has a broken leg. has a bro"
-        .byte   "ken arm."
+TxtBrokenLeg:
+        .byte   " has a broken leg."
+
+TxtBrokenArm:
+        .byte   " has a broken arm."
 
 ; Spaces that centre a name, by its length
 NameIndent:
@@ -731,14 +733,14 @@ Ev_BrokenLimb:
         lda     rng1
         cmp     #$81
         bcs     @skip4
-        lda     #$71
+        lda     #<TxtBrokenArm
         sta     ptr0
-        lda     #$A6
+        lda     #>TxtBrokenArm
         bne     @skip5
 @skip4:
-        lda     #<Ev_BrokenLimb_txt
+        lda     #<TxtBrokenLeg
         sta     ptr0
-        lda     #>Ev_BrokenLimb_txt
+        lda     #>TxtBrokenLeg
 @skip5:
         sta     ptr0Hi
         ldy     #$00
@@ -771,7 +773,7 @@ Ev_BrokenLimb:
 @exit:
         rts
 
-Ev_SnakeBite_txt:
+TxtSnakeBite:
         .byte   " has a snake bite."
 
 ; -----------------------------------------------------------------------------
@@ -839,9 +841,9 @@ Ev_SnakeBite:
         inx
         cpx     tmpA
         bcc     @loop2
-        lda     #<Ev_SnakeBite_txt
+        lda     #<TxtSnakeBite
         sta     ptr0
-        lda     #>Ev_SnakeBite_txt
+        lda     #>TxtSnakeBite
         sta     ptr0Hi
         ldy     #$00
 @loop3:
@@ -922,9 +924,9 @@ Ev_LoseTrail:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_LoseTrail_txt
+        lda     #<Bank39::TxtLostTrail
         sta     textPtr
-        lda     #>Bank39::Ev_LoseTrail_txt
+        lda     #>Bank39::TxtLostTrail
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -993,9 +995,9 @@ Ev_WrongTrail:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::Ev_WrongTrail_txt
+        lda     #<Bank39::TxtWrongTrail
         sta     textPtr
-        lda     #>Bank39::Ev_WrongTrail_txt
+        lda     #>Bank39::TxtWrongTrail
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -1061,9 +1063,9 @@ Ev_RoughTrail:
         bne     @join1
 @join1:
         sta     healthPoints
-        lda     #<Bank39::Ev_RoughTrail_txt
+        lda     #<Bank39::TxtRoughTrail
         sta     textPtr
-        lda     #>Bank39::Ev_RoughTrail_txt
+        lda     #>Bank39::TxtRoughTrail
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox1
@@ -1135,9 +1137,9 @@ Ev_Impassable:
         jsr     EatFood
         jsr     EatFood
         jsr     EatFood
-        lda     #<Bank39::Ev_Impassable_txt
+        lda     #<Bank39::TxtImpassable
         sta     textPtr
-        lda     #>Bank39::Ev_Impassable_txt
+        lda     #>Bank39::TxtImpassable
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox2
@@ -1204,9 +1206,9 @@ Ev_WildFruit:
         adc     #$00
         sta     foodHi
         jsr     ClampFood
-        lda     #<Bank39::Ev_WildFruit_txt
+        lda     #<Bank39::TxtWildFruit
         sta     textPtr
-        lda     #>Bank39::Ev_WildFruit_txt
+        lda     #>Bank39::TxtWildFruit
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox1
@@ -1243,26 +1245,26 @@ Ev_WildFruit:
 @exit:
         rts
 
-Ev_WagonFire_txt:
+TxtWagonFire:
         .byte   " A fire in the wagon        "
         .byte   " results in the loss of:    "
 
-FireClothing_txt:
+TxtFireClothing:
         .byte   " set(s) of Clothing   "
 
-FireWheels_txt:
+TxtFireWheels:
         .byte   " wagon wheel(s)       "
 
-FireAxles_txt:
+TxtFireAxles:
         .byte   " wagon Axle(s)        "
 
-FireTongues_txt:
+TxtFireTongues:
         .byte   " wagon Tongue(s)      "
 
 ColdDigits:
         .byte   "0123456789"
 
-FireClothing_tbl:
+FireLinePos:
         .byte   $3D, $59, $75, $91
 
 ; -----------------------------------------------------------------------------
@@ -1315,9 +1317,9 @@ Ev_WagonFire:
         ldx     #$02
         stx     obj0Anim
         jsr     j_UpdateSprites
-        lda     #<Ev_WagonFire_txt
+        lda     #<TxtWagonFire
         sta     ptr0
-        lda     #>Ev_WagonFire_txt
+        lda     #>TxtWagonFire
         sta     ptr0Hi
         lda     #$00
         sta     digitIdx
@@ -1421,7 +1423,7 @@ FireClothing:
         sta     num32_3
         jsr     BinToDigits
         ldx     digitIdx
-        lda     FireClothing_tbl,x
+        lda     FireLinePos,x
         tax
         dex
         ldy     digit1
@@ -1433,16 +1435,16 @@ FireClothing:
         bne     @skip5
 @skip4:
         ldx     digitIdx
-        lda     FireClothing_tbl,x
+        lda     FireLinePos,x
         tax
         ldy     eventCount
         lda     ColdDigits,y
 @skip5:
         sta     msgBuf,x
         inx
-        lda     #<FireClothing_txt
+        lda     #<TxtFireClothing
         sta     ptr0
-        lda     #>FireClothing_txt
+        lda     #>TxtFireClothing
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1483,15 +1485,15 @@ FireTongues:
         inx
         stx     eventCount
         ldx     digitIdx
-        lda     FireClothing_tbl,x
+        lda     FireLinePos,x
         tax
         ldy     eventCount
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<FireTongues_txt
+        lda     #<TxtFireTongues
         sta     ptr0
-        lda     #>FireTongues_txt
+        lda     #>TxtFireTongues
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1532,15 +1534,15 @@ FireAxles:
         inx
         stx     eventCount
         ldx     digitIdx
-        lda     FireClothing_tbl,x
+        lda     FireLinePos,x
         tax
         ldy     eventCount
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<FireAxles_txt
+        lda     #<TxtFireAxles
         sta     ptr0
-        lda     #>FireAxles_txt
+        lda     #>TxtFireAxles
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1581,15 +1583,15 @@ FireWheels:
         inx
         stx     eventCount
         ldx     digitIdx
-        lda     FireClothing_tbl,x
+        lda     FireLinePos,x
         tax
         ldy     eventCount
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<FireWheels_txt
+        lda     #<TxtFireWheels
         sta     ptr0
-        lda     #>FireWheels_txt
+        lda     #>TxtFireWheels
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1607,19 +1609,19 @@ FireWheels:
 @exit:
         rts
 
-Ev_MemberLost_txt:
+TxtGotLost:
         .byte   " got lost. "
 
-Ev_MemberLost_txt2:
+TxtLoseWord:
         .byte   $4C, $6F, $73, $65, $20
 
-Ev_MemberLost_tbl:
+TxtDaysWord:
         .byte   " days."
 
-Ev_MemberLost_tbl2:
+LostDays:
         .byte   $02, $03, $04, $05
 
-Ev_MemberLost_tbl3:
+LostDaysDigit:
         .byte   $32, $33, $34, $35
 
 NameIndent2:
@@ -1688,9 +1690,9 @@ Ev_MemberLost:
         inx
         cpx     tmpA
         bcc     @loop2
-        lda     #<Ev_MemberLost_txt
+        lda     #<TxtGotLost
         sta     ptr0
-        lda     #>Ev_MemberLost_txt
+        lda     #>TxtGotLost
         sta     ptr0Hi
         ldy     #$00
 @loop3:
@@ -1700,9 +1702,9 @@ Ev_MemberLost:
         iny
         cpy     #$0B
         bcc     @loop3
-        lda     #<Ev_MemberLost_txt2
+        lda     #<TxtLoseWord
         sta     ptr0
-        lda     #>Ev_MemberLost_txt2
+        lda     #>TxtLoseWord
         sta     ptr0Hi
         ldy     #$00
         lda     #$1C
@@ -1719,7 +1721,7 @@ Ev_MemberLost:
         lda     rng0
         and     #$03
         tay
-        lda     Ev_MemberLost_tbl2,y
+        lda     LostDays,y
         sta     loopDays
         clc
         adc     dayOfYear
@@ -1736,7 +1738,7 @@ Ev_MemberLost:
         tay
         pla
         tax
-        lda     Ev_MemberLost_tbl3,y
+        lda     LostDaysDigit,y
         sta     msgBuf,x
         inx
         txa
@@ -1747,9 +1749,9 @@ Ev_MemberLost:
         bne     @loop5
         pla
         tax
-        lda     #<Ev_MemberLost_tbl
+        lda     #<TxtDaysWord
         sta     ptr0
-        lda     #>Ev_MemberLost_tbl
+        lda     #>TxtDaysWord
         sta     ptr0Hi
         ldy     #$00
 @loop6:
@@ -1781,10 +1783,10 @@ Ev_MemberLost:
 @exit:
         rts
 
-Ev_OxStrayed_txt:
+TxtOxWandered:
         .byte   "     An ox wandered off.    "
 
-Ev_OxStrayed_txt2:
+TxtOxLose:
         .byte   "        Lose "
 
 ; -----------------------------------------------------------------------------
@@ -1822,9 +1824,9 @@ Ev_OxStrayed:
         jsr     j_WaitFrame
         lda     #SND_STOP
         jsr     j_PlaySound
-        lda     #<Ev_OxStrayed_txt
+        lda     #<TxtOxWandered
         sta     ptr0
-        lda     #>Ev_OxStrayed_txt
+        lda     #>TxtOxWandered
         sta     ptr0Hi
         ldx     #$00
         ldy     #$00
@@ -1835,9 +1837,9 @@ Ev_OxStrayed:
         iny
         cpy     #$1C
         bcc     @loop2
-        lda     #<Ev_OxStrayed_txt2
+        lda     #<TxtOxLose
         sta     ptr0
-        lda     #>Ev_OxStrayed_txt2
+        lda     #>TxtOxLose
         sta     ptr0Hi
         ldx     #$1C
         ldy     #$00
@@ -1851,7 +1853,7 @@ Ev_OxStrayed:
         lda     rng1
         and     #$03
         tay
-        lda     Ev_MemberLost_tbl2,y
+        lda     LostDays,y
         sta     loopDays
         clc
         adc     dayOfYear
@@ -1868,7 +1870,7 @@ Ev_OxStrayed:
         tay
         pla
         tax
-        lda     Ev_MemberLost_tbl3,y
+        lda     LostDaysDigit,y
         sta     msgBuf,x
         inx
         txa
@@ -1879,9 +1881,9 @@ Ev_OxStrayed:
         bne     @loop4
         pla
         tax
-        lda     #<Ev_MemberLost_tbl
+        lda     #<TxtDaysWord
         sta     ptr0
-        lda     #>Ev_MemberLost_tbl
+        lda     #>TxtDaysWord
         sta     ptr0Hi
         ldy     #$00
 @loop5:
@@ -2048,26 +2050,26 @@ Ev_FindWagon:
 @exit:
         rts
 
-Ev_Thief_txt:
+TxtThief:
         .byte   "A thief comes during the    "
         .byte   "night and steals "
 
-ThiefTakesClothing_txt:
+TxtThiefSets:
         .byte   " set(s)   "
 
-ThiefTakesClothing_txt2:
+TxtThiefSets2:
         .byte   " set(s)  "
 
-ThiefTakesClothing_txt3:
+TxtThiefClothing:
         .byte   "of clothing."
 
-ThiefTakesFood_txt:
+TxtThiefPounds:
         .byte   " pound(s) "
 
-ThiefTakesFood_txt2:
+TxtThiefPounds2:
         .byte   " pound(s)"
 
-ThiefTakesFood_txt3:
+TxtThiefFood:
         .byte   "of food."
 
 ; -----------------------------------------------------------------------------
@@ -2114,9 +2116,9 @@ Ev_Thief:
         jsr     j_WaitFrame
         lda     #SND_STOP
         jsr     j_PlaySound
-        lda     #<Ev_Thief_txt
+        lda     #<TxtThief
         sta     ptr0
-        lda     #>Ev_Thief_txt
+        lda     #>TxtThief
         sta     ptr0Hi
         ldx     #$00
         ldy     #$00
@@ -2223,9 +2225,9 @@ ThiefTakesFood:
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<ThiefTakesFood_txt2
+        lda     #<TxtThiefPounds2
         sta     ptr0
-        lda     #>ThiefTakesFood_txt2
+        lda     #>TxtThiefPounds2
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -2242,9 +2244,9 @@ ThiefTakesFood:
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<ThiefTakesFood_txt
+        lda     #<TxtThiefPounds
         sta     ptr0
-        lda     #>ThiefTakesFood_txt
+        lda     #>TxtThiefPounds
         sta     ptr0Hi
         ldy     #$00
 @loop2:
@@ -2255,9 +2257,9 @@ ThiefTakesFood:
         cpy     #$0A
         bcc     @loop2
 @skip6:
-        lda     #<ThiefTakesFood_txt3
+        lda     #<TxtThiefFood
         sta     ptr0
-        lda     #>ThiefTakesFood_txt3
+        lda     #>TxtThiefFood
         sta     ptr0Hi
         ldx     #$38
         ldy     #$00
@@ -2315,9 +2317,9 @@ ThiefTakesClothing:
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<ThiefTakesClothing_txt2
+        lda     #<TxtThiefSets2
         sta     ptr0
-        lda     #>ThiefTakesClothing_txt2
+        lda     #>TxtThiefSets2
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -2334,9 +2336,9 @@ ThiefTakesClothing:
         lda     ColdDigits,y
         sta     msgBuf,x
         inx
-        lda     #<ThiefTakesClothing_txt
+        lda     #<TxtThiefSets
         sta     ptr0
-        lda     #>ThiefTakesClothing_txt
+        lda     #>TxtThiefSets
         sta     ptr0Hi
         ldy     #$00
 @loop2:
@@ -2347,9 +2349,9 @@ ThiefTakesClothing:
         cpy     #$0A
         bcc     @loop2
 @skip4:
-        lda     #<ThiefTakesClothing_txt3
+        lda     #<TxtThiefClothing
         sta     ptr0
-        lda     #>ThiefTakesClothing_txt3
+        lda     #>TxtThiefClothing
         sta     ptr0Hi
         ldx     #$38
         ldy     #$00
@@ -2375,7 +2377,7 @@ Ev_LittleWater:
 @skip1:
         ldx     evLittleWater
         lda     rng23
-        cmp     Ev_Thunderstorm_tbl,x
+        cmp     Chance68,x
         bcc     @skip2
         inc     evLittleWater
         jmp     @exit
@@ -2409,9 +2411,9 @@ Ev_LittleWater:
         bne     @join1
 @join1:
         sta     healthPoints
-        lda     #<Bank39::Ev_LittleWater_txt
+        lda     #<Bank39::TxtBadWater
         sta     textPtr
-        lda     #>Bank39::Ev_LittleWater_txt
+        lda     #>Bank39::TxtBadWater
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox1
@@ -2443,7 +2445,7 @@ Ev_BadWater:
 @skip1:
         ldx     evBadWater
         lda     rng24
-        cmp     Ev_BadWater_tbl,x
+        cmp     Chance18,x
         bcc     @skip2
         inc     evBadWater
         jmp     @exit
@@ -2477,9 +2479,9 @@ Ev_BadWater:
         bne     @join1
 @join1:
         sta     healthPoints
-        lda     #<Bank39::Ev_BadWater_txt
+        lda     #<Bank39::TxtLittleWater
         sta     textPtr
-        lda     #>Bank39::Ev_BadWater_txt
+        lda     #>Bank39::TxtLittleWater
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox1
@@ -2511,7 +2513,7 @@ Ev_LittleGrass:
 @skip1:
         ldx     evLittleGrass
         lda     rng25
-        cmp     Ev_BadWater_tbl,x
+        cmp     Chance18,x
         bcc     @skip2
         inc     evLittleGrass
         jmp     @exit
@@ -2535,9 +2537,9 @@ Ev_LittleGrass:
         jsr     j_WaitFrame
         lda     #SND_STOP
         jsr     j_PlaySound
-        lda     #<Bank39::Ev_LittleGrass_txt
+        lda     #<Bank39::TxtLittleGrass
         sta     textPtr
-        lda     #>Bank39::Ev_LittleGrass_txt
+        lda     #>Bank39::TxtLittleGrass
         sta     textPtrHi
         jsr     DrawGroundTop
         jsr     DrawBox1
@@ -2560,18 +2562,18 @@ Ev_LittleGrass:
 @exit:
         rts
 
-; By part: the question / repaired / replaced / no spare
+; By part: wheel, axle, tongue
 BrokenPartTexts:
         .word   Bank39::TxtAskWheel, Bank39::TxtAskAxle, Bank39::TxtAskTongue
 
-TryRepair_tbl:
-        .byte   $B4, $93, $EC, $93, $24, $94
+RepairedTexts:
+        .word   Bank39::TxtRepairedWheel, Bank39::TxtRepairedAxle, Bank39::TxtRepairedTongue
 
-ReplacePart_tbl:
-        .byte   $5C, $94, $CC, $94, $3C, $95
+NotRepairedTexts:
+        .word   Bank39::TxtNotRepairedWheel, Bank39::TxtNotRepairedAxle, Bank39::TxtNotRepairedTongue
 
-UseSparePart_tbl:
-        .byte   $00, $96, $54, $96, $A8, $96
+NoSpareTexts:
+        .word   Bank39::TxtNoSpareWheel, Bank39::TxtNoSpareAxle, Bank39::TxtNoSpareTongue
 
 ; -----------------------------------------------------------------------------
 ; Ev_BrokenPart - Broken wheel, axle or tongue: repair it?
@@ -2608,7 +2610,7 @@ Ev_BrokenPart:
         lda     #$05
         sta     obj2Sprite
         jsr     j_UpdateSprites
-        lda     #$0F
+        lda     #SND_BREAK
         jsr     j_PlaySound
         jsr     DrawGroundTop
         jsr     DrawGroundBottom
@@ -2737,7 +2739,7 @@ RepairInput:
 @exit:
         rts
 
-TryRepair_tbl2:
+RepairChance:
         .byte   $19, $CC, $80
 
 ; -----------------------------------------------------------------------------
@@ -2751,15 +2753,15 @@ TryRepair:
         sta     bank8000
         ldx     occupation
         lda     rng2
-        cmp     TryRepair_tbl2,x
+        cmp     RepairChance,x
         bcs     @skip1
         lda     eventItem
         asl     a
         tax
-        lda     TryRepair_tbl,x
+        lda     RepairedTexts,x
         sta     ptr0
         inx
-        lda     TryRepair_tbl,x
+        lda     RepairedTexts,x
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2808,10 +2810,10 @@ ReplacePart:
         lda     eventItem
         asl     a
         tax
-        lda     ReplacePart_tbl,x
+        lda     NotRepairedTexts,x
         sta     ptr0
         inx
-        lda     ReplacePart_tbl,x
+        lda     NotRepairedTexts,x
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2863,10 +2865,10 @@ UseSparePart:
         lda     eventItem
         asl     a
         tax
-        lda     UseSparePart_tbl,x
+        lda     NoSpareTexts,x
         sta     ptr0
         inx
-        lda     UseSparePart_tbl,x
+        lda     NoSpareTexts,x
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2954,7 +2956,7 @@ LeaveLandmark:
         sta     mapPtrHi
         lda     #$1C
         sta     blkW
-        lda     #$2E
+        lda     #^Txt_PassGrave
         sta     VT_PRG8000
         sta     bank8000
         jsr     DrawTextBox
@@ -3079,7 +3081,7 @@ ArriveLandmark:
         sta     blkW
         lda     #$03
         sta     blkH
-        lda     #$2E
+        lda     #^Txt_PassGrave
         sta     VT_PRG8000
         sta     bank8000
         jsr     DrawTextBox
@@ -3111,7 +3113,7 @@ ArriveLandmark:
 @exit:
         rts
 
-PlaceYesNo_tbl:
+YesNoPos:
         .byte   $D8, $73, $D8, $6F, $D8, $73, $D8, $6F, $70, $73, $70, $6F, $70, $73, $70, $6F
         .byte   $98, $73, $98, $6F, $98, $73, $98, $6F, $70, $73, $70, $6F, $98, $73, $98, $6F
         .byte   $70, $73, $70, $6F, $70, $73, $70, $6F, $70, $73, $70, $6F, $70, $73, $70, $6F
@@ -3125,13 +3127,13 @@ PlaceYesNo:
         asl     a
         asl     a
         tax
-        lda     PlaceYesNo_tbl,x
+        lda     YesNoPos,x
         sta     obj2X
-        lda     PlaceYesNo_tbl+1,x
+        lda     YesNoPos+1,x
         sta     obj2Y
-        lda     PlaceYesNo_tbl+2,x
+        lda     YesNoPos+2,x
         sta     obj3X
-        lda     PlaceYesNo_tbl+3,x
+        lda     YesNoPos+3,x
         sta     obj3Y
         rts
 
@@ -3229,9 +3231,9 @@ GraveNotice:
         jsr     DrawGroundTop
         jsr     DrawGroundBottom
         jsr     DrawBox3
-        lda     #<$91FC
+        lda     #<.loword(Txt_PassGrave)
         sta     textPtr
-        lda     #>$91FC
+        lda     #>.loword(Txt_PassGrave)
         sta     textPtrHi
         lda     #$82
         sta     mapPtr
@@ -3241,7 +3243,7 @@ GraveNotice:
         sta     blkW
         lda     #$03
         sta     blkH
-        lda     #$2E
+        lda     #^Txt_PassGrave
         sta     VT_PRG8000
         sta     bank8000
         jsr     DrawTextBox
@@ -3466,12 +3468,12 @@ WeatherSound:
         bcc     @exit
         cpx     #$08
         bcc     @skip1
-        lda     #$15
+        lda     #SND_SNOW
         bne     @skip2
 @skip1:
-        lda     #$13
+        lda     #SND_RAIN
 @skip2:
-        ora     #$20
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @exit:
         rts
@@ -3555,21 +3557,21 @@ TravelLoopSound:
         bcc     @skip2
         cpx     #$08
         bcc     @skip1
-        cmp     #$15
+        cmp     #SND_SNOW
         beq     @exit
-        lda     #$15
+        lda     #SND_SNOW
         bne     @join1
 @skip1:
-        cmp     #$13
+        cmp     #SND_RAIN
         beq     @exit
-        lda     #$13
+        lda     #SND_RAIN
         bne     @join1
 @skip2:
-        cmp     #$0D
+        cmp     #SND_WAGON
         beq     @exit
-        lda     #$0D
+        lda     #SND_WAGON
 @join1:
-        ora     #$20
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @exit:
         rts

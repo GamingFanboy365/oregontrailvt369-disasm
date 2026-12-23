@@ -177,7 +177,7 @@ NoBulletsBox:
         .byte   $A2, $0E, $13, $0F, $0C, $33, $2F, $13, $01, $3B, $27, $33, $01, $1A, $0C, $36, $13, $01, $26, $27, $01, $0E, $33, $22, $22, $13, $32, $2F, $44, $A5
         .byte   $AA, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AB, $AC
 
-LoadOfferNoGoods_txt:
+TxtOfferNoGoods:
         .byte   "                            "
         .byte   "                            "
         .byte   "         You meet another em"
@@ -187,7 +187,7 @@ LoadOfferNoGoods_txt:
         .byte   "                           P"
         .byte   "ress Enter to continue      "
 
-LoadOfferText_txt:
+TxtOffer:
         .byte   " You meet another emigrant w"
         .byte   "ho   wants                  "
         .byte   "         He will trade you  "
@@ -197,58 +197,60 @@ LoadOfferText_txt:
         .byte   " willing to              tra"
         .byte   "de?<Y/N>                    "
 
-Ev_FreeFood_txt:
+TxtFreeFood:
         .byte   "  Indians help find food.   "
 
-Ev_Thunderstorm_txt:
+TxtThunderstorm:
         .byte   "    Severe thunderstorm.    "
         .byte   "         Lose 1 day.        "
 
-Ev_Blizzard_txt:
+TxtBlizzard:
         .byte   "       Severe blizzard.     "
         .byte   "         Lose 5 days.       "
 
-LoseThreeDays_txt:
+TxtSnowBound:
         .byte   "  Snow bound. Lose 3 days.  "
+
+TxtHeavyFog:
         .byte   "          Heavy fog.        "
 
-Ev_Fog_txt:
+TxtHeavyFogDay:
         .byte   "  Heavy fog. Lose 1 day.    "
 
-Ev_HailStorm_txt:
+TxtHailStorm:
         .byte   "          Hail storm.       "
 
-Ev_OxInjured_txt:
+TxtOxDied:
         .byte   " One of the oxen has died.  "
 
-Ev_OxInjured_txt2:
+TxtOxInjured:
         .byte   "       An ox is injured.    "
 
-Ev_LoseTrail_txt:
+TxtLostTrail:
         .byte   "   You've lost the trail.   "
         .byte   "         Lose 1 day.        "
 
-Ev_WrongTrail_txt:
+TxtWrongTrail:
         .byte   " You took the wrong trail.  "
         .byte   "         Lose 3 days.       "
 
-Ev_RoughTrail_txt:
+TxtRoughTrail:
         .byte   "        Rough trail.        "
 
-Ev_Impassable_txt:
+TxtImpassable:
         .byte   " The trail is impassable.   "
         .byte   "         Lose 3 days.       "
 
-Ev_WildFruit_txt:
+TxtWildFruit:
         .byte   " You found some wild fruit. "
 
-Ev_LittleWater_txt:
+TxtBadWater:
         .byte   "         Bad water.         "
 
-Ev_BadWater_txt:
+TxtLittleWater:
         .byte   "    Very Little Water.      "
 
-Ev_LittleGrass_txt:
+TxtLittleGrass:
         .byte   "     Inadequate grass.      "
 
 FindTxt1:
@@ -321,46 +323,46 @@ TxtNotRepairedTongue:
         .byte   " must replace it with a     "
         .byte   " spare part.                "
 
-Ev_OxInjured_txt3:
+TxtNoOxen:
         .byte   " You are unable to continue "
         .byte   " your journey.You have no   "
         .byte   " oxen to pull your wagon.   "
 
-TxtReplacedWheel:
+TxtNoSpareWheel:
         .byte   " Since you don't have a     "
         .byte   " spare wheel,you must       "
         .byte   " trade for one.             "
 
-TxtReplacedAxle:
+TxtNoSpareAxle:
         .byte   " Since you don't have a     "
         .byte   " spare axle,you must        "
         .byte   " trade for one.             "
 
-TxtReplacedTongue:
+TxtNoSpareTongue:
         .byte   " Since you don't have a     "
         .byte   " spare tongue,you must      "
         .byte   " trade for one.             "
 
-FordMuddy_txt:
+TxtStuckInMud:
         .byte   " Stuck in mud, lose 1 day.  "
 
-FordSafe_txt:
+TxtFordSafe:
         .byte   "You had no problem crossing."
 
-FordRough_txt:
+TxtFordRough:
         .byte   "       Rough crossing,      "
         .byte   " but you did not overturn.  "
 
-CaulkTooShallow_txt:
+TxtTooShallow:
         .byte   " It is too shallow to float "
         .byte   " across the weather.        "
         .byte   "         Wait 1 day.        "
 
-CaulkSafe_txt:
+TxtCaulkSafe:
         .byte   "You had no trouble floating "
         .byte   "the wagon across.           "
 
-FerrySafe_txt:
+TxtFerrySafe:
         .byte   "  The ferry got your party  "
         .byte   "  and wagon safely across.  "
         .byte   "  Congratulations!You have  "
@@ -413,145 +415,145 @@ WantTxt13:
 WantTxt14:
         .byte   "120 pounds of food.       "
 
-TradeTxt_9A1D:
+TxtGiveOxen1_0:
         .byte   "1 set of clothing.        "
 
-TradeTxt_9A37:
+TxtGiveOxen1_1:
         .byte   "20 pounds of food.        "
 
-TradeTxt_9A51:
+TxtGiveOxen1_2:
         .byte   "24 pounds of food.        "
 
-TradeTxt_9A6B:
+TxtGiveOxen1_3:
         .byte   "28 pounds of food.        "
 
-TradeTxt_9A85:
+TxtGiveOxen1_4:
         .byte   "32 pounds of food.        "
 
-TradeTxt_9A9F:
+TxtGiveOxen1_5:
         .byte   "36 pounds of food.        "
 
-TradeTxt_9AB9:
+TxtGiveOxen1_6:
         .byte   "40 pounds of food.        "
 
-TradeTxt_9AD3:
+TxtGiveOxen1_7:
         .byte   "10 bullets.               "
 
-TradeTxt_9AED:
+TxtGiveOxen1_8:
         .byte   "12 bullets.               "
 
-TradeTxt_9B07:
+TxtGiveOxen1_9:
         .byte   "14 bullets.               "
 
-TradeTxt_9B21:
+TxtGiveOxen1_10:
         .byte   "16 bullets.               "
 
-TradeTxt_9B3B:
+TxtGiveOxen1_11:
         .byte   "18 bullets.               "
 
-TradeTxt_9B55:
+TxtGiveOxen1_12:
         .byte   "20 bullets.               "
 
-TradeTxt_9B6F:
+TxtGiveOxen1_13:
         .byte   "1 wagon wheel.            "
 
-TradeTxt_9B89:
+TxtGiveOxen1_14:
         .byte   "1 wagon axle.             "
 
-TradeTxt_9BA3:
+TxtGiveOxen1_15:
         .byte   "1 wagon tongue.           "
 
-TradeTxt_9BBD:
+TxtGiveOxen2_0:
         .byte   "1 set of clothing.        "
 
-TradeTxt_9BD7:
+TxtGiveOxen2_1:
         .byte   "40 pounds of food.        "
 
-TradeTxt_9BF1:
+TxtGiveOxen2_2:
         .byte   "48 pounds of food.        "
 
-TradeTxt_9C0B:
+TxtGiveOxen2_3:
         .byte   "56 pounds of food.        "
 
-TradeTxt_9C25:
+TxtGiveOxen2_4:
         .byte   "64 pounds of food.        "
 
-TradeTxt_9C3F:
+TxtGiveOxen2_5:
         .byte   "72 pounds of food.        "
 
-TradeTxt_9C59:
+TxtGiveOxen2_6:
         .byte   "80 pounds of food.        "
 
-TradeTxt_9C73:
+TxtGiveOxen2_7:
         .byte   "20 bullets.               "
 
-TradeTxt_9C8D:
+TxtGiveOxen2_8:
         .byte   "24 bullets.               "
 
-TradeTxt_9CA7:
+TxtGiveOxen2_9:
         .byte   "28 bullets.               "
 
-TradeTxt_9CC1:
+TxtGiveOxen2_10:
         .byte   "32 bullets.               "
 
-TradeTxt_9CDB:
+TxtGiveOxen2_11:
         .byte   "36 bullets.               "
 
-TradeTxt_9CF5:
+TxtGiveOxen2_12:
         .byte   "40 bullets.               "
 
-TradeTxt_9D0F:
+TxtGiveOxen2_13:
         .byte   "1 wagon wheel.            "
 
-TradeTxt_9D29:
+TxtGiveOxen2_14:
         .byte   "1 wagon axle.             "
 
-TradeTxt_9D43:
+TxtGiveOxen2_15:
         .byte   "1 wagon tongue.           "
 
-TradeTxt_9D5D:
+TxtGiveClothing1_0:
         .byte   "20 pounds of food.        "
 
-TradeTxt_9D77:
+TxtGiveClothing1_1:
         .byte   "24 pounds of food.        "
 
-TradeTxt_9D91:
+TxtGiveClothing1_2:
         .byte   "28 pounds of food.        "
 
-TradeTxt_9DAB:
+TxtGiveClothing1_3:
         .byte   "32 pounds of food.        "
 
-TradeTxt_9DC5:
+TxtGiveClothing1_4:
         .byte   "36 pounds of food.        "
 
-TradeTxt_9DDF:
+TxtGiveClothing1_5:
         .byte   "40 pounds of food.        "
 
-TradeTxt_9DF9:
+TxtGiveClothing1_6:
         .byte   "10 bullets.               "
 
-TradeTxt_9E13:
+TxtGiveClothing1_7:
         .byte   "12 bullets.               "
 
-TradeTxt_9E2D:
+TxtGiveClothing1_8:
         .byte   "14 bullets.               "
 
-TradeTxt_9E47:
+TxtGiveClothing1_9:
         .byte   "16 bullets.               "
 
-TradeTxt_9E61:
+TxtGiveClothing1_10:
         .byte   "18 bullets.               "
 
-TradeTxt_9E7B:
+TxtGiveClothing1_11:
         .byte   "20 bullets.               "
 
-TradeTxt_9E95:
+TxtGiveClothing1_12:
         .byte   "1 wagon wheel.            "
 
-TradeTxt_9EAF:
+TxtGiveClothing1_13:
         .byte   "1 wagon axle.             "
 
-TradeTxt_9EC9:
+TxtGiveClothing1_14:
         .byte   "1 wagon tongue.           "
         .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
         .byte   $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF

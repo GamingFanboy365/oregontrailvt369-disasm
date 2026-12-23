@@ -107,19 +107,19 @@ Scr_Trade:
 ; -----------------------------------------------------------------------------
 ; TradeObjects
 TradeObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TradeObjects_list
+        lda     #<TradeObjectsList
         sta     ptr0
-        lda     #>TradeObjects_list
+        lda     #>TradeObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TradeObjects_list:
+TradeObjectsList:
         .byte   2
         object  OBJ_OFF, 0, 0, 100, 227
         object  OBJ_OFF, 0, 0, 100, 225
@@ -383,1112 +383,1112 @@ WantTable:
 
 ; What is offered in return, one table per entry of WantTable.
 GiveTables:
-        .word   Give_00_list
-        .word   Give_01_list
-        .word   Give_02_list
-        .word   Give_03_list
-        .word   Give_04_list
-        .word   Give_05_list
-        .word   Give_06_list
-        .word   Give_07_list
-        .word   Give_08_list
-        .word   Give_09_list
-        .word   Give_10_list
-        .word   Give_11_list
-        .word   Give_12_list
-        .word   Give_13_list
-        .word   Give_14_list
+        .word   GiveForOxen1
+        .word   GiveForOxen2
+        .word   GiveForClothing1
+        .word   GiveForClothing2
+        .word   GiveForBullets40
+        .word   GiveForBullets60
+        .word   GiveForWheels1
+        .word   GiveForWheels2
+        .word   GiveForAxles1
+        .word   GiveForAxles2
+        .word   GiveForTongues1
+        .word   GiveForTongues2
+        .word   GiveForFood40
+        .word   GiveForFood80
+        .word   GiveForFood120
 
-Give_00_list:
-        trade   1, 1, Bank39::TradeTxt_9A1D
-        trade   6, 20, Bank39::TradeTxt_9A37
-        trade   6, 24, Bank39::TradeTxt_9A51
-        trade   6, 28, Bank39::TradeTxt_9A6B
-        trade   6, 32, Bank39::TradeTxt_9A85
-        trade   6, 36, Bank39::TradeTxt_9A9F
-        trade   6, 40, Bank39::TradeTxt_9AB9
-        trade   2, 10, Bank39::TradeTxt_9AD3
-        trade   2, 12, Bank39::TradeTxt_9AED
-        trade   2, 14, Bank39::TradeTxt_9B07
-        trade   2, 16, Bank39::TradeTxt_9B21
-        trade   2, 18, Bank39::TradeTxt_9B3B
-        trade   2, 20, Bank39::TradeTxt_9B55
-        trade   3, 1, Bank39::TradeTxt_9B6F
-        trade   4, 1, Bank39::TradeTxt_9B89
-        trade   5, 1, Bank39::TradeTxt_9BA3
+GiveForOxen1:
+        trade   1, 1, Bank39::TxtGiveOxen1_0
+        trade   6, 20, Bank39::TxtGiveOxen1_1
+        trade   6, 24, Bank39::TxtGiveOxen1_2
+        trade   6, 28, Bank39::TxtGiveOxen1_3
+        trade   6, 32, Bank39::TxtGiveOxen1_4
+        trade   6, 36, Bank39::TxtGiveOxen1_5
+        trade   6, 40, Bank39::TxtGiveOxen1_6
+        trade   2, 10, Bank39::TxtGiveOxen1_7
+        trade   2, 12, Bank39::TxtGiveOxen1_8
+        trade   2, 14, Bank39::TxtGiveOxen1_9
+        trade   2, 16, Bank39::TxtGiveOxen1_10
+        trade   2, 18, Bank39::TxtGiveOxen1_11
+        trade   2, 20, Bank39::TxtGiveOxen1_12
+        trade   3, 1, Bank39::TxtGiveOxen1_13
+        trade   4, 1, Bank39::TxtGiveOxen1_14
+        trade   5, 1, Bank39::TxtGiveOxen1_15
 
-Give_01_list:
-        trade   1, 1, Bank39::TradeTxt_9BBD
-        trade   6, 40, Bank39::TradeTxt_9BD7
-        trade   6, 48, Bank39::TradeTxt_9BF1
-        trade   6, 56, Bank39::TradeTxt_9C0B
-        trade   6, 64, Bank39::TradeTxt_9C25
-        trade   6, 72, Bank39::TradeTxt_9C3F
-        trade   6, 80, Bank39::TradeTxt_9C59
-        trade   2, 20, Bank39::TradeTxt_9C73
-        trade   2, 24, Bank39::TradeTxt_9C8D
-        trade   2, 28, Bank39::TradeTxt_9CA7
-        trade   2, 32, Bank39::TradeTxt_9CC1
-        trade   2, 36, Bank39::TradeTxt_9CDB
-        trade   2, 40, Bank39::TradeTxt_9CF5
-        trade   3, 1, Bank39::TradeTxt_9D0F
-        trade   4, 1, Bank39::TradeTxt_9D29
-        trade   5, 1, Bank39::TradeTxt_9D43
+GiveForOxen2:
+        trade   1, 1, Bank39::TxtGiveOxen2_0
+        trade   6, 40, Bank39::TxtGiveOxen2_1
+        trade   6, 48, Bank39::TxtGiveOxen2_2
+        trade   6, 56, Bank39::TxtGiveOxen2_3
+        trade   6, 64, Bank39::TxtGiveOxen2_4
+        trade   6, 72, Bank39::TxtGiveOxen2_5
+        trade   6, 80, Bank39::TxtGiveOxen2_6
+        trade   2, 20, Bank39::TxtGiveOxen2_7
+        trade   2, 24, Bank39::TxtGiveOxen2_8
+        trade   2, 28, Bank39::TxtGiveOxen2_9
+        trade   2, 32, Bank39::TxtGiveOxen2_10
+        trade   2, 36, Bank39::TxtGiveOxen2_11
+        trade   2, 40, Bank39::TxtGiveOxen2_12
+        trade   3, 1, Bank39::TxtGiveOxen2_13
+        trade   4, 1, Bank39::TxtGiveOxen2_14
+        trade   5, 1, Bank39::TxtGiveOxen2_15
 
-Give_02_list:
-        trade   6, 20, Bank39::TradeTxt_9D5D
-        trade   6, 24, Bank39::TradeTxt_9D77
-        trade   6, 28, Bank39::TradeTxt_9D91
-        trade   6, 32, Bank39::TradeTxt_9DAB
-        trade   6, 36, Bank39::TradeTxt_9DC5
-        trade   6, 40, Bank39::TradeTxt_9DDF
-        trade   2, 10, Bank39::TradeTxt_9DF9
-        trade   2, 12, Bank39::TradeTxt_9E13
-        trade   2, 14, Bank39::TradeTxt_9E2D
-        trade   2, 16, Bank39::TradeTxt_9E47
-        trade   2, 18, Bank39::TradeTxt_9E61
-        trade   2, 20, Bank39::TradeTxt_9E7B
-        trade   3, 1, Bank39::TradeTxt_9E95
-        trade   4, 1, Bank39::TradeTxt_9EAF
-        trade   5, 1, Bank39::TradeTxt_9EC9
+GiveForClothing1:
+        trade   6, 20, Bank39::TxtGiveClothing1_0
+        trade   6, 24, Bank39::TxtGiveClothing1_1
+        trade   6, 28, Bank39::TxtGiveClothing1_2
+        trade   6, 32, Bank39::TxtGiveClothing1_3
+        trade   6, 36, Bank39::TxtGiveClothing1_4
+        trade   6, 40, Bank39::TxtGiveClothing1_5
+        trade   2, 10, Bank39::TxtGiveClothing1_6
+        trade   2, 12, Bank39::TxtGiveClothing1_7
+        trade   2, 14, Bank39::TxtGiveClothing1_8
+        trade   2, 16, Bank39::TxtGiveClothing1_9
+        trade   2, 18, Bank39::TxtGiveClothing1_10
+        trade   2, 20, Bank39::TxtGiveClothing1_11
+        trade   3, 1, Bank39::TxtGiveClothing1_12
+        trade   4, 1, Bank39::TxtGiveClothing1_13
+        trade   5, 1, Bank39::TxtGiveClothing1_14
 
-Give_03_list:
-        trade   0, 1, TradeTxt_A7A9
-        trade   6, 40, TradeTxt_A7C3
-        trade   6, 48, TradeTxt_A7DD
-        trade   6, 56, TradeTxt_A7F7
-        trade   6, 64, TradeTxt_A811
-        trade   6, 72, TradeTxt_A82B
-        trade   6, 80, TradeTxt_A845
-        trade   2, 20, TradeTxt_A85F
-        trade   2, 24, TradeTxt_A879
-        trade   2, 28, TradeTxt_A893
-        trade   2, 32, TradeTxt_A8AD
-        trade   2, 36, TradeTxt_A8C7
-        trade   2, 40, TradeTxt_A8E1
-        trade   3, 1, TradeTxt_A8FB
-        trade   4, 1, TradeTxt_A915
-        trade   5, 1, TradeTxt_A92F
+GiveForClothing2:
+        trade   0, 1, TxtGiveClothing2_0
+        trade   6, 40, TxtGiveClothing2_1
+        trade   6, 48, TxtGiveClothing2_2
+        trade   6, 56, TxtGiveClothing2_3
+        trade   6, 64, TxtGiveClothing2_4
+        trade   6, 72, TxtGiveClothing2_5
+        trade   6, 80, TxtGiveClothing2_6
+        trade   2, 20, TxtGiveClothing2_7
+        trade   2, 24, TxtGiveClothing2_8
+        trade   2, 28, TxtGiveClothing2_9
+        trade   2, 32, TxtGiveClothing2_10
+        trade   2, 36, TxtGiveClothing2_11
+        trade   2, 40, TxtGiveClothing2_12
+        trade   3, 1, TxtGiveClothing2_13
+        trade   4, 1, TxtGiveClothing2_14
+        trade   5, 1, TxtGiveClothing2_15
 
-Give_04_list:
-        trade   6, 20, TradeTxt_A949
+GiveForBullets40:
+        trade   6, 20, TxtGiveBullets40_0
 
-Give_05_list:
-        trade   6, 20, TradeTxt_A963
-        trade   6, 24, TradeTxt_A97D
-        trade   6, 28, TradeTxt_A997
+GiveForBullets60:
+        trade   6, 20, TxtGiveBullets60_0
+        trade   6, 24, TxtGiveBullets60_1
+        trade   6, 28, TxtGiveBullets60_2
 
-Give_06_list:
-        trade   1, 1, TradeTxt_A9B1
-        trade   6, 20, TradeTxt_A9CB
-        trade   6, 24, TradeTxt_A9E5
-        trade   6, 28, TradeTxt_A9FF
-        trade   6, 32, TradeTxt_AA19
-        trade   6, 36, TradeTxt_AA33
-        trade   6, 40, TradeTxt_AA4D
-        trade   2, 10, TradeTxt_AA67
-        trade   2, 12, TradeTxt_AA81
-        trade   2, 14, TradeTxt_AA9B
-        trade   2, 16, TradeTxt_AAB5
-        trade   2, 18, TradeTxt_AACF
-        trade   2, 20, TradeTxt_AAE9
-        trade   4, 1, TradeTxt_AB03
-        trade   5, 1, TradeTxt_AB1D
+GiveForWheels1:
+        trade   1, 1, TxtGiveWheels1_0
+        trade   6, 20, TxtGiveWheels1_1
+        trade   6, 24, TxtGiveWheels1_2
+        trade   6, 28, TxtGiveWheels1_3
+        trade   6, 32, TxtGiveWheels1_4
+        trade   6, 36, TxtGiveWheels1_5
+        trade   6, 40, TxtGiveWheels1_6
+        trade   2, 10, TxtGiveWheels1_7
+        trade   2, 12, TxtGiveWheels1_8
+        trade   2, 14, TxtGiveWheels1_9
+        trade   2, 16, TxtGiveWheels1_10
+        trade   2, 18, TxtGiveWheels1_11
+        trade   2, 20, TxtGiveWheels1_12
+        trade   4, 1, TxtGiveWheels1_13
+        trade   5, 1, TxtGiveWheels1_14
 
-Give_07_list:
-        trade   0, 1, TradeTxt_AB37
-        trade   1, 1, TradeTxt_AB51
-        trade   1, 2, TradeTxt_AB6B
-        trade   6, 40, TradeTxt_AB85
-        trade   6, 48, TradeTxt_AB9F
-        trade   6, 56, TradeTxt_ABB9
-        trade   6, 64, TradeTxt_ABD3
-        trade   6, 72, TradeTxt_ABED
-        trade   6, 80, TradeTxt_AC07
-        trade   2, 20, TradeTxt_AC21
-        trade   2, 24, TradeTxt_AC3B
-        trade   2, 28, TradeTxt_AC55
-        trade   2, 32, TradeTxt_AC6F
-        trade   2, 36, TradeTxt_AC89
-        trade   2, 40, TradeTxt_ACA3
-        trade   4, 1, TradeTxt_ACBD
-        trade   5, 1, TradeTxt_ACD7
+GiveForWheels2:
+        trade   0, 1, TxtGiveWheels2_0
+        trade   1, 1, TxtGiveWheels2_1
+        trade   1, 2, TxtGiveWheels2_2
+        trade   6, 40, TxtGiveWheels2_3
+        trade   6, 48, TxtGiveWheels2_4
+        trade   6, 56, TxtGiveWheels2_5
+        trade   6, 64, TxtGiveWheels2_6
+        trade   6, 72, TxtGiveWheels2_7
+        trade   6, 80, TxtGiveWheels2_8
+        trade   2, 20, TxtGiveWheels2_9
+        trade   2, 24, TxtGiveWheels2_10
+        trade   2, 28, TxtGiveWheels2_11
+        trade   2, 32, TxtGiveWheels2_12
+        trade   2, 36, TxtGiveWheels2_13
+        trade   2, 40, TxtGiveWheels2_14
+        trade   4, 1, TxtGiveWheels2_15
+        trade   5, 1, TxtGiveWheels2_16
 
-Give_08_list:
-        trade   1, 1, TradeTxt_ACF1
-        trade   6, 20, TradeTxt_AD0B
-        trade   6, 24, TradeTxt_AD25
-        trade   6, 28, TradeTxt_AD3F
-        trade   6, 32, TradeTxt_AD59
-        trade   6, 36, TradeTxt_AD73
-        trade   6, 40, TradeTxt_AD8D
-        trade   2, 10, TradeTxt_ADA7
-        trade   2, 12, TradeTxt_ADC1
-        trade   2, 14, TradeTxt_ADDB
-        trade   2, 16, TradeTxt_ADF5
-        trade   2, 18, TradeTxt_AE0F
-        trade   2, 20, TradeTxt_AE29
-        trade   3, 1, TradeTxt_AE43
-        trade   5, 1, TradeTxt_AE5D
+GiveForAxles1:
+        trade   1, 1, TxtGiveAxles1_0
+        trade   6, 20, TxtGiveAxles1_1
+        trade   6, 24, TxtGiveAxles1_2
+        trade   6, 28, TxtGiveAxles1_3
+        trade   6, 32, TxtGiveAxles1_4
+        trade   6, 36, TxtGiveAxles1_5
+        trade   6, 40, TxtGiveAxles1_6
+        trade   2, 10, TxtGiveAxles1_7
+        trade   2, 12, TxtGiveAxles1_8
+        trade   2, 14, TxtGiveAxles1_9
+        trade   2, 16, TxtGiveAxles1_10
+        trade   2, 18, TxtGiveAxles1_11
+        trade   2, 20, TxtGiveAxles1_12
+        trade   3, 1, TxtGiveAxles1_13
+        trade   5, 1, TxtGiveAxles1_14
 
-Give_09_list:
-        trade   0, 1, TradeTxt_AE77
-        trade   1, 1, TradeTxt_AE91
-        trade   1, 2, TradeTxt_AEAB
-        trade   6, 40, TradeTxt_AEC5
-        trade   6, 48, TradeTxt_AEDF
-        trade   6, 56, TradeTxt_AEF9
-        trade   6, 64, TradeTxt_AF13
-        trade   6, 72, TradeTxt_AF2D
-        trade   6, 80, TradeTxt_AF47
-        trade   2, 20, TradeTxt_AF61
-        trade   2, 24, TradeTxt_AF7B
-        trade   2, 28, TradeTxt_AF95
-        trade   2, 32, TradeTxt_AFAF
-        trade   2, 36, TradeTxt_AFC9
-        trade   2, 40, TradeTxt_AFE3
-        trade   3, 1, TradeTxt_AFFD
-        trade   5, 1, TradeTxt_B017
+GiveForAxles2:
+        trade   0, 1, TxtGiveAxles2_0
+        trade   1, 1, TxtGiveAxles2_1
+        trade   1, 2, TxtGiveAxles2_2
+        trade   6, 40, TxtGiveAxles2_3
+        trade   6, 48, TxtGiveAxles2_4
+        trade   6, 56, TxtGiveAxles2_5
+        trade   6, 64, TxtGiveAxles2_6
+        trade   6, 72, TxtGiveAxles2_7
+        trade   6, 80, TxtGiveAxles2_8
+        trade   2, 20, TxtGiveAxles2_9
+        trade   2, 24, TxtGiveAxles2_10
+        trade   2, 28, TxtGiveAxles2_11
+        trade   2, 32, TxtGiveAxles2_12
+        trade   2, 36, TxtGiveAxles2_13
+        trade   2, 40, TxtGiveAxles2_14
+        trade   3, 1, TxtGiveAxles2_15
+        trade   5, 1, TxtGiveAxles2_16
 
-Give_10_list:
-        trade   1, 1, TradeTxt_B031
-        trade   6, 20, TradeTxt_B04B
-        trade   6, 24, TradeTxt_B065
-        trade   6, 28, TradeTxt_B07F
-        trade   6, 32, TradeTxt_B099
-        trade   6, 36, TradeTxt_B0B3
-        trade   6, 40, TradeTxt_B0CD
-        trade   2, 10, TradeTxt_B0E7
-        trade   2, 12, TradeTxt_B101
-        trade   2, 14, TradeTxt_B11B
-        trade   2, 16, TradeTxt_B135
-        trade   2, 18, TradeTxt_B14F
-        trade   2, 20, TradeTxt_B169
-        trade   3, 1, TradeTxt_B183
-        trade   4, 1, TradeTxt_B19D
+GiveForTongues1:
+        trade   1, 1, TxtGiveTongues1_0
+        trade   6, 20, TxtGiveTongues1_1
+        trade   6, 24, TxtGiveTongues1_2
+        trade   6, 28, TxtGiveTongues1_3
+        trade   6, 32, TxtGiveTongues1_4
+        trade   6, 36, TxtGiveTongues1_5
+        trade   6, 40, TxtGiveTongues1_6
+        trade   2, 10, TxtGiveTongues1_7
+        trade   2, 12, TxtGiveTongues1_8
+        trade   2, 14, TxtGiveTongues1_9
+        trade   2, 16, TxtGiveTongues1_10
+        trade   2, 18, TxtGiveTongues1_11
+        trade   2, 20, TxtGiveTongues1_12
+        trade   3, 1, TxtGiveTongues1_13
+        trade   4, 1, TxtGiveTongues1_14
 
-Give_11_list:
-        trade   0, 1, TradeTxt_B1B7
-        trade   1, 1, TradeTxt_B1D1
-        trade   1, 2, TradeTxt_B1EB
-        trade   6, 40, TradeTxt_B205
-        trade   6, 48, TradeTxt_B21F
-        trade   6, 56, TradeTxt_B239
-        trade   6, 64, TradeTxt_B253
-        trade   6, 72, TradeTxt_B26D
-        trade   6, 80, TradeTxt_B287
-        trade   2, 20, TradeTxt_B2A1
-        trade   2, 24, TradeTxt_B2BB
-        trade   2, 28, TradeTxt_B2D5
-        trade   2, 32, TradeTxt_B2EF
-        trade   2, 36, TradeTxt_B309
-        trade   2, 40, TradeTxt_B323
-        trade   3, 1, TradeTxt_B33D
-        trade   4, 1, TradeTxt_B357
+GiveForTongues2:
+        trade   0, 1, TxtGiveTongues2_0
+        trade   1, 1, TxtGiveTongues2_1
+        trade   1, 2, TxtGiveTongues2_2
+        trade   6, 40, TxtGiveTongues2_3
+        trade   6, 48, TxtGiveTongues2_4
+        trade   6, 56, TxtGiveTongues2_5
+        trade   6, 64, TxtGiveTongues2_6
+        trade   6, 72, TxtGiveTongues2_7
+        trade   6, 80, TxtGiveTongues2_8
+        trade   2, 20, TxtGiveTongues2_9
+        trade   2, 24, TxtGiveTongues2_10
+        trade   2, 28, TxtGiveTongues2_11
+        trade   2, 32, TxtGiveTongues2_12
+        trade   2, 36, TxtGiveTongues2_13
+        trade   2, 40, TxtGiveTongues2_14
+        trade   3, 1, TxtGiveTongues2_15
+        trade   4, 1, TxtGiveTongues2_16
 
-Give_12_list:
-        trade   2, 10, TradeTxt_B371
-        trade   2, 12, TradeTxt_B38B
-        trade   2, 14, TradeTxt_B3A5
-        trade   2, 16, TradeTxt_B3BF
-        trade   2, 18, TradeTxt_B3D9
-        trade   2, 20, TradeTxt_B3F3
+GiveForFood40:
+        trade   2, 10, TxtGiveFood40_0
+        trade   2, 12, TxtGiveFood40_1
+        trade   2, 14, TxtGiveFood40_2
+        trade   2, 16, TxtGiveFood40_3
+        trade   2, 18, TxtGiveFood40_4
+        trade   2, 20, TxtGiveFood40_5
 
-Give_13_list:
-        trade   1, 1, TradeTxt_B40D
-        trade   2, 20, TradeTxt_B427
-        trade   2, 24, TradeTxt_B441
-        trade   2, 28, TradeTxt_B45B
-        trade   2, 32, TradeTxt_B475
-        trade   2, 36, TradeTxt_B48F
-        trade   2, 40, TradeTxt_B4A9
-        trade   3, 1, TradeTxt_B4C3
-        trade   4, 1, TradeTxt_B4DD
-        trade   5, 1, TradeTxt_B4F7
+GiveForFood80:
+        trade   1, 1, TxtGiveFood80_0
+        trade   2, 20, TxtGiveFood80_1
+        trade   2, 24, TxtGiveFood80_2
+        trade   2, 28, TxtGiveFood80_3
+        trade   2, 32, TxtGiveFood80_4
+        trade   2, 36, TxtGiveFood80_5
+        trade   2, 40, TxtGiveFood80_6
+        trade   3, 1, TxtGiveFood80_7
+        trade   4, 1, TxtGiveFood80_8
+        trade   5, 1, TxtGiveFood80_9
 
-Give_14_list:
-        trade   0, 1, TradeTxt_B511
-        trade   1, 1, TradeTxt_B52B
-        trade   1, 2, TradeTxt_B545
-        trade   2, 30, TradeTxt_B55F
-        trade   2, 36, TradeTxt_B579
-        trade   2, 42, TradeTxt_B593
-        trade   2, 48, TradeTxt_B5AD
-        trade   2, 54, TradeTxt_B5C7
-        trade   2, 60, TradeTxt_B5E1
-        trade   3, 1, TradeTxt_B5FB
-        trade   3, 2, TradeTxt_B615
-        trade   4, 1, TradeTxt_B62F
-        trade   4, 2, TradeTxt_B649
+GiveForFood120:
+        trade   0, 1, TxtGiveFood120_0
+        trade   1, 1, TxtGiveFood120_1
+        trade   1, 2, TxtGiveFood120_2
+        trade   2, 30, TxtGiveFood120_3
+        trade   2, 36, TxtGiveFood120_4
+        trade   2, 42, TxtGiveFood120_5
+        trade   2, 48, TxtGiveFood120_6
+        trade   2, 54, TxtGiveFood120_7
+        trade   2, 60, TxtGiveFood120_8
+        trade   3, 1, TxtGiveFood120_9
+        trade   3, 2, TxtGiveFood120_10
+        trade   4, 1, TxtGiveFood120_11
+        trade   4, 2, TxtGiveFood120_12
 
 GiveTxt0:
         .byte   $05, $01, "c", $B6, $05, $02, "}", $B6
 
-TradeTxt_A7A9:
+TxtGiveClothing2_0:
         .byte   "1 ox.             "
 
 GiveTxt1:
         .byte   "        "
 
-TradeTxt_A7C3:
+TxtGiveClothing2_1:
         .byte   "40 pounds of food."
 
 GiveTxt2:
         .byte   "        "
 
-TradeTxt_A7DD:
+TxtGiveClothing2_2:
         .byte   "48 pounds of food."
 
 GiveTxt3:
         .byte   "        "
 
-TradeTxt_A7F7:
+TxtGiveClothing2_3:
         .byte   "56 pounds of food."
 
 GiveTxt4:
         .byte   "        "
 
-TradeTxt_A811:
+TxtGiveClothing2_4:
         .byte   "64 pounds of food."
 
 GiveTxt5:
         .byte   "        "
 
-TradeTxt_A82B:
+TxtGiveClothing2_5:
         .byte   "72 pounds of food."
 
 GiveTxt6:
         .byte   "        "
 
-TradeTxt_A845:
+TxtGiveClothing2_6:
         .byte   "80 pounds of food."
 
 GiveTxt7:
         .byte   "        "
 
-TradeTxt_A85F:
+TxtGiveClothing2_7:
         .byte   "20 bullets.       "
 
 GiveTxt8:
         .byte   "        "
 
-TradeTxt_A879:
+TxtGiveClothing2_8:
         .byte   "24 bullets.       "
 
 GiveTxt9:
         .byte   "        "
 
-TradeTxt_A893:
+TxtGiveClothing2_9:
         .byte   "28 bullets.       "
 
 GiveTxt10:
         .byte   "        "
 
-TradeTxt_A8AD:
+TxtGiveClothing2_10:
         .byte   "32 bullets.       "
 
 GiveTxt11:
         .byte   "        "
 
-TradeTxt_A8C7:
+TxtGiveClothing2_11:
         .byte   "36 bullets.       "
 
 GiveTxt12:
         .byte   "        "
 
-TradeTxt_A8E1:
+TxtGiveClothing2_12:
         .byte   "40 bullets.       "
 
 GiveTxt13:
         .byte   "        "
 
-TradeTxt_A8FB:
+TxtGiveClothing2_13:
         .byte   "1 wagon wheel.    "
 
 GiveTxt14:
         .byte   "        "
 
-TradeTxt_A915:
+TxtGiveClothing2_14:
         .byte   "1 wagon axle.     "
 
 GiveTxt15:
         .byte   "        "
 
-TradeTxt_A92F:
+TxtGiveClothing2_15:
         .byte   "1 wagon tongue.   "
 
 GiveTxt16:
         .byte   "        "
 
-TradeTxt_A949:
+TxtGiveBullets40_0:
         .byte   "20 pounds of food."
 
 GiveTxt17:
         .byte   "        "
 
-TradeTxt_A963:
+TxtGiveBullets60_0:
         .byte   "20 pounds of food."
 
 GiveTxt18:
         .byte   "        "
 
-TradeTxt_A97D:
+TxtGiveBullets60_1:
         .byte   "24 pounds of food."
 
 GiveTxt19:
         .byte   "        "
 
-TradeTxt_A997:
+TxtGiveBullets60_2:
         .byte   "28 pounds of food."
 
 GiveTxt20:
         .byte   "        "
 
-TradeTxt_A9B1:
+TxtGiveWheels1_0:
         .byte   "1 set of clothing."
 
 GiveTxt21:
         .byte   "        "
 
-TradeTxt_A9CB:
+TxtGiveWheels1_1:
         .byte   "20 pounds of food."
 
 GiveTxt22:
         .byte   "        "
 
-TradeTxt_A9E5:
+TxtGiveWheels1_2:
         .byte   "24 pounds of food."
 
 GiveTxt23:
         .byte   "        "
 
-TradeTxt_A9FF:
+TxtGiveWheels1_3:
         .byte   "28 pounds of food."
 
 GiveTxt24:
         .byte   "        "
 
-TradeTxt_AA19:
+TxtGiveWheels1_4:
         .byte   "32 pounds of food."
 
 GiveTxt25:
         .byte   "        "
 
-TradeTxt_AA33:
+TxtGiveWheels1_5:
         .byte   "36 pounds of food."
 
 GiveTxt26:
         .byte   "        "
 
-TradeTxt_AA4D:
+TxtGiveWheels1_6:
         .byte   "40 pounds of food."
 
 GiveTxt27:
         .byte   "        "
 
-TradeTxt_AA67:
+TxtGiveWheels1_7:
         .byte   "10 bullets.       "
 
 GiveTxt28:
         .byte   "        "
 
-TradeTxt_AA81:
+TxtGiveWheels1_8:
         .byte   "12 bullets.       "
 
 GiveTxt29:
         .byte   "        "
 
-TradeTxt_AA9B:
+TxtGiveWheels1_9:
         .byte   "14 bullets.       "
 
 GiveTxt30:
         .byte   "        "
 
-TradeTxt_AAB5:
+TxtGiveWheels1_10:
         .byte   "16 bullets.       "
 
 GiveTxt31:
         .byte   "        "
 
-TradeTxt_AACF:
+TxtGiveWheels1_11:
         .byte   "18 bullets.       "
 
 GiveTxt32:
         .byte   "        "
 
-TradeTxt_AAE9:
+TxtGiveWheels1_12:
         .byte   "20 bullets.       "
 
 GiveTxt33:
         .byte   "        "
 
-TradeTxt_AB03:
+TxtGiveWheels1_13:
         .byte   "1 wagon axle.     "
 
 GiveTxt34:
         .byte   "        "
 
-TradeTxt_AB1D:
+TxtGiveWheels1_14:
         .byte   "1 wagon tongue.   "
 
 GiveTxt35:
         .byte   "        "
 
-TradeTxt_AB37:
+TxtGiveWheels2_0:
         .byte   "1 ox.             "
 
 GiveTxt36:
         .byte   "        "
 
-TradeTxt_AB51:
+TxtGiveWheels2_1:
         .byte   "1 set of clothing."
 
 GiveTxt37:
         .byte   "        "
 
-TradeTxt_AB6B:
+TxtGiveWheels2_2:
         .byte   "2 sets of clothing"
 
 GiveTxt38:
         .byte   ".       "
 
-TradeTxt_AB85:
+TxtGiveWheels2_3:
         .byte   "40 pounds of food."
 
 GiveTxt39:
         .byte   "        "
 
-TradeTxt_AB9F:
+TxtGiveWheels2_4:
         .byte   "48 pounds of food."
 
 GiveTxt40:
         .byte   "        "
 
-TradeTxt_ABB9:
+TxtGiveWheels2_5:
         .byte   "56 pounds of food."
 
 GiveTxt41:
         .byte   "        "
 
-TradeTxt_ABD3:
+TxtGiveWheels2_6:
         .byte   "64 pounds of food."
 
 GiveTxt42:
         .byte   "        "
 
-TradeTxt_ABED:
+TxtGiveWheels2_7:
         .byte   "72 pounds of food."
 
 GiveTxt43:
         .byte   "        "
 
-TradeTxt_AC07:
+TxtGiveWheels2_8:
         .byte   "80 pounds of food."
 
 GiveTxt44:
         .byte   "        "
 
-TradeTxt_AC21:
+TxtGiveWheels2_9:
         .byte   "20 bullets.       "
 
 GiveTxt45:
         .byte   "        "
 
-TradeTxt_AC3B:
+TxtGiveWheels2_10:
         .byte   "24 bullets.       "
 
 GiveTxt46:
         .byte   "        "
 
-TradeTxt_AC55:
+TxtGiveWheels2_11:
         .byte   "28 bullets.       "
 
 GiveTxt47:
         .byte   "        "
 
-TradeTxt_AC6F:
+TxtGiveWheels2_12:
         .byte   "32 bullets.       "
 
 GiveTxt48:
         .byte   "        "
 
-TradeTxt_AC89:
+TxtGiveWheels2_13:
         .byte   "36 bullets.       "
 
 GiveTxt49:
         .byte   "        "
 
-TradeTxt_ACA3:
+TxtGiveWheels2_14:
         .byte   "40 bullets.       "
 
 GiveTxt50:
         .byte   "        "
 
-TradeTxt_ACBD:
+TxtGiveWheels2_15:
         .byte   "1 wagon axle.     "
 
 GiveTxt51:
         .byte   "        "
 
-TradeTxt_ACD7:
+TxtGiveWheels2_16:
         .byte   "1 wagon tongue.   "
 
 GiveTxt52:
         .byte   "        "
 
-TradeTxt_ACF1:
+TxtGiveAxles1_0:
         .byte   "1 set of clothing."
 
 GiveTxt53:
         .byte   "        "
 
-TradeTxt_AD0B:
+TxtGiveAxles1_1:
         .byte   "20 pounds of food."
 
 GiveTxt54:
         .byte   "        "
 
-TradeTxt_AD25:
+TxtGiveAxles1_2:
         .byte   "24 pounds of food."
 
 GiveTxt55:
         .byte   "        "
 
-TradeTxt_AD3F:
+TxtGiveAxles1_3:
         .byte   "28 pounds of food."
 
 GiveTxt56:
         .byte   "        "
 
-TradeTxt_AD59:
+TxtGiveAxles1_4:
         .byte   "32 pounds of food."
 
 GiveTxt57:
         .byte   "        "
 
-TradeTxt_AD73:
+TxtGiveAxles1_5:
         .byte   "36 pounds of food."
 
 GiveTxt58:
         .byte   "        "
 
-TradeTxt_AD8D:
+TxtGiveAxles1_6:
         .byte   "40 pounds of food."
 
 GiveTxt59:
         .byte   "        "
 
-TradeTxt_ADA7:
+TxtGiveAxles1_7:
         .byte   "10 bullets.       "
 
 GiveTxt60:
         .byte   "        "
 
-TradeTxt_ADC1:
+TxtGiveAxles1_8:
         .byte   "12 bullets.       "
 
 GiveTxt61:
         .byte   "        "
 
-TradeTxt_ADDB:
+TxtGiveAxles1_9:
         .byte   "14 bullets.       "
 
 GiveTxt62:
         .byte   "        "
 
-TradeTxt_ADF5:
+TxtGiveAxles1_10:
         .byte   "16 bullets.       "
 
 GiveTxt63:
         .byte   "        "
 
-TradeTxt_AE0F:
+TxtGiveAxles1_11:
         .byte   "18 bullets.       "
 
 GiveTxt64:
         .byte   "        "
 
-TradeTxt_AE29:
+TxtGiveAxles1_12:
         .byte   "20 bullets.       "
 
 GiveTxt65:
         .byte   "        "
 
-TradeTxt_AE43:
+TxtGiveAxles1_13:
         .byte   "1 wagon wheel.    "
 
 GiveTxt66:
         .byte   "        "
 
-TradeTxt_AE5D:
+TxtGiveAxles1_14:
         .byte   "1 wagon tongue.   "
 
 GiveTxt67:
         .byte   "        "
 
-TradeTxt_AE77:
+TxtGiveAxles2_0:
         .byte   "1 ox.             "
 
 GiveTxt68:
         .byte   "        "
 
-TradeTxt_AE91:
+TxtGiveAxles2_1:
         .byte   "1 set of clothing."
 
 GiveTxt69:
         .byte   "        "
 
-TradeTxt_AEAB:
+TxtGiveAxles2_2:
         .byte   "2 sets of clothing"
 
 GiveTxt70:
         .byte   ".       "
 
-TradeTxt_AEC5:
+TxtGiveAxles2_3:
         .byte   "40 pounds of food."
 
 GiveTxt71:
         .byte   "        "
 
-TradeTxt_AEDF:
+TxtGiveAxles2_4:
         .byte   "48 pounds of food."
 
 GiveTxt72:
         .byte   "        "
 
-TradeTxt_AEF9:
+TxtGiveAxles2_5:
         .byte   "56 pounds of food."
 
 GiveTxt73:
         .byte   "        "
 
-TradeTxt_AF13:
+TxtGiveAxles2_6:
         .byte   "64 pounds of food."
 
 GiveTxt74:
         .byte   "        "
 
-TradeTxt_AF2D:
+TxtGiveAxles2_7:
         .byte   "72 pounds of food."
 
 GiveTxt75:
         .byte   "        "
 
-TradeTxt_AF47:
+TxtGiveAxles2_8:
         .byte   "80 pounds of food."
 
 GiveTxt76:
         .byte   "        "
 
-TradeTxt_AF61:
+TxtGiveAxles2_9:
         .byte   "20 bullets.       "
 
 GiveTxt77:
         .byte   "        "
 
-TradeTxt_AF7B:
+TxtGiveAxles2_10:
         .byte   "24 bullets.       "
 
 GiveTxt78:
         .byte   "        "
 
-TradeTxt_AF95:
+TxtGiveAxles2_11:
         .byte   "28 bullets.       "
 
 GiveTxt79:
         .byte   "        "
 
-TradeTxt_AFAF:
+TxtGiveAxles2_12:
         .byte   "32 bullets.       "
 
 GiveTxt80:
         .byte   "        "
 
-TradeTxt_AFC9:
+TxtGiveAxles2_13:
         .byte   "36 bullets.       "
 
 GiveTxt81:
         .byte   "        "
 
-TradeTxt_AFE3:
+TxtGiveAxles2_14:
         .byte   "40 bullets.       "
 
 GiveTxt82:
         .byte   "        "
 
-TradeTxt_AFFD:
+TxtGiveAxles2_15:
         .byte   "1 wagon Wheel.    "
 
 GiveTxt83:
         .byte   "        "
 
-TradeTxt_B017:
+TxtGiveAxles2_16:
         .byte   "1 wagon tongue.   "
 
 GiveTxt84:
         .byte   "        "
 
-TradeTxt_B031:
+TxtGiveTongues1_0:
         .byte   "1 set of clothing."
 
 GiveTxt85:
         .byte   "        "
 
-TradeTxt_B04B:
+TxtGiveTongues1_1:
         .byte   "20 pounds of food."
 
 GiveTxt86:
         .byte   "        "
 
-TradeTxt_B065:
+TxtGiveTongues1_2:
         .byte   "24 pounds of food."
 
 GiveTxt87:
         .byte   "        "
 
-TradeTxt_B07F:
+TxtGiveTongues1_3:
         .byte   "28 pounds of food."
 
 GiveTxt88:
         .byte   "        "
 
-TradeTxt_B099:
+TxtGiveTongues1_4:
         .byte   "32 pounds of food."
 
 GiveTxt89:
         .byte   "        "
 
-TradeTxt_B0B3:
+TxtGiveTongues1_5:
         .byte   "36 pounds of food."
 
 GiveTxt90:
         .byte   "        "
 
-TradeTxt_B0CD:
+TxtGiveTongues1_6:
         .byte   "40 pounds of food."
 
 GiveTxt91:
         .byte   "        "
 
-TradeTxt_B0E7:
+TxtGiveTongues1_7:
         .byte   "10 bullets.       "
 
 GiveTxt92:
         .byte   "        "
 
-TradeTxt_B101:
+TxtGiveTongues1_8:
         .byte   "12 bullets.       "
 
 GiveTxt93:
         .byte   "        "
 
-TradeTxt_B11B:
+TxtGiveTongues1_9:
         .byte   "14 bullets.       "
 
 GiveTxt94:
         .byte   "        "
 
-TradeTxt_B135:
+TxtGiveTongues1_10:
         .byte   "16 bullets.       "
 
 GiveTxt95:
         .byte   "        "
 
-TradeTxt_B14F:
+TxtGiveTongues1_11:
         .byte   "18 bullets.       "
 
 GiveTxt96:
         .byte   "        "
 
-TradeTxt_B169:
+TxtGiveTongues1_12:
         .byte   "20 bullets.       "
 
 GiveTxt97:
         .byte   "        "
 
-TradeTxt_B183:
+TxtGiveTongues1_13:
         .byte   "1 wagon wheel.    "
 
 GiveTxt98:
         .byte   "        "
 
-TradeTxt_B19D:
+TxtGiveTongues1_14:
         .byte   "1 wagon Axle.     "
 
 GiveTxt99:
         .byte   "        "
 
-TradeTxt_B1B7:
+TxtGiveTongues2_0:
         .byte   "1 ox.             "
 
 GiveTxt100:
         .byte   "        "
 
-TradeTxt_B1D1:
+TxtGiveTongues2_1:
         .byte   "1 set of clothing."
 
 GiveTxt101:
         .byte   "        "
 
-TradeTxt_B1EB:
+TxtGiveTongues2_2:
         .byte   "2 sets of clothing"
 
 GiveTxt102:
         .byte   ".       "
 
-TradeTxt_B205:
+TxtGiveTongues2_3:
         .byte   "40 pounds of food."
 
 GiveTxt103:
         .byte   "        "
 
-TradeTxt_B21F:
+TxtGiveTongues2_4:
         .byte   "48 pounds of food."
 
 GiveTxt104:
         .byte   "        "
 
-TradeTxt_B239:
+TxtGiveTongues2_5:
         .byte   "56 pounds of food."
 
 GiveTxt105:
         .byte   "        "
 
-TradeTxt_B253:
+TxtGiveTongues2_6:
         .byte   "64 pounds of food."
 
 GiveTxt106:
         .byte   "        "
 
-TradeTxt_B26D:
+TxtGiveTongues2_7:
         .byte   "72 pounds of food."
 
 GiveTxt107:
         .byte   "        "
 
-TradeTxt_B287:
+TxtGiveTongues2_8:
         .byte   "80 pounds of food."
 
 GiveTxt108:
         .byte   "        "
 
-TradeTxt_B2A1:
+TxtGiveTongues2_9:
         .byte   "20 bullets.       "
 
 GiveTxt109:
         .byte   "        "
 
-TradeTxt_B2BB:
+TxtGiveTongues2_10:
         .byte   "24 bullets.       "
 
 GiveTxt110:
         .byte   "        "
 
-TradeTxt_B2D5:
+TxtGiveTongues2_11:
         .byte   "28 bullets.       "
 
 GiveTxt111:
         .byte   "        "
 
-TradeTxt_B2EF:
+TxtGiveTongues2_12:
         .byte   "32 bullets.       "
 
 GiveTxt112:
         .byte   "        "
 
-TradeTxt_B309:
+TxtGiveTongues2_13:
         .byte   "36 bullets.       "
 
 GiveTxt113:
         .byte   "        "
 
-TradeTxt_B323:
+TxtGiveTongues2_14:
         .byte   "40 bullets.       "
 
 GiveTxt114:
         .byte   "        "
 
-TradeTxt_B33D:
+TxtGiveTongues2_15:
         .byte   "1 wagon Wheel.    "
 
 GiveTxt115:
         .byte   "        "
 
-TradeTxt_B357:
+TxtGiveTongues2_16:
         .byte   "1 wagon Axle.     "
 
 GiveTxt116:
         .byte   "        "
 
-TradeTxt_B371:
+TxtGiveFood40_0:
         .byte   "10 bullets.       "
 
 GiveTxt117:
         .byte   "        "
 
-TradeTxt_B38B:
+TxtGiveFood40_1:
         .byte   "12 bullets.       "
 
 GiveTxt118:
         .byte   "        "
 
-TradeTxt_B3A5:
+TxtGiveFood40_2:
         .byte   "14 bullets.       "
 
 GiveTxt119:
         .byte   "        "
 
-TradeTxt_B3BF:
+TxtGiveFood40_3:
         .byte   "16 bullets.       "
 
 GiveTxt120:
         .byte   "        "
 
-TradeTxt_B3D9:
+TxtGiveFood40_4:
         .byte   "18 bullets.       "
 
 GiveTxt121:
         .byte   "        "
 
-TradeTxt_B3F3:
+TxtGiveFood40_5:
         .byte   "20 bullets.       "
 
 GiveTxt122:
         .byte   "        "
 
-TradeTxt_B40D:
+TxtGiveFood80_0:
         .byte   "1 set of clothing."
 
 GiveTxt123:
         .byte   "        "
 
-TradeTxt_B427:
+TxtGiveFood80_1:
         .byte   "20 bullets.       "
 
 GiveTxt124:
         .byte   "        "
 
-TradeTxt_B441:
+TxtGiveFood80_2:
         .byte   "24 bullets.       "
 
 GiveTxt125:
         .byte   "        "
 
-TradeTxt_B45B:
+TxtGiveFood80_3:
         .byte   "28 bullets.       "
 
 GiveTxt126:
         .byte   "        "
 
-TradeTxt_B475:
+TxtGiveFood80_4:
         .byte   "32 bullets.       "
 
 GiveTxt127:
         .byte   "        "
 
-TradeTxt_B48F:
+TxtGiveFood80_5:
         .byte   "36 bullets.       "
 
 GiveTxt128:
         .byte   "        "
 
-TradeTxt_B4A9:
+TxtGiveFood80_6:
         .byte   "40 bullets.       "
 
 GiveTxt129:
         .byte   "        "
 
-TradeTxt_B4C3:
+TxtGiveFood80_7:
         .byte   "1 wagon wheel.    "
 
 GiveTxt130:
         .byte   "        "
 
-TradeTxt_B4DD:
+TxtGiveFood80_8:
         .byte   "1 wagon axle.     "
 
 GiveTxt131:
         .byte   "        "
 
-TradeTxt_B4F7:
+TxtGiveFood80_9:
         .byte   "1 wagon tongue.   "
 
 GiveTxt132:
         .byte   "        "
 
-TradeTxt_B511:
+TxtGiveFood120_0:
         .byte   "1 ox.             "
 
 GiveTxt133:
         .byte   "        "
 
-TradeTxt_B52B:
+TxtGiveFood120_1:
         .byte   "1 set of clothing."
 
 GiveTxt134:
         .byte   "        "
 
-TradeTxt_B545:
+TxtGiveFood120_2:
         .byte   "2 sets of clothing"
 
 GiveTxt135:
         .byte   ".       "
 
-TradeTxt_B55F:
+TxtGiveFood120_3:
         .byte   "30 bullets.       "
 
 GiveTxt136:
         .byte   "        "
 
-TradeTxt_B579:
+TxtGiveFood120_4:
         .byte   "36 bullets.       "
 
 GiveTxt137:
         .byte   "        "
 
-TradeTxt_B593:
+TxtGiveFood120_5:
         .byte   "42 bullets.       "
 
 GiveTxt138:
         .byte   "        "
 
-TradeTxt_B5AD:
+TxtGiveFood120_6:
         .byte   "48 bullets.       "
 
 GiveTxt139:
         .byte   "        "
 
-TradeTxt_B5C7:
+TxtGiveFood120_7:
         .byte   "54 bullets.       "
 
 GiveTxt140:
         .byte   "        "
 
-TradeTxt_B5E1:
+TxtGiveFood120_8:
         .byte   "60 bullets.       "
 
 GiveTxt141:
         .byte   "        "
 
-TradeTxt_B5FB:
+TxtGiveFood120_9:
         .byte   "1 wagon wheel.    "
 
 GiveTxt142:
         .byte   "        "
 
-TradeTxt_B615:
+TxtGiveFood120_10:
         .byte   "2 wagon wheels.   "
 
 GiveTxt143:
         .byte   "        "
 
-TradeTxt_B62F:
+TxtGiveFood120_11:
         .byte   "1 wagon Axle.     "
 
 GiveTxt144:
         .byte   "        "
 
-TradeTxt_B649:
+TxtGiveFood120_12:
         .byte   "2 wagon Axles.    "
 
 GiveTxt145:
@@ -1530,9 +1530,9 @@ LoadOfferNoGoods:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::LoadOfferNoGoods_txt
+        lda     #<Bank39::TxtOfferNoGoods
         sta     ptr1
-        lda     #>Bank39::LoadOfferNoGoods_txt
+        lda     #>Bank39::TxtOfferNoGoods
         sta     ptr1Hi
         ldy     #$00
 @loop1:
@@ -1549,9 +1549,9 @@ LoadOfferText:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::LoadOfferText_txt
+        lda     #<Bank39::TxtOffer
         sta     ptr1
-        lda     #>Bank39::LoadOfferText_txt
+        lda     #>Bank39::TxtOffer
         sta     ptr1Hi
         ldy     #$00
 @loop1:
@@ -1711,8 +1711,8 @@ PickGive:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_B7EA
-unused_rts_B7EA:
+; unused_rts2
+unused_rts2:
         rts
 
 ; <<<< end of unused code

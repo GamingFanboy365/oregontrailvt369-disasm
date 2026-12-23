@@ -23,7 +23,7 @@ with their source.
 Banks are 8 KiB. Game code calls the library through `thunk` (remembers its
 own bank in `callerBank`) and a `Far_` trampoline in fixed memory.
 
-Vectors: NMI `$E904`, RESET `$FB07`, IRQ `$EA8A` (raster interrupt).
+Vectors: NMI `$E904`, RESET `$FB07`, IRQ `$EA8A` (raster interrupt, never switched on).
 
 ## Video
 
@@ -31,7 +31,8 @@ Vectors: NMI `$E904`, RESET `$FB07`, IRQ `$EA8A` (raster interrupt).
   number: the usual NES attribute bits are used as tile bits 8-9, not as a
   palette. Tile base in 8 KiB units at `$2020/$2021`.
 - Sprites are 16x16 with 16 colours; base at `$2022/$2023`.
-- The raster interrupt changes the tile base part way down some screens.
+- A raster interrupt can move the tile base part way down the screen, but no
+  screen uses it (see [unused.md](unused.md)).
 - Colours are 15 bit with **red in the high bits** (`rrrrrgggggbbbbb`).
 - The NMI uploads whatever is flagged: palettes, tile map, OAM, registers.
 - `LcdInit` sends a start-up table to the LCD controller itself.
@@ -46,7 +47,8 @@ Vectors: NMI `$E904`, RESET `$FB07`, IRQ `$EA8A` (raster interrupt).
 | Shop demo strap | `$4153` bit 4 low at power-on | `CheckDemoStrap` |
 
 **All sound is made by a separate chip.** The ROM only holds command numbers,
-so there is no music or sample data to extract from it.
+so there is no music or sample data to extract from it. The commands are listed
+in [sound.md](sound.md).
 
 The protection chip gets a challenge byte and must answer so that
 `swap_nibbles(answer) + challenge = 0`. Ten wrong answers reset the console.

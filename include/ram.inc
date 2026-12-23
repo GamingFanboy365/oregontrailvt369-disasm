@@ -1,7 +1,8 @@
 ; =============================================================================
-; RAM map (main CPU, $0000-$0FFF)
+; RAM map (main CPU, $0000-$0FFF; cleared up to $1FFF)
 ; =============================================================================
 
+RAM             = $0000
 r_2000          = $0000     ; shadow of $2000 (PPU control)
 r_2001          = $0001     ; shadow of $2001 (PPU mask)
 r_2010          = $0002     ; shadow of $2010 (enhanced-mode control)
@@ -141,6 +142,7 @@ bgPalBuf2       = $0500
 nameOrder       = $05F8     ; shuffled order of the stock names
 sprPalBuf       = $0600     ; sprite palette (RGB555)
 sprPalBuf2      = $0700
+strayVideoMode  = $07DA     ; written once at start-up, never read
 tileMap         = $0800     ; 32x32 tilemap buffer, uploaded by the NMI
 tileMap1        = $0900
 tileMap2        = $0A00

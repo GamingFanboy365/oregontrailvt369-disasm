@@ -851,7 +851,7 @@ PartsDigitsInit:
         sta     cursor
         rts
 
-TooMuchFoodNotice_tbl:
+FoodDigitX:
         .byte   $83, $83, $83, $83
 
 ; -----------------------------------------------------------------------------
@@ -861,18 +861,18 @@ FoodInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_FoodInputLeftRight_A93F
+        jmp     unused_FoodInputLeftRight_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_FoodInputLeftRight_A8BA
+        bne     unused_FoodInputLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     ConfirmFood
 @skip2:
-        jmp     unused_FoodInputLeftRight_A93F
+        jmp     unused_FoodInputLeftRight_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -884,24 +884,24 @@ unused_FoodInputLeftRight:
         dec     cursor
         bmi     @skip1
 @loop1:
-        jmp     unused_FoodInputLeftRight_A931
+        jmp     unused_FoodInputLeftRight_Move
 @skip1:
         lda     #$00
         sta     cursor
         beq     @loop1
 @skip2:
         cmp     #$01
-        bne     unused_FoodInputLeftRight_A8BA
+        bne     unused_FoodInputLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$04
-        bcc     unused_FoodInputLeftRight_A931
+        bcc     unused_FoodInputLeftRight_Move
         lda     #$03
         sta     cursor
-        bne     unused_FoodInputLeftRight_A931
+        bne     unused_FoodInputLeftRight_Move
 
 ; <<<< end of unused code
-unused_FoodInputLeftRight_A8BA:
+unused_FoodInputLeftRight_Down:
         cmp     #$04
         bne     @skip1
         lda     digit4
@@ -925,7 +925,7 @@ unused_FoodInputLeftRight_A8BA:
         bne     @join3
 @skip1:
         cmp     #$08
-        bne     unused_FoodInputLeftRight_A93F
+        bne     unused_FoodInputLeftRight_Exit
         lda     digit4
         bne     @join2
         lda     digit5
@@ -953,19 +953,19 @@ unused_FoodInputLeftRight_A8BA:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_FoodInputLeftRight_A93A
+        jmp     unused_FoodInputLeftRight_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
-unused_FoodInputLeftRight_A931:
+unused_FoodInputLeftRight_Move:
         ldy     cursor
-        lda     TooMuchFoodNotice_tbl,y
+        lda     FoodDigitX,y
         sta     obj0X
 
 ; <<<< end of unused code
-unused_FoodInputLeftRight_A93A:
+unused_FoodInputLeftRight_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_FoodInputLeftRight_A93F:
+unused_FoodInputLeftRight_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -975,18 +975,18 @@ ClothingInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_ClothingMoveCursor_A9DF
+        jmp     unused_ClothingMoveCursor_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_ClothingInputLeftRight_A986
+        bne     unused_ClothingInputLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     ConfirmClothing
 @skip2:
-        jmp     unused_ClothingMoveCursor_A9DF
+        jmp     unused_ClothingMoveCursor_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1002,7 +1002,7 @@ unused_ClothingInputLeftRight:
         beq     unused_ClothingMoveCursor
 @skip1:
         cmp     #$01
-        bne     unused_ClothingInputLeftRight_A986
+        bne     unused_ClothingInputLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$02
@@ -1012,7 +1012,7 @@ unused_ClothingInputLeftRight:
         bne     unused_ClothingMoveCursor
 
 ; <<<< end of unused code
-unused_ClothingInputLeftRight_A986:
+unused_ClothingInputLeftRight_Down:
         cmp     #$04
         bne     @skip1
         dec     digit4
@@ -1026,7 +1026,7 @@ unused_ClothingInputLeftRight_A986:
         bne     @join1
 @skip1:
         cmp     #$08
-        bne     unused_ClothingMoveCursor_A9DF
+        bne     unused_ClothingMoveCursor_Exit
         inc     digit4
         lda     digit4
         cmp     #$0A
@@ -1044,7 +1044,7 @@ unused_ClothingInputLeftRight_A986:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_ClothingMoveCursor_A9DA
+        jmp     unused_ClothingMoveCursor_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1052,14 +1052,14 @@ unused_ClothingInputLeftRight_A986:
 ; unused_ClothingMoveCursor
 unused_ClothingMoveCursor:
         ldy     cursor
-        lda     TooMuchFoodNotice_tbl,y
+        lda     FoodDigitX,y
         sta     obj0X
 
 ; <<<< end of unused code
-unused_ClothingMoveCursor_A9DA:
+unused_ClothingMoveCursor_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_ClothingMoveCursor_A9DF:
+unused_ClothingMoveCursor_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -1069,18 +1069,18 @@ AmmoInput:
         lda     joy
         bne     @skip1
         sta     joyPrev
-        jmp     unused_AmmoMoveCursor_AA7F
+        jmp     unused_AmmoMoveCursor_Exit
 @skip1:
         cmp     joyPrev
         beq     @skip2
         sta     joyPrev
         cmp     #KEY_ENTER
-        bne     unused_AmmoInputLeftRight_AA26
+        bne     unused_AmmoInputLeftRight_Down
         lda     #SND_ENTER
         jsr     j_PlaySound
         jsr     ConfirmAmmo
 @skip2:
-        jmp     unused_AmmoMoveCursor_AA7F
+        jmp     unused_AmmoMoveCursor_Exit
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1096,7 +1096,7 @@ unused_AmmoInputLeftRight:
         beq     unused_AmmoMoveCursor
 @skip1:
         cmp     #$01
-        bne     unused_AmmoInputLeftRight_AA26
+        bne     unused_AmmoInputLeftRight_Down
         inc     cursor
         lda     cursor
         cmp     #$02
@@ -1106,7 +1106,7 @@ unused_AmmoInputLeftRight:
         bne     unused_AmmoMoveCursor
 
 ; <<<< end of unused code
-unused_AmmoInputLeftRight_AA26:
+unused_AmmoInputLeftRight_Down:
         cmp     #$04
         bne     @skip1
         dec     digit4
@@ -1120,7 +1120,7 @@ unused_AmmoInputLeftRight_AA26:
         bne     @join1
 @skip1:
         cmp     #$08
-        bne     unused_AmmoMoveCursor_AA7F
+        bne     unused_AmmoMoveCursor_Exit
         inc     digit4
         lda     digit4
         cmp     #$0A
@@ -1138,7 +1138,7 @@ unused_AmmoInputLeftRight_AA26:
         sta     obj2Frame
         lda     digit4
         sta     obj3Frame
-        jmp     unused_AmmoMoveCursor_AA7A
+        jmp     unused_AmmoMoveCursor_Beep
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1146,14 +1146,14 @@ unused_AmmoInputLeftRight_AA26:
 ; unused_AmmoMoveCursor
 unused_AmmoMoveCursor:
         ldy     cursor
-        lda     TooMuchFoodNotice_tbl,y
+        lda     FoodDigitX,y
         sta     obj0X
 
 ; <<<< end of unused code
-unused_AmmoMoveCursor_AA7A:
+unused_AmmoMoveCursor_Beep:
         lda     #SND_CURSOR
         jsr     j_PlaySound
-unused_AmmoMoveCursor_AA7F:
+unused_AmmoMoveCursor_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -1262,21 +1262,21 @@ OxenInput:
 @exit:
         rts
 
-StoreInput_tbl:
+StoreCursorY:
         .byte   ">FNV^f"
 
 ; -----------------------------------------------------------------------------
 ; StoreInputOrDemo - Try-Me mode buys 18 oxen and leaves.
 StoreInputOrDemo:
         lda     demoMode
-        beq     unused_StoreDemoCall_AB5A
+        beq     unused_StoreDemoCall_Go
         lda     #$12
         sta     oxen
         lda     #$10
         sta     joy
         lda     #$00
         sta     joyPrev
-        jmp     unused_StoreDemoCall_AB5A
+        jmp     unused_StoreDemoCall_Go
 
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
@@ -1284,12 +1284,12 @@ StoreInputOrDemo:
 ; unused_StoreDemoCall
 unused_StoreDemoCall:
         jsr     unused_StoreDemoKeys
-        jmp     unused_StoreDemoCall_AB5D
+        jmp     unused_StoreDemoCall_Exit
 
 ; <<<< end of unused code
-unused_StoreDemoCall_AB5A:
+unused_StoreDemoCall_Go:
         jsr     StoreInput
-unused_StoreDemoCall_AB5D:
+unused_StoreDemoCall_Exit:
         rts
 
 ; -----------------------------------------------------------------------------
@@ -1330,7 +1330,7 @@ StoreInput:
         lda     #SND_CURSOR
         jsr     j_PlaySound
         ldx     menuIndex
-        lda     StoreInput_tbl,x
+        lda     StoreCursorY,x
         sta     obj2Y
         inx
         stx     obj0Frame
@@ -1875,18 +1875,18 @@ TooMuchFoodNotice:
         stx     obj4Sprite
         stx     obj5Sprite
         stx     cursor
-        lda     TooMuchFoodNotice_tbl,x
+        lda     FoodDigitX,x
         sta     obj0X
         rts
 
-StoreSelect_tbl:
+StoreSubmodes:
         .byte   $0D, $0E, $0F, $10, $11, $12
 
 ; -----------------------------------------------------------------------------
 ; StoreSelect
 StoreSelect:
         ldx     menuIndex
-        lda     StoreSelect_tbl,x
+        lda     StoreSubmodes,x
         sta     submode
         sta     screenDone
         lda     #MODE_SETUP
@@ -1991,8 +1991,8 @@ CheckoutInput:
 ; >>>> UNUSED: no path from RESET, NMI or IRQ reaches this code
 
 ; -----------------------------------------------------------------------------
-; unused_rts_B12B
-unused_rts_B12B:
+; unused_rts1
+unused_rts1:
         rts
 
 ; <<<< end of unused code
@@ -2000,19 +2000,19 @@ unused_rts_B12B:
 ; -----------------------------------------------------------------------------
 ; TitleObjects
 TitleObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<TitleObjects_list
+        lda     #<TitleObjectsList
         sta     ptr0
-        lda     #>TitleObjects_list
+        lda     #>TitleObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-TitleObjects_list:
+TitleObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 180, 175
         object  SPR_POINTER, 0, 0, 12, 102
@@ -2020,24 +2020,24 @@ TitleObjects_list:
 ; -----------------------------------------------------------------------------
 ; ContinueYNObjects
 ContinueYNObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<ContinueYNObjects_list
+        lda     #<ContinueYNObjectsList
         sta     ptr0
-        lda     #>ContinueYNObjects_list
+        lda     #>ContinueYNObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-ContinueYNObjects_list:
+ContinueYNObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 212, 202
         object  OBJ_OFF, 0, 0, 212, 200
 
-TitleInput_tbl:
+TitleCursorY:
         .byte   $66, $76, $86, $96
 
 ; -----------------------------------------------------------------------------
@@ -2091,17 +2091,17 @@ TitleInput:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     TitleInput_tbl,x
+        lda     TitleCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
 @exit:
         rts
 
-TitleSelect_tbl:
+TitleSubmodes:
         .byte   $05, $01, $02
 
-TitleSelect_tbl2:
+TitleSubmodesNoSave:
         .byte   $FF, $01, $02, $05
 
 ; -----------------------------------------------------------------------------
@@ -2110,7 +2110,7 @@ TitleSelect:
         lda     hasSave
         beq     @skip1
         ldx     menuIndex
-        lda     TitleSelect_tbl2,x
+        lda     TitleSubmodesNoSave,x
         cmp     #$FF
         bne     @skip2
         sta     screenDone
@@ -2118,7 +2118,7 @@ TitleSelect:
         jmp     @exit
 @skip1:
         ldx     menuIndex
-        lda     TitleSelect_tbl,x
+        lda     TitleSubmodes,x
 @skip2:
         sta     submode
         sta     screenDone
@@ -2127,21 +2127,21 @@ TitleSelect:
 @exit:
         rts
 
-StartMonthSelect_tbl:
+StartMonthSubmodes:
         .byte   $0A, $0A, $0A, $0A, $0A, $09
 
-StartMonthSelect_tbl2:
+StartMonthWeather:
         .byte   $01, $02, $02, $03, $03
 
 ; -----------------------------------------------------------------------------
 ; StartMonthSelect
 StartMonthSelect:
         ldx     menuIndex
-        lda     StartMonthSelect_tbl,x
+        lda     StartMonthSubmodes,x
         sta     submode
         cpx     #$05
         beq     @skip1
-        lda     StartMonthSelect_tbl2,x
+        lda     StartMonthWeather,x
         sta     weather
         lda     StartDays,x
         sta     dayOfYear
@@ -2305,19 +2305,19 @@ LearnPointsInput3:
 ; -----------------------------------------------------------------------------
 ; NameLeaderObjects
 NameLeaderObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<NameLeaderObjects_list
+        lda     #<NameLeaderObjectsList
         sta     ptr0
-        lda     #>NameLeaderObjects_list
+        lda     #>NameLeaderObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-NameLeaderObjects_list:
+NameLeaderObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 120, 156
         object  OBJ_OFF, 0, 0, 32, 40
@@ -2325,19 +2325,19 @@ NameLeaderObjects_list:
 ; -----------------------------------------------------------------------------
 ; ContinueGameObjects
 ContinueGameObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<ContinueGameObjects_list
+        lda     #<ContinueGameObjectsList
         sta     ptr0
-        lda     #>ContinueGameObjects_list
+        lda     #>ContinueGameObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-ContinueGameObjects_list:
+ContinueGameObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 132, 106
         object  OBJ_OFF, 0, 0, 132, 102
@@ -2390,24 +2390,24 @@ ContinueGameInput:
 ; -----------------------------------------------------------------------------
 ; OccupationObjects
 OccupationObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<OccupationObjects_list
+        lda     #<OccupationObjectsList
         sta     ptr0
-        lda     #>OccupationObjects_list
+        lda     #>OccupationObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-OccupationObjects_list:
+OccupationObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 170, 184
         object  SPR_POINTER, 0, 0, 12, 110
 
-OccupationInput_tbl:
+OccupationCursorY:
         .byte   $6E, $7E, $8E, $9E
 
 ; -----------------------------------------------------------------------------
@@ -2455,14 +2455,14 @@ OccupationInput:
         lda     #SND_CURSOR
         jsr     j_PlaySound
         ldx     menuIndex
-        lda     OccupationInput_tbl,x
+        lda     OccupationCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
 @exit:
         rts
 
-OccupationSelect_tbl:
+OccupationSubmodes:
         .byte   $06, $06, $06, $07
 
 ; -----------------------------------------------------------------------------
@@ -2470,7 +2470,7 @@ OccupationSelect_tbl:
 OccupationSelect:
         ldx     menuIndex
         stx     occupation
-        lda     OccupationSelect_tbl,x
+        lda     OccupationSubmodes,x
         sta     submode
         sta     screenDone
         lda     #MODE_SETUP
@@ -2548,24 +2548,24 @@ NameLeaderInput:
 ; -----------------------------------------------------------------------------
 ; StartMonthObjects
 StartMonthObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<StartMonthObjects_list
+        lda     #<StartMonthObjectsList
         sta     ptr0
-        lda     #>StartMonthObjects_list
+        lda     #>StartMonthObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-StartMonthObjects_list:
+StartMonthObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 172, 159
         object  SPR_POINTER, 0, 0, 20, 102
 
-StartMonthInput_tbl:
+StartMonthCursorY:
         .byte   $66, $6E, $76, $7E, $86, $8E
 
 ; -----------------------------------------------------------------------------
@@ -2613,7 +2613,7 @@ StartMonthInput:
         lda     #SND_CURSOR
         jsr     j_PlaySound
         ldx     menuIndex
-        lda     StartMonthInput_tbl,x
+        lda     StartMonthCursorY,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -2751,19 +2751,19 @@ DrawStoreDate:
 ; -----------------------------------------------------------------------------
 ; MattHelloObjects
 MattHelloObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattHelloObjects_list
+        lda     #<MattHelloObjectsList
         sta     ptr0
-        lda     #>MattHelloObjects_list
+        lda     #>MattHelloObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattHelloObjects_list:
+MattHelloObjectsList:
         .byte   2
         object  OBJ_OFF, 0, 1, 170, 191
         object  SPR_MATT, 0, 0, 8, 64
@@ -2771,19 +2771,19 @@ MattHelloObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattStoreObjects
 MattStoreObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattStoreObjects_list
+        lda     #<MattStoreObjectsList
         sta     ptr0
-        lda     #>MattStoreObjects_list
+        lda     #>MattStoreObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattStoreObjects_list:
+MattStoreObjectsList:
         .byte   3
         object  SPR_DIGIT, 0, 1, 170, 191
         object  SPR_MATT, 0, 0, 8, 64
@@ -2792,19 +2792,19 @@ MattStoreObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattOxenObjects
 MattOxenObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattOxenObjects_list
+        lda     #<MattOxenObjectsList
         sta     ptr0
-        lda     #>MattOxenObjects_list
+        lda     #>MattOxenObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattOxenObjects_list:
+MattOxenObjectsList:
         .byte   3
         object  SPR_DIGIT, 0, 0, 114, 112
         object  SPR_MATT, 0, 0, 8, 64
@@ -2813,19 +2813,19 @@ MattOxenObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattFoodObjects
 MattFoodObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattFoodObjects_list
+        lda     #<MattFoodObjectsList
         sta     ptr0
-        lda     #>MattFoodObjects_list
+        lda     #>MattFoodObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattFoodObjects_list:
+MattFoodObjectsList:
         .byte   6
         object  SPR_CURSOR, 0, 5, 132, 170
         object  SPR_MATT, 0, 0, 8, 64
@@ -2837,19 +2837,19 @@ MattFoodObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattClothingObjects
 MattClothingObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattClothingObjects_list
+        lda     #<MattClothingObjectsList
         sta     ptr0
-        lda     #>MattClothingObjects_list
+        lda     #>MattClothingObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattClothingObjects_list:
+MattClothingObjectsList:
         .byte   4
         object  SPR_CURSOR, 0, 3, 132, 154
         object  SPR_MATT, 0, 0, 8, 64
@@ -2859,19 +2859,19 @@ MattClothingObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattAmmoObjects
 MattAmmoObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattAmmoObjects_list
+        lda     #<MattAmmoObjectsList
         sta     ptr0
-        lda     #>MattAmmoObjects_list
+        lda     #>MattAmmoObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattAmmoObjects_list:
+MattAmmoObjectsList:
         .byte   4
         object  SPR_CURSOR, 0, 3, 132, 138
         object  SPR_MATT, 0, 0, 8, 64
@@ -2881,19 +2881,19 @@ MattAmmoObjects_list:
 ; -----------------------------------------------------------------------------
 ; MattPartsObjects
 MattPartsObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<MattPartsObjects_list
+        lda     #<MattPartsObjectsList
         sta     ptr0
-        lda     #>MattPartsObjects_list
+        lda     #>MattPartsObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-MattPartsObjects_list:
+MattPartsObjectsList:
         .byte   3
         object  SPR_CURSOR, 0, 0, 132, 154
         object  SPR_MATT, 0, 0, 8, 64
@@ -3149,9 +3149,9 @@ DrawMoneyInline:
 @skip2:
         jsr     DrawInlineL5
 @join2:
-        lda     #<DrawMoneyInline_tbl
+        lda     #<GlyphTilesDot
         sta     glyphEntry
-        lda     #>DrawMoneyInline_tbl
+        lda     #>GlyphTilesDot
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -3199,9 +3199,9 @@ DrawMoneyInline:
         lda     mapPtrHi
         adc     #$00
         sta     mapPtrHi
-        lda     #<DrawMoneyInline_tbl
+        lda     #<GlyphTilesDot
         sta     glyphEntry
-        lda     #>DrawMoneyInline_tbl
+        lda     #>GlyphTilesDot
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -3384,7 +3384,7 @@ unused_StoreDemoKeys:
         sta     demoStep
 @loop1:
         ldx     demoStep
-        lda     OxenDemoKeys_tbl,x
+        lda     DemoKeysOxen,x
         sta     joy
         lda     #$00
         sta     joyPrev
@@ -3400,7 +3400,7 @@ unused_StoreDemoKeys:
 
 ; <<<< end of unused code
 
-OxenDemoKeys_tbl:
+DemoKeysOxen:
         .byte   $08, $10
 
 ; -----------------------------------------------------------------------------
@@ -3412,7 +3412,7 @@ OxenDemoKeys:
         sta     demoStep
 @loop1:
         ldx     demoStep
-        lda     OxenDemoKeys_tbl,x
+        lda     DemoKeysOxen,x
         sta     joy
         lda     #$00
         sta     joyPrev

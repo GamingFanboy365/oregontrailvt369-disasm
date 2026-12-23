@@ -195,8 +195,8 @@ Scr_RiverFord:
         jsr     FordObjects
         jsr     j_UpdateSprites
         jsr     ShowScreen
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     AnimateCrossing
         jsr     ClearMsgBuf
@@ -232,8 +232,8 @@ Scr_RiverCaulk:
         jsr     CaulkObjects
         jsr     j_UpdateSprites
         jsr     ShowScreen
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     AnimateCrossing
         jsr     ClearMsgBuf
@@ -326,8 +326,8 @@ Scr_RiverFerry:
         jsr     FerryObjects
         jsr     j_UpdateSprites
         jsr     ShowScreen
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     AnimateCrossing
         jsr     ClearMsgBuf
@@ -368,8 +368,8 @@ Scr_RaftColumbia:
         sta     rockPtr
         lda     #>RockTable
         sta     rockPtrHi
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
 @loop1:
         jsr     j_WaitFrame
@@ -422,21 +422,21 @@ RiverInput:
 @exit:
         rts
 
-RiverMenuSelect5_tbl:
+RiverSubmodes5:
         .byte   $08, $09, $0A, $0B, $07
 
 ; -----------------------------------------------------------------------------
 ; RiverMenuSelect5
 RiverMenuSelect5:
         ldx     menuIndex
-        lda     RiverMenuSelect5_tbl,x
+        lda     RiverSubmodes5,x
         sta     submode
         sta     screenDone
         lda     #MODE_LANDMARK
         sta     mode
         rts
 
-RiverMenuInput5_tbl:
+RiverCursorY5:
         .byte   $6E, $76, $86, $8E, $9E
 
 ; -----------------------------------------------------------------------------
@@ -475,7 +475,7 @@ RiverMenuInput5:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     RiverMenuInput5_tbl,x
+        lda     RiverCursorY5,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -484,21 +484,21 @@ RiverMenuInput5:
 @exit:
         rts
 
-RiverMenuSelect4_tbl:
+RiverSubmodes4:
         .byte   $08, $09, $0B, $07
 
 ; -----------------------------------------------------------------------------
 ; RiverMenuSelect4
 RiverMenuSelect4:
         ldx     menuIndex
-        lda     RiverMenuSelect4_tbl,x
+        lda     RiverSubmodes4,x
         sta     submode
         sta     screenDone
         lda     #MODE_LANDMARK
         sta     mode
         rts
 
-RiverMenuInput4_tbl:
+RiverCursorY4:
         .byte   $6E, $76, $86, $96
 
 ; -----------------------------------------------------------------------------
@@ -537,7 +537,7 @@ RiverMenuInput4:
         sta     menuIndex
 @join1:
         ldx     menuIndex
-        lda     RiverMenuInput4_tbl,x
+        lda     RiverCursorY4,x
         sta     obj1Y
         inx
         stx     obj0Frame
@@ -656,9 +656,9 @@ DrawRiverWeather:
         asl     a
         asl     a
         clc
-        adc     #$2C
+        adc     #<WeatherNames
         sta     textPtr
-        lda     #$D9
+        lda     #>WeatherNames
         adc     #$00
         sta     textPtrHi
         lda     #$2E
@@ -950,9 +950,9 @@ DrawTenthsFeet:
         lda     mapPtrHi
         adc     #$00
         sta     mapPtrHi
-        lda     #<DrawMoneyInline_tbl
+        lda     #<GlyphTilesDot
         sta     glyphEntry
-        lda     #>DrawMoneyInline_tbl
+        lda     #>GlyphTilesDot
         sta     glyphEntryHi
         ldy     #$00
         lda     (glyphEntry),y
@@ -1012,19 +1012,19 @@ DrawRiverSize2:
 ; -----------------------------------------------------------------------------
 ; FerryAskObjects
 FerryAskObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<FerryAskObjects_list
+        lda     #<FerryAskObjectsList
         sta     ptr0
-        lda     #>FerryAskObjects_list
+        lda     #>FerryAskObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-FerryAskObjects_list:
+FerryAskObjectsList:
         .byte   2
         object  SPR_CURSOR, 0, 0, 104, 138
         object  OBJ_OFF, 0, 0, 104, 136
@@ -1032,19 +1032,19 @@ FerryAskObjects_list:
 ; -----------------------------------------------------------------------------
 ; RiverMenuObjects
 RiverMenuObjects:
-        lda     #$10
+        lda     #<Sprites_common
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<RiverMenuObjects_list
+        lda     #<RiverMenuObjectsList
         sta     ptr0
-        lda     #>RiverMenuObjects_list
+        lda     #>RiverMenuObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-RiverMenuObjects_list:
+RiverMenuObjectsList:
         .byte   2
         object  SPR_DIGIT, 0, 1, 170, 183
         object  SPR_POINTER, 0, 0, 12, 110
@@ -1088,9 +1088,9 @@ FordSafe:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::FordSafe_txt
+        lda     #<Bank39::TxtFordSafe
         sta     ptr0
-        lda     #>Bank39::FordSafe_txt
+        lda     #>Bank39::TxtFordSafe
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -1151,9 +1151,9 @@ FordMuddy:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::FordMuddy_txt
+        lda     #<Bank39::TxtStuckInMud
         sta     ptr0
-        lda     #>Bank39::FordMuddy_txt
+        lda     #>Bank39::TxtStuckInMud
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -1190,16 +1190,16 @@ FordMuddy:
 @exit:
         rts
 
-LoseGoodsFord_txt:
+TxtOverturned:
         .byte   " Your wagon overturned.     "
         .byte   " You lost:                  "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsFord
 LoseGoodsFord:
-        lda     #<LoseGoodsFord_txt
+        lda     #<TxtOverturned
         sta     ptr0
-        lda     #>LoseGoodsFord_txt
+        lda     #>TxtOverturned
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -1273,9 +1273,9 @@ LoseClothing:
 @skip4:
         sta     msgBuf,x
         inx
-        lda     #<LoseClothing_txt
+        lda     #<TxtLoseClothing
         sta     ptr0
-        lda     #>LoseClothing_txt
+        lda     #>TxtLoseClothing
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1291,7 +1291,7 @@ LoseClothing:
         sta     clothing
         rts
 
-LoseClothing_txt:
+TxtLoseClothing:
         .byte   " set(s) of clothing "
 
 ; -----------------------------------------------------------------------------
@@ -1365,9 +1365,9 @@ LoseBullets:
 @skip6:
         sta     msgBuf,x
         inx
-        lda     #<LoseBullets_txt
+        lda     #<TxtLoseBullets
         sta     ptr0
-        lda     #>LoseBullets_txt
+        lda     #>TxtLoseBullets
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1386,7 +1386,7 @@ LoseBullets:
         sta     bulletsHi
         rts
 
-LoseBullets_txt:
+TxtLoseBullets:
         .byte   " Bullet(s)          "
 
 ; -----------------------------------------------------------------------------
@@ -1406,7 +1406,7 @@ MaybeLoseBullets:
 @exit:
         rts
 
-LoseWheels_txt:
+TxtLoseWheels:
         .byte   " wagon wheel(s)     "
 
 ; -----------------------------------------------------------------------------
@@ -1437,9 +1437,9 @@ LoseWheels:
         lda     DigitChars,y
         sta     msgBuf,x
         inx
-        lda     #<LoseWheels_txt
+        lda     #<TxtLoseWheels
         sta     ptr0
-        lda     #>LoseWheels_txt
+        lda     #>TxtLoseWheels
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1470,7 +1470,7 @@ MaybeLoseWheels:
 @exit:
         rts
 
-LoseAxles_txt:
+TxtLoseAxles:
         .byte   " wagon axle(s)      "
 
 ; -----------------------------------------------------------------------------
@@ -1501,9 +1501,9 @@ LoseAxles:
         lda     DigitChars,y
         sta     msgBuf,x
         inx
-        lda     #<LoseAxles_txt
+        lda     #<TxtLoseAxles
         sta     ptr0
-        lda     #>LoseAxles_txt
+        lda     #>TxtLoseAxles
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1534,7 +1534,7 @@ MaybeLoseAxles:
 @exit:
         rts
 
-LoseTongues_txt:
+TxtLoseTongues:
         .byte   " wagon tongue(s)    "
 
 ; -----------------------------------------------------------------------------
@@ -1565,9 +1565,9 @@ LoseTongues:
         lda     DigitChars,y
         sta     msgBuf,x
         inx
-        lda     #<LoseTongues_txt
+        lda     #<TxtLoseTongues
         sta     ptr0
-        lda     #>LoseTongues_txt
+        lda     #>TxtLoseTongues
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1654,9 +1654,9 @@ LoseFood:
 @skip6:
         sta     msgBuf,x
         inx
-        lda     #<LoseFood_txt
+        lda     #<TxtLoseFood
         sta     ptr0
-        lda     #>LoseFood_txt
+        lda     #>TxtLoseFood
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -1675,7 +1675,7 @@ LoseFood:
         sta     foodHi
         rts
 
-LoseFood_txt:
+TxtLoseFood:
         .byte   " pound(s) of food.  "
 
 ; -----------------------------------------------------------------------------
@@ -1786,9 +1786,9 @@ FordRough:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::FordRough_txt
+        lda     #<Bank39::TxtFordRough
         sta     ptr0
-        lda     #>Bank39::FordRough_txt
+        lda     #>Bank39::TxtFordRough
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -1816,16 +1816,16 @@ FordRough:
         jsr     DrawTextBox
         rts
 
-LoseGoodsDeep_txt:
+TxtTooDeep:
         .byte   " The river is too deep to   "
         .byte   " ford. You lose:            "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsDeep
 LoseGoodsDeep:
-        lda     #<LoseGoodsDeep_txt
+        lda     #<TxtTooDeep
         sta     ptr0
-        lda     #>LoseGoodsDeep_txt
+        lda     #>TxtTooDeep
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -1882,7 +1882,7 @@ FordTooDeep:
 @exit:
         rts
 
-DrownMember_txt:
+TxtDrowned:
         .byte   " (drowned)      "
 
 ; -----------------------------------------------------------------------------
@@ -1904,7 +1904,7 @@ MaybeDrown:
 @exit:
         rts
 
-DrownMember_tbl:
+DrownedIndent:
         .byte   $0A, $08, $08, $07, $07, $06, $06, $05, $05, $04, $04
 
 ; -----------------------------------------------------------------------------
@@ -1922,7 +1922,7 @@ DrownMember:
         lda     nameLen,x
         sta     textLen
         tay
-        lda     DrownMember_tbl,y
+        lda     DrownedIndent,y
         clc
         adc     ptr1
         sta     ptr1
@@ -1950,9 +1950,9 @@ DrownMember:
         lda     ptr1Hi
         adc     #$00
         sta     ptr1Hi
-        lda     #<DrownMember_txt
+        lda     #<TxtDrowned
         sta     ptr0
-        lda     #>DrownMember_txt
+        lda     #>TxtDrowned
         sta     ptr0Hi
         ldy     #$00
 @loop2:
@@ -1964,7 +1964,7 @@ DrownMember:
         jsr     RemoveVictim
         rts
 
-LoseOxen_txt:
+TxtLoseOxen:
         .byte   " ox(en)             "
 
 ; -----------------------------------------------------------------------------
@@ -2032,9 +2032,9 @@ LoseOxen:
 @skip4:
         sta     msgBuf,x
         inx
-        lda     #<LoseOxen_txt
+        lda     #<TxtLoseOxen
         sta     ptr0
-        lda     #>LoseOxen_txt
+        lda     #>TxtLoseOxen
         sta     ptr0Hi
         ldy     #$00
 @loop1:
@@ -2050,16 +2050,16 @@ LoseOxen:
         sta     oxen
         rts
 
-LoseGoodsSwamped_txt:
+TxtSwamped:
         .byte   " Your wagon became swamped. "
         .byte   " You lost:                  "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsSwamped
 LoseGoodsSwamped:
-        lda     #<LoseGoodsSwamped_txt
+        lda     #<TxtSwamped
         sta     ptr0
-        lda     #>LoseGoodsSwamped_txt
+        lda     #>TxtSwamped
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2166,9 +2166,9 @@ CaulkTooShallow:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::CaulkTooShallow_txt
+        lda     #<Bank39::TxtTooShallow
         sta     ptr0
-        lda     #>Bank39::CaulkTooShallow_txt
+        lda     #>Bank39::TxtTooShallow
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2206,9 +2206,9 @@ CaulkSafe:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::CaulkSafe_txt
+        lda     #<Bank39::TxtCaulkSafe
         sta     ptr0
-        lda     #>Bank39::CaulkSafe_txt
+        lda     #>Bank39::TxtCaulkSafe
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2235,16 +2235,16 @@ CaulkSafe:
         jsr     DrawTextBox
         rts
 
-LoseGoodsTipped_txt:
+TxtTipped:
         .byte   " Your wagon tipped.         "
         .byte   " You lost:                  "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsTipped
 LoseGoodsTipped:
-        lda     #<LoseGoodsTipped_txt
+        lda     #<TxtTipped
         sta     ptr0
-        lda     #>LoseGoodsTipped_txt
+        lda     #>TxtTipped
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2372,9 +2372,9 @@ FerrySafe:
         lda     #$39
         sta     VT_PRG8000
         sta     bank8000
-        lda     #<Bank39::FerrySafe_txt
+        lda     #<Bank39::TxtFerrySafe
         sta     ptr0
-        lda     #>Bank39::FerrySafe_txt
+        lda     #>Bank39::TxtFerrySafe
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2401,16 +2401,16 @@ FerrySafe:
         jsr     DrawTextBox
         rts
 
-LoseGoodsFerry_txt:
+TxtFerrySank:
         .byte   " Your wagon sank.           "
         .byte   " You lost:                  "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsFerry
 LoseGoodsFerry:
-        lda     #<LoseGoodsFerry_txt
+        lda     #<TxtFerrySank
         sta     ptr0
-        lda     #>LoseGoodsFerry_txt
+        lda     #>TxtFerrySank
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -2652,19 +2652,19 @@ RollFerryWait:
 ; -----------------------------------------------------------------------------
 ; FordObjects
 FordObjects:
-        lda     #$15
+        lda     #<Sprites_river
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<FordObjects_list
+        lda     #<FordObjectsList
         sta     ptr0
-        lda     #>FordObjects_list
+        lda     #>FordObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-FordObjects_list:
+FordObjectsList:
         .byte   3
         object  SPR_RIVER, 0, 0, 88, 76
         object  SPR_RIVER, 1, 0, 84, 107
@@ -2673,19 +2673,19 @@ FordObjects_list:
 ; -----------------------------------------------------------------------------
 ; CaulkObjects
 CaulkObjects:
-        lda     #$15
+        lda     #<Sprites_river
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<CaulkObjects_list
+        lda     #<CaulkObjectsList
         sta     ptr0
-        lda     #>CaulkObjects_list
+        lda     #>CaulkObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-CaulkObjects_list:
+CaulkObjectsList:
         .byte   3
         object  SPR_RIVER, 0, 1, 104, 88
         object  SPR_RIVER, 1, 0, 84, 107
@@ -2694,19 +2694,19 @@ CaulkObjects_list:
 ; -----------------------------------------------------------------------------
 ; FerryObjects
 FerryObjects:
-        lda     #$15
+        lda     #<Sprites_river
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<FerryObjects_list
+        lda     #<FerryObjectsList
         sta     ptr0
-        lda     #>FerryObjects_list
+        lda     #>FerryObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-FerryObjects_list:
+FerryObjectsList:
         .byte   3
         object  SPR_RIVER, 0, 2, 80, 76
         object  SPR_RIVER, 1, 0, 84, 107
@@ -2749,19 +2749,19 @@ BlankScreen6:
 ; -----------------------------------------------------------------------------
 ; RaftObjects
 RaftObjects:
-        lda     #$15
+        lda     #<Sprites_river
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<RaftObjects_list
+        lda     #<RaftObjectsList
         sta     ptr0
-        lda     #>RaftObjects_list
+        lda     #>RaftObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-RaftObjects_list:
+RaftObjectsList:
         .byte   9
         object  SPR_RAFT, 0, 0, 116, 90
         object  SPR_RAFT, 1, 0, 96, 48
@@ -3115,8 +3115,8 @@ RaftHitShore:
         jsr     UploadTileMap
         jsr     WaitEnterRiver
         jsr     RaftRestoreMap
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     RaftShowObjects
         lda     #$74
@@ -3129,16 +3129,16 @@ RaftHitShore:
         sta     raftDir
         rts
 
-LoseGoodsShore_txt:
+TxtRaftShore:
         .byte   " The raft has hit the shore."
         .byte   " You have lost:             "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsShore
 LoseGoodsShore:
-        lda     #<LoseGoodsShore_txt
+        lda     #<TxtRaftShore
         sta     ptr0
-        lda     #>LoseGoodsShore_txt
+        lda     #>TxtRaftShore
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -3164,14 +3164,14 @@ LoseGoodsShore:
 ; -----------------------------------------------------------------------------
 ; RaftRestoreMap
 RaftRestoreMap:
-        lda     #$25
+        lda     #^Map_raft
         sta     dataBank
         lda     dataBank
         sta     VT_PRG8000
         sta     bank8000
-        lda     #$00
+        lda     #<.loword(Map_raft)
         sta     mapSrc
-        lda     #$98
+        lda     #>.loword(Map_raft)
         sta     mapSrcHi
         lda     #<tileMap
         sta     copyDst
@@ -3274,16 +3274,16 @@ RaftMissedLanding:
         jsr     j_UpdateSprites
         rts
 
-LoseGoodsMissed_txt:
+TxtRaftMissed:
         .byte   " You missed the landing.    "
         .byte   " You have lost:             "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsMissed
 LoseGoodsMissed:
-        lda     #<LoseGoodsMissed_txt
+        lda     #<TxtRaftMissed
         sta     ptr0
-        lda     #>LoseGoodsMissed_txt
+        lda     #>TxtRaftMissed
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -3334,8 +3334,8 @@ RaftHitRock:
         jsr     WaitEnterRiver
         jmp     @exit
 @skip1:
-        lda     #$11
-        ora     #$20
+        lda     #SND_RIVER
+        ora     #SND_LOOP
         jsr     j_PlaySound
         jsr     RaftShowObjects
         lda     #$74
@@ -3346,16 +3346,16 @@ RaftHitRock:
 @exit:
         rts
 
-LoseGoodsRock_txt:
+TxtRaftRock:
         .byte   " The raft has hit a rock.   "
         .byte   " You have lost:             "
 
 ; -----------------------------------------------------------------------------
 ; LoseGoodsRock
 LoseGoodsRock:
-        lda     #<LoseGoodsRock_txt
+        lda     #<TxtRaftRock
         sta     ptr0
-        lda     #>LoseGoodsRock_txt
+        lda     #>TxtRaftRock
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00
@@ -3468,7 +3468,7 @@ RaftShowObjects:
         bcc     @loop1
         rts
 
-RaftEveryoneDied_txt:
+TxtEveryoneDied:
         .byte   "  Everyone in the party     "
         .byte   "  has died.                 "
 
@@ -3477,9 +3477,9 @@ RaftEveryoneDied_txt:
 RaftEveryoneDied:
         jsr     ClearMsgBuf
         jsr     DrawBox2
-        lda     #<RaftEveryoneDied_txt
+        lda     #<TxtEveryoneDied
         sta     ptr0
-        lda     #>RaftEveryoneDied_txt
+        lda     #>TxtEveryoneDied
         sta     ptr0Hi
         ldy     #$00
         ldx     #$00

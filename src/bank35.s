@@ -177,10 +177,10 @@ HuntInit:
         sta     hunterStep
         sta     bgPalBuf
         sta     bgPalBuf1
-        sta     $0402
-        sta     $0403
-        sta     $0404
-        sta     $0405
+        sta     bgPalBuf1+1
+        sta     bgPalBuf1+2
+        sta     bgPalBuf1+3
+        sta     bgPalBuf1+4
         sta     spawnTimer
         sta     animalTimer
         rts
@@ -188,19 +188,19 @@ HuntInit:
 ; -----------------------------------------------------------------------------
 ; HuntObjects
 HuntObjects:
-        lda     #$17
+        lda     #<Sprites_hunt
         sta     sprTileBase
         lda     #$00
         sta     sprTileBaseHi
-        lda     #<HuntObjects_list
+        lda     #<HuntObjectsList
         sta     ptr0
-        lda     #>HuntObjects_list
+        lda     #>HuntObjectsList
         sta     ptr0Hi
         ldx     #$00
         jsr     j_LoadObjects
         rts
 
-HuntObjects_list:
+HuntObjectsList:
         .byte   6
         object  SPR_HUNTER, 0, 0, 178, 199
         object  OBJ_OFF, 12, 0, 178, 199
@@ -2039,70 +2039,70 @@ SceneryTables:
         .word   SceneryType0, SceneryType1, SceneryType2, SceneryType3, SceneryType4, SceneryType5
 
 SceneryType0:
-        .word   Scenery_B19F, Scenery_B1BF, Scenery_B1D5, Scenery_B19F
+        .word   Scenery0_0, Scenery0_1, Scenery0_2, Scenery0_0
 
 SceneryType1:
-        .word   Scenery_B154, Scenery_B16E, Scenery_B184, Scenery_B154
+        .word   Scenery1_0, Scenery1_1, Scenery1_2, Scenery1_0
 
 SceneryType2:
-        .word   Scenery_B104, Scenery_B112, Scenery_B120, Scenery_B104
+        .word   Scenery2_0, Scenery2_1, Scenery2_2, Scenery2_0
 
 SceneryType3:
-        .word   Scenery_B12C, Scenery_B149, Scenery_B12C, Scenery_B149
+        .word   Scenery3_0, Scenery3_1, Scenery3_0, Scenery3_1
 
 SceneryType4:
-        .word   Scenery_B137, Scenery_B137, Scenery_B137, Scenery_B137
+        .word   Scenery4_0, Scenery4_0, Scenery4_0, Scenery4_0
 
 SceneryType5:
-        .word   Scenery_B0E5, Scenery_B0F6, Scenery_B0E5, Scenery_B0F6
+        .word   Scenery5_0, Scenery5_1, Scenery5_0, Scenery5_1
 
-Scenery_B0E5:
+Scenery5_0:
         .byte   5, 3
         .byte   $00, $01, $02, $03, $00
         .byte   $06, $07, $08, $09, $0A
         .byte   $0F, $10, $11, $12, $13
 
-Scenery_B0F6:
+Scenery5_1:
         .byte   4, 3
         .byte   $01, $04, $05, $00
         .byte   $0B, $0C, $0D, $0E
         .byte   $14, $15, $16, $17
 
-Scenery_B104:
+Scenery2_0:
         .byte   6, 2
         .byte   $23, $24, $25, $26, $27, $28
         .byte   $3B, $3C, $3D, $3E, $3F, $40
 
-Scenery_B112:
+Scenery2_1:
         .byte   6, 2
         .byte   $29, $2A, $2B, $2C, $2D, $00
         .byte   $41, $42, $43, $44, $45, $46
 
-Scenery_B120:
+Scenery2_2:
         .byte   5, 2
         .byte   $2E, $2F, $30, $00, $00
         .byte   $47, $48, $49, $4A, $4B
 
-Scenery_B12C:
+Scenery3_0:
         .byte   3, 3
         .byte   $1A, $1B, $1C
         .byte   $31, $32, $33
         .byte   $4C, $4D, $4E
 
-Scenery_B137:
+Scenery4_0:
         .byte   4, 4
         .byte   $00, $18, $19, $00
         .byte   $1D, $1E, $1F, $00
         .byte   $34, $35, $36, $37
         .byte   $4F, $50, $51, $52
 
-Scenery_B149:
+Scenery3_1:
         .byte   3, 3
         .byte   $20, $21, $22
         .byte   $38, $39, $3A
         .byte   $53, $54, $55
 
-Scenery_B154:
+Scenery1_0:
         .byte   4, 6
         .byte   $00, $56, $57, $00
         .byte   $00, $5A, $5B, $00
@@ -2111,7 +2111,7 @@ Scenery_B154:
         .byte   $9E, $9F, $A0, $A1
         .byte   $00, $B8, $B9, $BA
 
-Scenery_B16E:
+Scenery1_1:
         .byte   4, 5
         .byte   $00, $5C, $5D, $00
         .byte   $6F, $70, $71, $00
@@ -2119,7 +2119,7 @@ Scenery_B16E:
         .byte   $A2, $A3, $A4, $A5
         .byte   $BB, $BC, $BD, $BE
 
-Scenery_B184:
+Scenery1_2:
         .byte   5, 5
         .byte   $00, $5E, $00, $00, $00
         .byte   $72, $73, $00, $74, $00
@@ -2127,7 +2127,7 @@ Scenery_B184:
         .byte   $A6, $A7, $A8, $A9, $AA
         .byte   $BF, $C0, $C1, $C2, $C3
 
-Scenery_B19F:
+Scenery0_0:
         .byte   5, 6
         .byte   $00, $58, $59, $00, $00
         .byte   $5F, $60, $61, $62, $00
@@ -2136,7 +2136,7 @@ Scenery_B19F:
         .byte   $AB, $AC, $AD, $AE, $00
         .byte   $00, $C4, $C5, $00, $00
 
-Scenery_B1BF:
+Scenery0_1:
         .byte   4, 5
         .byte   $63, $64, $65, $66
         .byte   $7A, $7B, $7C, $7D
@@ -2144,7 +2144,7 @@ Scenery_B1BF:
         .byte   $AF, $B0, $B1, $B2
         .byte   $00, $C6, $C7, $00
 
-Scenery_B1D5:
+Scenery0_2:
         .byte   5, 5
         .byte   $67, $68, $69, $6A, $00
         .byte   $7E, $7F, $80, $81, $82

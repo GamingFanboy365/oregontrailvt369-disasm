@@ -11,8 +11,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHA1 = '257ebc03f333bebebd4bc6ac54f9a057eaa186cf'
-AUTO_CODE = re.compile(r'^(sub|unused|L)_[0-9A-F]{4,5}$')
-AUTO_DATA = re.compile(r'_(tbl|txt|list)\d*$')
+AUTO_CODE = re.compile(r'_[0-9A-F]{4,5}$')              # still carries an address
+AUTO_DATA = re.compile(r'_(tbl|txt|list)\d*$|_[0-9A-F]{4,5}$')
 BEGIN, END = '<!-- status:begin -->', '<!-- status:end -->'
 
 
