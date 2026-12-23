@@ -32,7 +32,7 @@ struct Config {
 };
 #define config ((const struct Config *)CONFIG_ADDR)
 
-extern u8 ram[], vram[], pal[], oam[], reg20[], reg41[], eeprom[], joyState;
+extern u8 ram[], vram[], pal[], oam[], reg20[], reg41[], eeprom[], joyState, joyDiagonal;
 extern u8 mapDirty, palDirty, oamDirty, eepromDirty, soundCommand, soundPending, statusVblank, pictureOff;
 extern volatile u8 vblankFlag;
 

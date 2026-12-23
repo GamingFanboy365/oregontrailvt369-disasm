@@ -18,6 +18,9 @@ compiled (`port/gba/engine.bin`), and the screen layouts.
 | Start, Select | ENTER, WAGON |
 | R, L | Y, N |
 
+In the hunt, the D-pad walks and aims in eight directions (the original has extra
+buttons for the diagonals), and A shoots, also while walking.
+
 On the map, Left and Right scroll as in the original, and Up and Down move the
 picture too. For the factory test, hold L + Up while switching on.
 

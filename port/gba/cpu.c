@@ -12,7 +12,7 @@ u8 pal[0x400] EWRAM ALIGN4;     /* 512 colours, red in the high bits */
 u8 oam[0x200] EWRAM ALIGN4;
 u8 reg20[256] EWRAM, reg41[256] EWRAM;
 u8 eeprom[512] EWRAM;
-u8 joyState;
+u8 joyState, joyDiagonal;
 u8 mapDirty, palDirty, oamDirty, eepromDirty;
 volatile u8 vblankFlag;
 u8 statusVblank;
@@ -130,7 +130,8 @@ IWRAM ARMCODE static u32 ioRead(u32 a) {
         u32 r = a & 255;
         if (r == 0x4B) return (prAnswer >> (8 - prBit) & 1) << 4;
         if (r == 0x53) return (reg41[0x53] & 7) | 0x70 | (eeOut & eeSda ? 8 : 0);
-        if (r == 0x4F || r == 0xEB) return 0xFF;
+        if (r == 0x4F) return ~(joyDiagonal & 0x0F) << 5 | 0x1F;     /* the diagonal buttons, low = pressed */
+        if (r == 0xEB) return ~(joyDiagonal >> 4) << 6 | 0x3F;
         if (r == 0x36) return 0;            /* the divider is always ready */
         return reg41[r];
     }

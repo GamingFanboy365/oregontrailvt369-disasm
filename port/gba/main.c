@@ -231,6 +231,9 @@ static void show(void) {
 /* --- buttons ------------------------------------------------------------ */
 
 enum { KEY_RIGHT = 1, KEY_LEFT = 2, KEY_DOWN = 4, KEY_UP = 8, KEY_ENTER = 16, KEY_WAGON = 32, KEY_N = 64, KEY_Y = 128 };
+/* the four diagonal buttons, as cpu.c reports them */
+enum { DIAG_UP_LEFT = 1, DIAG_UP_RIGHT = 2, DIAG_DOWN_LEFT = 16, DIAG_DOWN_RIGHT = 32 };
+enum { SCREEN_HUNT = 23, SCREEN_RAFT = 27 };
 
 /* is "<Y/N>" on the screen? */
 static int asksYesNo(void) {
@@ -242,10 +245,30 @@ static int asksYesNo(void) {
     return 0;
 }
 
-/* The game wants exactly one button at a time, so the newest one wins. */
+/* Everywhere but in the hunt and on the raft the game wants exactly one button
+ * at a time, so the newest one wins. */
 static void readButtons(void) {
     static u32 old, held;
-    u32 k = ~REG(0x130) & 0x3FF, hit = k & ~old;
+    u32 k = ~REG(0x130) & 0x3FF, hit = k & ~old, screen = ram[config->aScreen];
+    joyDiagonal = 0;
+    if (screen == SCREEN_HUNT) {
+        /* walk in eight directions and shoot at the same time */
+        u32 left = k & 0x20, right = k & 0x10, up = k & 0x40, down = k & 0x80;
+        joyState = (k & 0x009 ? KEY_ENTER : 0) | (k & 0x006 ? KEY_WAGON : 0);
+        if (up && left) joyDiagonal = DIAG_UP_LEFT;
+        else if (up && right) joyDiagonal = DIAG_UP_RIGHT;
+        else if (down && left) joyDiagonal = DIAG_DOWN_LEFT;
+        else if (down && right) joyDiagonal = DIAG_DOWN_RIGHT;
+        else joyState |= up ? KEY_UP : down ? KEY_DOWN : left ? KEY_LEFT : right ? KEY_RIGHT : 0;
+        old = k; held = 0;
+        return;
+    }
+    if (screen == SCREEN_RAFT && k & 0x30) {
+        /* steer for as long as Left or Right is down, whatever else is */
+        joyState = k & 0x20 ? KEY_LEFT : KEY_RIGHT;
+        old &= k; held = k & 0x30;
+        return;
+    }
     old = k;
     if (hit) {
         held = hit & -hit;
