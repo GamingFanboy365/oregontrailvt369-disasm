@@ -43,5 +43,4 @@ void cpuFault(u32 pc, u32 op);
 void soundInit(void);
 void soundPlay(u32 command);
 void soundTick(void);
-void *memset(void *, int, unsigned);
 #endif

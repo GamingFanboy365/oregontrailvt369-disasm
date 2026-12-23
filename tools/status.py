@@ -60,6 +60,10 @@ def main():
                 elif op and op[0] not in '#@$' and m.group(1)[0] != 'b':
                     ram += 1
     with open(ROOT + '/STATUS.md', encoding='utf-8') as f:
+        port = f.read().split('## GBA port')[1]
+    gba_done, gba_all = port.count('- [x]'), port.count('- [x]') + port.count('- [ ]')
+    gba = 100.0 * gba_done / gba_all
+    with open(ROOT + '/STATUS.md', encoding='utf-8') as f:
         check = f.read().split('## Disassembly checklist')[1].split('\n## ')[0]
     done, todo = check.count('- [x]'), check.count('- [ ]')
     named = [c for c in code if not AUTO_CODE.match(c)]
@@ -82,10 +86,10 @@ def main():
             '| Byte-identical to the original | %s |' % ('yes' if same else '**no**'),
             '| Instructions | %d, %d of them unused |' % (ins, unused_ins),
             '| Leftover data nothing refers to | %d places |' % unknown,
-            '| GBA port | not started |']
+            '| GBA port | %d of %d done, see the list below |' % (gba_done, gba_all)]
     replace(ROOT + '/STATUS.md', '\n'.join(out))
-    replace(ROOT + '/README.md', '**Disassembly: %.1f%%** %s  \n**GBA port: 0%%** %s'
-            % (total, bar(total), bar(0)))
+    replace(ROOT + '/README.md', '**Disassembly: %.1f%%** %s  \n**GBA port: %.0f%%** %s'
+            % (total, bar(total), gba, bar(gba)))
     print('disassembly %.1f%%, byte-identical: %s' % (total, same))
 
 

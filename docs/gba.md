@@ -1,0 +1,80 @@
+# Game Boy Advance version
+
+```bash
+python3 tools/gba.py baserom.nes otrail.gba
+```
+
+Python 3.6 or newer is all it takes. The result holds your ROM, so keep it to
+yourself. The repository has no game data in it: only the engine, as source and
+compiled (`port/gba/engine.bin`), and the screen layouts.
+
+## Buttons
+
+| GBA | Original |
+|---|---|
+| D-pad | arrows |
+| A | ENTER; Y while a `<Y/N>` question is on the screen |
+| B | WAGON (size up the situation); N while a `<Y/N>` question is on the screen |
+| Start, Select | ENTER, WAGON |
+| R, L | Y, N |
+
+On the map, Left and Right scroll as in the original, and Up and Down move the
+picture too. For the factory test, hold L + Up while switching on.
+
+The game saves to 32 KiB SRAM through its own "Save and quit". It then switches
+itself off: the screen goes dark, and any button starts it again. The automatic
+power-off after a minute without a button is disabled.
+
+## How it works
+
+| File | |
+|---|---|
+| `port/gba/cpu.c` | runs the original 6502 program from your ROM and stands in for the console's chips: tile maps, sprites, save EEPROM, protection chip, multiplier |
+| `port/gba/main.c` | shows the picture with the GBA's own background and sprites, reads the buttons, saves |
+| `port/gba/sound.c` | sound effects |
+| `port/layout.txt` | which lines of each screen are shown |
+| `tools/gba.py` | puts engine, layouts and ROM together |
+
+So the game itself is not rewritten. It is the original program, and what you
+change in `src/` or `assets/` is in the GBA version after `make gba`.
+
+**Screen layouts.** The original picture is 256x240, the GBA's is 240x160. The
+engine does not shrink it. 8 pixels are cut off at each side, which are empty in
+almost all texts, and each GBA line shows one line of the original, chosen in
+`port/layout.txt`. Letters are 7 pixels high in rows of 8, so all text fits at
+full size: only gaps, frames and artwork lose lines. The hunt and the raft ride
+are shrunk evenly instead, because things move about there, and the map is not
+shrunk at all. Sprites are shrunk like the lines behind them.
+
+**Time saved.** Loops that wait for the next frame are recognised and skipped,
+and so are delays meant for slow chips.
+
+## Sound
+
+The original's sounds are in a separate chip and not in the ROM
+([sound.md](sound.md)). The effects here (cursor, choice, rifle, breakage, river,
+rain, thunder, wagon) are new, simple ones. The landmark tunes are silent.
+
+## Known differences
+
+- Changing screens takes about twice as long as on the original (typically under
+  a second, two seconds for the Top Ten).
+- On-screen text still names the original buttons (ENTER, WAGON).
+- Two texts use the very last column, so they lose a full stop ("You might get a
+  buffalo...") and an exclamation mark ("Poor animals!").
+- Scenes with many sprites can miss a frame now and then.
+
+## Testing
+
+`port/test/gbarun.c` runs the build in mGBA's library without a window. Its `b`
+command plays with random buttons and checks on every screen that no line of any
+letter is missing. It has not been tried on a real GBA yet.
+
+A real GBA refuses cartridges without the boot logo, which is not included. For
+a flash cartridge, copy it from a GBA game you own:
+
+```bash
+python3 tools/gba.py baserom.nes otrail.gba --logo my_game.gba
+```
+
+To change the engine, install `gcc-arm-none-eabi` and run `make engine gba`.

@@ -219,7 +219,7 @@ static void setFlags(u32 p) {
 }
 
 void cpuReset(void) {
-    memset(reg41, 0, sizeof reg41);
+    for (int i = 0; i < 256; i++) reg41[i] = reg20[i] = 0;
     setBank(0, 0); setBank(1, 1); setBank(2, 0x3E); setBank(3, 0x3F);
     reg41[8] = 1;
     cpu.s = 0xFF; cpu.i = 1; cpu.nz = 1;
@@ -400,4 +400,16 @@ IWRAM ARMCODE int cpuRun(int budget) {
     }
     SAVE();
     return 0;
+}
+
+/* the compiler may turn loops into calls to these */
+__attribute__((optimize("no-tree-loop-distribute-patterns"))) void *memset(void *to, int v, unsigned n) {
+    u8 *d = to;
+    while (n--) *d++ = v;
+    return to;
+}
+__attribute__((optimize("no-tree-loop-distribute-patterns"))) void *memcpy(void *to, const void *from, unsigned n) {
+    u8 *d = to; const u8 *s = from;
+    while (n--) *d++ = *s++;
+    return to;
 }

@@ -13,10 +13,12 @@
  *                u mode sub N  run until the game is in this mode, N frames at most
  * RAM=hex gives the GBA address of the game's RAM, MAP=hex the address of mapBuf
  * and TOP=hex the address of faultOp (see engine.map).
+ * WAV=file records the sound (raw 16-bit mono, 32768 Hz).
  * The save goes to OUTPREFIX.sav.
  * Build: cc -O2 -o gbarun port/test/gbarun.c -lmgba    (Debian/Ubuntu: libmgba-dev)
  */
 #include <mgba/core/core.h>
+#include <mgba/core/blip_buf.h>
 #include <mgba/core/log.h>
 #include <mgba-util/vfs.h>
 #include <fcntl.h>
@@ -26,6 +28,15 @@
 static void quiet(struct mLogger *l, int c, enum mLogLevel v, const char *f, va_list a) { (void)l; (void)c; (void)v; (void)f; (void)a; }
 static struct mCore *core;
 static unsigned long font[160];
+
+static FILE *wav;
+
+static void frameDone(void) {
+    short s[4096];
+    int n = blip_read_samples(core->getAudioChannel(core, 0), s, 4096, 0);
+    if (wav) fwrite(s, 2, n, wav);
+    blip_read_samples(core->getAudioChannel(core, 1), s, 4096, 0);
+}
 
 /* the shape of an 8x8 tile, whatever its colours */
 static unsigned long shape(unsigned addr) {
@@ -70,6 +81,9 @@ int main(int argc, char **argv) {
     snprintf(path, sizeof path, "%s.sav", argv[3]);
     core->loadSave(core, VFileOpen(path, O_RDWR | O_CREAT));
     core->reset(core);
+    core->setAudioBufferSize(core, 2048);
+    for (int i = 0; i < 2; i++) blip_set_rates(core->getAudioChannel(core, i), core->frequency(core), 32768);
+    if (getenv("WAV")) wav = fopen(getenv("WAV"), "wb");
     FILE *in = fopen(argv[2], "r");
     long frame = 0;
     while (in && fgets(line, sizeof line, in)) {
@@ -94,7 +108,7 @@ int main(int argc, char **argv) {
                 int hunt = core->busRead8(core, base + 0x4F) == 4;
                 if (n % 40 == 39 || (hunt && n % 10 == 9)) key = keys[(seed >> 16) % (hunt ? 12 : 15)];
                 core->setKeys(core, n % 40 >= 34 || hunt ? key : 0);
-                core->runFrame(core); frame++;
+                core->runFrame(core); frameDone(); frame++;
                 if (core->busRead8(core, fault)) { printf("FAULT frame %ld op %02X\n", frame, core->busRead8(core, fault)); break; }
                 if (n % 40 == 2 && core->busRead16(core, 0x04000000) & 0x100 && !core->busRead8(core, base + 0x4C)) {
                     unsigned o[160], page = core->busRead8(core, offs), at = strtoul(getenv("OFFB"), 0, 16);
@@ -117,7 +131,7 @@ int main(int argc, char **argv) {
         }
         while (n-- > 0) {
             core->setKeys(core, tap && n < 12 ? 0 : k);
-            core->runFrame(core); frame++;
+            core->runFrame(core); frameDone(); frame++;
             unsigned m = core->busRead8(core, base + 0x4F) << 8 | core->busRead8(core, base + 0x50);
             if (m != last) { printf("f%ld mode %u/%u\n", frame, m >> 8, m & 255); last = m; }
             if (um >= 0 && m == (unsigned)(um << 8 | us)) break;

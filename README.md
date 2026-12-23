@@ -5,7 +5,7 @@ A disassembly of The Oregon Trail handheld by Basic Fun, a VT369
 
 <!-- status:begin -->
 **Disassembly: 100.0%** `████████████████████`  
-**GBA port: 0%** `░░░░░░░░░░░░░░░░░░░░`
+**GBA port: 86%** `█████████████████░░░`
 <!-- status:end -->
 
 Details and the to-do list: [STATUS.md](STATUS.md)
@@ -46,6 +46,23 @@ and `text.txt`. `make` puts your edits back into the ROM. Texts and tile sheets 
 grow: the build finds room and the code follows by label. Code can move as well,
 but banks $33 and $3B are full.
 
+## Game Boy Advance version
+
+You need only Python 3 (3.6 or newer) and your ROM, no compiler:
+
+```bash
+python3 tools/gba.py baserom.nes otrail.gba
+```
+
+or, with your own changes to the game in it:
+
+```bash
+make gba
+```
+
+Text keeps its full size on the 240x160 screen. Buttons, limits and how it works:
+[docs/gba.md](docs/gba.md).
+
 ## Contents
 
 | Path | |
@@ -56,7 +73,5 @@ but banks $33 and $3B are full.
 | `src/bank3b.s` | shared library |
 | `src/fixed.s` | fixed banks: kernel, interrupts, drivers, tables |
 | `include/` | RAM map, VT369 registers, constants, macros |
-| `docs/` | [hardware](docs/hardware.md), [ROM map](docs/rom_map.md), [data formats](docs/data_formats.md), [sound](docs/sound.md), [game mechanics](docs/game_mechanics.md), [unused content](docs/unused.md) |
-
-A Game Boy Advance port, with the text laid out again for 240x160 and your ROM
-as the data source, is planned next.
+| `port/` | Game Boy Advance engine and screen layouts |
+| `docs/` | [hardware](docs/hardware.md), [ROM map](docs/rom_map.md), [data formats](docs/data_formats.md), [sound](docs/sound.md), [game mechanics](docs/game_mechanics.md), [unused content](docs/unused.md), [GBA version](docs/gba.md) |

@@ -27,7 +27,7 @@ static int loads;
 static const u16 *lineOffsets;              /* 0: picture is off */
 
 /* one new vertical offset after each line, started again for every picture */
-static void startOffsets(void) {
+ARMCODE static void startOffsets(void) {
     REG(0xBA) = 0;
     if (!lineOffsets) return;
     REG(0x12) = lineOffsets[0];
@@ -35,7 +35,8 @@ static void startOffsets(void) {
     REG32(0xB8) = 0xA2400001;
 }
 
-void irq(void) {
+/* the BIOS calls this in ARM state */
+ARMCODE void irq(void) {
     startOffsets();
     REG(0x202) = 1;
     vblankFlag = 1;
@@ -291,17 +292,24 @@ int main(void) {
     REG(0x04) = 8; REG(0x200) = 1; REG(0x208) = 1;      /* vertical blank interrupt */
     for (int i = 0; i < 512; i++) eeprom[i] = SAVE[i];
     soundInit();
+    int behind = 0;
     powerOn();
     pickLayout(0);
     for (;;) {
-        waitVblank();
+        if (!behind) {
+            waitVblank();
+            show();
+        }
         vblankFlag = 0;
-        show();
         soundTick();
         readButtons();
         ram[config->aIdleFrames] = 16; ram[config->aIdleBlocks] = 14;   /* no automatic power-off */
         cpuNmi();
-        if (!cpuRun(29780)) lateFrames++;
+        cpuRun(29780);
+        /* Still busy at the next blank?  Then carry on at once, without a new
+         * picture, but not for more than three frames in a row. */
+        behind = vblankFlag && behind < 3 ? behind + 1 : 0;
+        lateFrames += vblankFlag;
         if (eepromDirty) {
             eepromDirty = 0;
             for (int i = 0; i < 512; i++) if (SAVE[i] != eeprom[i]) SAVE[i] = eeprom[i];
@@ -315,10 +323,11 @@ int main(void) {
                 while (!(~REG(0x130) & 0x3FF)) waitVblank();
                 palDirty = mapDirty = 1; tileBase = ~0u;
                 powerOn();
+                behind = 0;
                 continue;
             }
             soundPlay(soundCommand);
         }
-        prepare();
+        if (!behind) prepare();
     }
 }
